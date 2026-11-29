@@ -15,6 +15,7 @@ var CloudStore = (function () {
   var pushing = false;
   var dirty = false;
   var pendingOtp = null; // { phone, verificationId, isExistingUser }
+  var pendingEmailOtp = null; // { email, verificationId, isExistingUser }
   var lastError = '';
 
   /* ── 初始化（只建一个客户端实例） ── */
@@ -154,6 +155,68 @@ var CloudStore = (function () {
     });
   }
 
+  /* ── 管理员密码登录（邮箱 + 密码）──
+   * 短信未接入时的临时方案。密码由云端账号持有，前端不留明文。
+   * 首次开通账号需走邮箱 OTP 验证并设置一次密码；之后用密码登录即可。 */
+  function sendEmailCode(email) {
+    init();
+    if (!cloud) return Promise.reject(new Error(lastError));
+    email = (email || '').trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return Promise.reject(new Error('请输入正确的邮箱地址'));
+    }
+    return cloud.auth.sendOtp({ email: email }).then(function (res) {
+      if (res.error) throw new Error(describeError(res.error));
+      pendingEmailOtp = {
+        email: email,
+        verificationId: res.data.verificationId,
+        isExistingUser: res.data.isExistingUser
+      };
+      return { email: email, isExistingUser: !!res.data.isExistingUser };
+    });
+  }
+
+  /* 用邮箱验证码 + 自设密码开通账号（仅新账号首次设置密码时使用） */
+  function signUpEmailWithPassword(email, token, password) {
+    init();
+    if (!cloud) return Promise.reject(new Error(lastError));
+    var p = pendingEmailOtp;
+    if (!p || p.email !== (email || '').trim()) {
+      return Promise.reject(new Error('请先获取该邮箱的验证码'));
+    }
+    if (!password || password.length < 4) {
+      return Promise.reject(new Error('密码至少 4 位'));
+    }
+    return cloud.auth.verifyOtp({
+      email: p.email,
+      verificationId: p.verificationId,
+      isExistingUser: p.isExistingUser,
+      token: token,
+      password: password
+    }).then(function (res) {
+      if (res.error) throw new Error(describeError(res.error));
+      pendingEmailOtp = null;
+      session = res.data || null;
+      return session;
+    });
+  }
+
+  /* 邮箱 + 密码登录：产生真实云端 session，is_admin()/RPC 全部可用 */
+  function signInWithPassword(email, password) {
+    init();
+    if (!cloud) return Promise.reject(new Error(lastError));
+    email = (email || '').trim();
+    if (!email || !password) {
+      return Promise.reject(new Error('请输入邮箱和密码'));
+    }
+    return cloud.auth.signInWithPassword({ email: email, password: password })
+      .then(function (res) {
+        if (res.error) throw new Error(describeError(res.error));
+        session = res.data || null;
+        return session;
+      });
+  }
+
   function signInWechat() {
     init();
     if (!cloud) return Promise.reject(new Error(lastError));
@@ -195,7 +258,11 @@ var CloudStore = (function () {
       return {
         state: (sRes && sRes.data && sRes.data.state) || null,
         entitlements: (eRes && eRes.data)
-          ? { all: !!eRes.data.all_access, books: eRes.data.books || {} }
+          ? {
+              all: !!eRes.data.all_access,
+              materials: !!eRes.data.materials_access || !!eRes.data.all_access,
+              books: eRes.data.books || {}
+            }
           : null
       };
     }).catch(function (e) {
@@ -220,7 +287,11 @@ var CloudStore = (function () {
     return ls.then(function (r1) {
       if (r1 && r1.error) throw r1.error;
       var en = cloud.database.from('entitlements').upsert(
-        { all_access: !!snap.entitlements.all, books: snap.entitlements.books || {} },
+        {
+          all_access: !!snap.entitlements.all,
+          materials_access: !!(snap.entitlements.materials || snap.entitlements.all),
+          books: snap.entitlements.books || {}
+        },
         { onConflict: 'owner_id' }
       );
       return en;
@@ -275,8 +346,11 @@ var CloudStore = (function () {
   function redeemCode(code) { return rpc('redeem_code', { p_code: code }); }
   function myRedeemCode() { return rpc('my_redeem_code', {}); }
   function isAdmin() { return rpc('is_admin', {}).then(function (v) { return v === true; }); }
-  function createBatch(name, count, note) {
-    return rpc('create_batch', { p_name: name, p_count: count, p_note: note || '' });
+  function createBatch(name, count, note, entitlement) {
+    return rpc('create_batch', {
+      p_name: name, p_count: count, p_note: note || '',
+      p_entitlement: entitlement === 'materials' ? 'materials' : 'all'
+    });
   }
   function adminStats() { return rpc('admin_stats', {}); }
   function adminListCodes(status, limit) {
@@ -287,13 +361,21 @@ var CloudStore = (function () {
   /* 首登自举：管理员表为空时，第一个登录者自动成为管理员；之后恒失败。 */
   function bootstrapFirstAdmin() { return rpc('bootstrap_first_admin', {}); }
 
-  /* 兑换成功后，用服务端结果刷新本机权益快照（云端为准） */
-  function applyFullEntitlement() {
+  /* 兑换成功后，用服务端返回的档位刷新本机权益快照（服务端为唯一权威）。
+   * tier='materials' 只开资料下载；tier='all' 开全包。绝不在前端无条件放行。 */
+  function applyFullEntitlement(tier) {
     var ent = Store.snapshot().entitlements;
-    ent.all = true;
+    if (tier === 'materials') {
+      ent.materials = true;   // 不置 all，避免越权解锁全包分析
+    } else {
+      ent.all = true;
+      ent.materials = true;
+    }
     Store.hydrate(Store.snapshot().state, ent);
     Store.save();
-    return push();
+    /* 云端 redeem_code 已写入权威权益；这里不应该用本地快照反向覆盖。
+     * 仅本地渲染生效，等待下次 load() 以云端为准。 */
+    return Promise.resolve(true);
   }
 
   return {
@@ -301,6 +383,8 @@ var CloudStore = (function () {
     schedulePush: schedulePush, flush: flush, isReady: isReady,
     getSession: getSession, lastErrorMessage: lastErrorMessage, getClient: getClient,
     sendPhoneCode: sendPhoneCode, submitPhoneLogin: submitPhoneLogin,
+    sendEmailCode: sendEmailCode, signUpEmailWithPassword: signUpEmailWithPassword,
+    signInWithPassword: signInWithPassword,
     signInWechat: signInWechat, signOut: signOut, setStatus: setStatus,
     markReady: function () { ready = true; },
     rpc: rpc, redeemCode: redeemCode, myRedeemCode: myRedeemCode,

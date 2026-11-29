@@ -85,11 +85,13 @@
   function doRedeem(code) {
     return CloudStore.redeemCode(code).then(function (r) {
       if (!r || !r.ok) throw new Error((r && REDEEM_REASON[r.reason]) || '兑换失败，请稍后重试');
-      return CloudStore.applyFullEntitlement().then(function () {
-        if (typeof recordRedeemOrder === 'function') recordRedeemOrder(r.code);
+      var tier = (r && r.entitlement) || 'all';
+      var label = tier === 'materials' ? '资料包' : '全包';
+      return CloudStore.applyFullEntitlement(tier).then(function () {
+        if (typeof recordRedeemOrder === 'function') recordRedeemOrder(r.code, tier);
         if (typeof refreshAppUI === 'function') refreshAppUI();
         renderAuthUI(CloudStore.getSession());
-        if (typeof showReward === 'function') showReward('兑换成功', '全包已解锁 · 学号 ' + r.code, false);
+        if (typeof showReward === 'function') showReward('兑换成功', label + '已解锁 · 学号 ' + r.code, false);
       });
     });
   }

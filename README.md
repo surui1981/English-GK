@@ -26,7 +26,7 @@
 | 文章化背词 | 到期词/高危词自动成篇：通读 → 语境填词 → 三档自评 → 回流同一套 FSRS；用显式 `{{bN}}` slot 绑定目标词与空位，支持乱序、同段多空与词形变化；运行时调用免密钥大模型生成，无网自动降级为词库例句离线语境包。本期不新增付费点 |
 | 学习激励 | 等级、里程碑、连续打卡、高考倒计时仪表盘、学习成效趋势 |
 | 账号与云端 | 手机号 OTP / 微信登录；学习状态、权益云端同步；游客可免费体验全部学习功能，进度本地暂存、登录后自动上云合并 |
-| 商业化 | 兑换码 = 学号，一码一号终身绑定；兑换即全包解锁；管理员后台（批次生成/作废/筛选/CSV 导出/统计） |
+| 商业化 | 兑换码 = 学号，一码一号终身绑定，分全包 ¥9.9 / 资料包 ¥2.9 两档；服务端 `redeem_code()` 按档位权威发放（前端支付按钮不再本地发权益）；管理员后台走邮箱+密码登录（短信未接入的临时方案，密码不落前端），支持批次生成/作废/筛选/CSV 导出/统计 |
 | 发布状态 | **已上线**，线上主应用 / 后台 / 静态资源均 200 |
 
 ---
@@ -38,7 +38,7 @@
 | `app/` | **唯一可维护源**。`index.html` + `styles.css` + `js/`（config / cloud / fsrs / notices / lex / data / app / article / boot）+ `admin/`（兑换码后台，含「产品说明 · 使用场景」折叠面板）。用户端打开即应用本体：桌面居中预览，手机端全屏铺满；产品方案与变现位介绍只在后台可见 |
 | `prototype/` | 构建产物。`src/fsrs.js`、`src/lex.js` 是源文件副本；`index.html` 由 `tools/build_prototype.py` 内联生成，供轻量测试与离线预览 |
 | `data/product/` | 商品级数据源：`word_coverage.json`（4110 词）、`ai_paraphrase.json`（443 词自研释义）、`context_book.json`（4110 词全量补全版）、`context_examples_extra.txt`（224 词新增仿真例句源文件）、`context_ipa_autofill.json`（1000 词规则音标）、`colloc_book.json`（443 词 / 2302 搭配）、`quiz_book.json`（100 题）、`highfreq688.json`（688 高频词 / 考频排序）、`trap_variants.json`（1007 词 / 6991 条变体提示，三层：100 精修 + 564 高频688新词 + 343 必考）、`plan_book.json` |
-| `tools/` | 构建与校验流水线：`build_*.py` 生成数据/产物；`build_prototype.py` 内联多文件为单文件；`test_progress.js` / `test_cloud.js` / `test_daily.js` / `test_alpha.js` / `test_answerflow.js` / `test_pricing.js` / `test_orders.js` / `test_sticky.js` / `test_context.js` / `test_nav.js` / `test_daily_rounds.js` / `test_books.js` / `test_review.js` / `test_trap_access.js` / `test_weekly_export.js` / `test_pricing_v2.js` / `test_notices.js` / `test_highfreq_book.js` / `test_downloads.js` / `test_article_study.js` / `test_article_slot.js` 为回归测试（共 21 组 808 项） |
+| `tools/` | 构建与校验流水线：`build_*.py` 生成数据/产物；`build_prototype.py` 内联多文件为单文件；`test_progress.js` / `test_cloud.js` / `test_daily.js` / `test_alpha.js` / `test_answerflow.js` / `test_pricing.js` / `test_orders.js` / `test_sticky.js` / `test_context.js` / `test_nav.js` / `test_daily_rounds.js` / `test_books.js` / `test_review.js` / `test_trap_access.js` / `test_weekly_export.js` / `test_pricing_v2.js` / `test_notices.js` / `test_highfreq_book.js` / `test_downloads.js` / `test_article_study.js` / `test_article_slot.js` / `test_admin_auth.js` 为回归测试（共 22 组 836 项） |
 | `docs/` | 教研与商品化方案文档 |
 | `output/` | 成品 PDF：训练册与体验样张 |
 | `data/`（根目录） | 素材库与教材原件（内部使用，见「版权与合规红线」） |
@@ -64,8 +64,8 @@ node tools/test_daily_rounds.js # 多轮组卷/累计分母/错词间隔/疲劳�
 node tools/test_alpha.js      # A-Z 字母索引/统计/筛选：18 项
 node tools/test_answerflow.js # 答对自动下一题/答错翻卡：23 项
 node tools/test_pricing.js    # 两档定价/权益/周报分层：33 项
-node tools/test_pricing_v2.js # 新两档：¥2.9 资料包 / ¥9.9 资料+云端+分析：32 项
-node tools/test_orders.js     # 订单记录/永久下载凭证：27 项
+node tools/test_pricing_v2.js # 新两档：¥2.9 资料包 / ¥9.9 资料+云端+分析：38 项
+node tools/test_orders.js     # 订单记录/永久下载凭证：28 项
 node tools/test_sticky.js     # 收官卡/错词跨天追踪：30 项
 node tools/test_context.js    # 仿真语境版 4110 词补全/例句/音标标注：24 项
 node tools/test_nav.js        # 子页面常驻返回栏/返回首页：20 项
@@ -78,6 +78,7 @@ node tools/test_weekly_export.js # 周报完整版：深度归因/计划/图片�
 node tools/test_notices.js       # 站内触达：待办派生/忽略已读/断更召回/抢救小测：39 项
 node tools/test_article_study.js # 文章化背词：选词/生成协议/JSON校验/离线降级/FSRS回流：86 项
 node tools/test_article_slot.js  # 空位映射：乱序/同段多空/slot校验/词形与泄漏/定位渲染：39 项
+node tools/test_admin_auth.js    # 后台邮箱+密码登录/两档兑换码/P0服务端权威发放：26 项
 ```
 
 云端登录、兑换码等真实链路依赖线上域名，需通过分享链接访问测试。
@@ -127,16 +128,16 @@ node tools/test_article_slot.js  # 空位映射：乱序/同段多空/slot校验
 
 - 游客：全部学习功能开放，数据暂存本机；登录后与云端快照合并（次数/熟练度取大、首次学会时间取早、FSRS 卡按复习次数取优、日志去重），并自动续做登录前被打断的动作。
 - 登录：手机号验证码 / 微信 OAuth，云端为权威数据源。
-- 兑换码：不是登录凭证，是「激活码 + 展示学号」；先登录建立身份，再兑换；一码一号终身绑定，兑换即发放全包权益。
-- 管理员：首位真实登录账号自动自举为管理员；后台支持批次生成、码明细筛选、作废、CSV 导出、统计。
+- 兑换码：不是登录凭证，是「激活码 + 展示学号」；先登录建立身份，再兑换；一码一号终身绑定，按码的 `entitlement` 档位发放资料包或全包权益（服务端权威，前端不自发）。
+- 管理员：白名单邮箱（存 `admin_config.admin_email`）或指定手机号 `13353263911` 首登自举；后台用邮箱+密码登录（短信未接入时的临时方案，密码不落前端），支持批次生成（含档位）、码明细筛选、作废、CSV 导出、统计。
 
 ---
 
 ## 六、云端架构
 
 - 应用 ID：`wbapp_13flNzq7CZVLLFnOzNFl1F`（应用名「拾词」）
-- 数据表：`learning_state`（学习状态 JSONB）、`entitlements`（权益）、`admin_roles`（管理员白名单）、`redeem_batches`（批次）、`redeem_codes`（码）
-- 安全：RLS owner-only（前端不手写 `owner_id`）；兑换码表不开放 SELECT，仅通过 `SECURITY DEFINER` RPC 访问；`bootstrap_first_admin()` 用咨询锁防并发抢注。
+- 数据表：`learning_state`（学习状态 JSONB）、`entitlements`（权益，含 `all_access`/`materials_access`/`books`）、`admin_roles`（管理员白名单）、`admin_config`（自举邮箱白名单）、`redeem_batches`（批次）、`redeem_codes`（码，含 `entitlement` 档位）
+- 安全：RLS owner-only（前端不手写 `owner_id`）；兑换码表不开放 SELECT，仅通过 `SECURITY DEFINER` RPC 访问；`bootstrap_first_admin()` 用咨询锁防并发抢注；权益发放只在服务端 `redeem_code()` 完成（P0 修复）；后台密码不落前端源码。完整审查见 `docs/代码审查报告.md`。
 - 写入：`upsert(..., { onConflict: 'owner_id' })`，1.2 秒防抖，页面隐藏时冲刷。
 - 公开配置在 `app/js/config.js`（endpoint / oauthRelayBaseUrl / publishableKey），不含长期密钥。
 
@@ -242,7 +243,8 @@ node tools/test_article_slot.js  # 空位映射：乱序/同段多空/slot校验
 
 | 文档 | 内容 |
 | --- | --- |
-| `docs/上线部署与管理员准备.md` | 上线部署步骤 + 管理员准备清单（云服务/自举/兑换码/运维） |
+| `docs/上线部署与管理员准备.md` | 上线部署步骤 + 管理员准备清单（云服务/邮箱密码自举/兑换码/运维） |
+| `docs/代码审查报告.md` | 性能与安全审查：P0 前端自发放权益、P1 首屏体积/注入面、后台密码方案约束与修复顺序 |
 | `docs/抗遗忘增值业务方案.md` | 抗遗忘增值业务头脑风暴与分阶段路线（站内提醒路线） |
 | `docs/文章化背词功能方案.md` | 文章化背词方案：选词、运行时 LLM 生成协议、JSON 校验、FSRS 回流与离线降级 |
 | `docs/文章化背词空位映射修复方案.md` | 目标词 ↔ 挖空位置错配的根因诊断、slot 协议与分层改造方案 |

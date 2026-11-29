@@ -2309,8 +2309,12 @@ function recordOrder(o){
   list.unshift(rec); saveOrders(list); refreshOrderUI();
   return rec;
 }
-function recordRedeemOrder(code){
-  return recordOrder({name:'拾词全包（兑换码激活）',amount:0,source:'兑换码 '+(code||''),key:'all'});
+function recordRedeemOrder(code,tier){
+  var materials = tier === 'materials';
+  return recordOrder({
+    name: materials ? '四本资料包（兑换码激活）' : '拾词全包（兑换码激活）',
+    amount: 0, source: '兑换码 '+(code||''), key: materials ? 'materials' : 'all'
+  });
 }
 function refreshOrderUI(){
   const n=document.getElementById('orderCount');
@@ -2413,33 +2417,19 @@ function openPay(plan){
   renderPay();
   openMask(document.getElementById('sheet').innerHTML);
 }
-/* 收款码支付：选档 → 出示收款码 → 用户扫码转账 → 点「我已完成支付」自助解锁。
- * 静态站点没有微信支付回调，因此用自助确认；正式发放仍可用兑换码。 */
+/* 收款码支付：选档 → 出示收款码 → 用户扫码转账 → 联系管理员获取兑换码 → 输入兑换码解锁。
+ * 静态站点没有微信支付回调，权益发放必须由服务端权威完成：
+ * 管理员核对收款后在后台生成对应档位兑换码，用户输入后由 redeem_code RPC 写权益。
+ * 前端绝不自行发放权益（P0 安全修复）。 */
 function gotoQR(){ payStage='qr'; renderPay(); openMask(document.getElementById('sheet').innerHTML); }
 function payAmount(){ return payPlan==='materials'?'2.90':'9.90'; }
-/* 按所选档位发放权益：materials=四本资料下载，all=资料+云端账号+全部分析 */
+/* 付款后引导到兑换码核销，不再本地自发放 */
 function confirmPay(){
-  if(payPlan==='materials'){
-    Store.grantMaterials();
-    recordOrder({name:'四本资料包',amount:2.9,source:'支付',key:'materials'});
-  }else{
-    Store.grantAll();
-    recordOrder({name:'拾词全包',amount:9.9,source:'支付',key:'all'});
-  }
-  payStage='done';
-  refreshEntitlementUI();
-  renderPay();
-  openMask(document.getElementById('sheet').innerHTML);
+  closeMask();
+  if(typeof window.__openRedeem==='function') window.__openRedeem();
 }
-/* 全包支付成功：写入权益 → 刷新全站付费信息 → 展示成功态 */
-function payAll(){
-  Store.grantAll();
-  recordOrder({name:'拾词全包',amount:9.9,source:'支付',key:'all'});
-  payStage='done';
-  refreshEntitlementUI();
-  renderPay();
-  openMask(document.getElementById('sheet').innerHTML);
-}
+/* 兼容旧入口：payAll 不再本地发放，改为引导兑换 */
+function payAll(){ confirmPay(); }
 function renderPay(){
   let s='<div class="handle"></div>';
   if(payStage==='done'){
@@ -2457,11 +2447,11 @@ function renderPay(){
       '<div class="pay-qr-box"><img src="assets/pay-qr.jpg" alt="微信收款码"></div>'+
       '<div class="pay-qr-tip">长按识别二维码 / 微信扫一扫 → 转账 <b>¥'+amt+'</b><br>'+
         '<span style="color:var(--ink-3)">付款时请确认金额为 ¥'+amt+'，两档共用此码，务必按所选档位转账</span></div>'+
-      '<button class="btn btn-primary" style="margin-top:14px" onclick="confirmPay()">我已完成支付 · 解锁权益</button>'+
+      '<button class="btn btn-primary" style="margin-top:14px" onclick="confirmPay()">已付款 · 输入兑换码解锁</button>'+
       '<button class="btn btn-ghost" style="margin-top:8px" onclick="payStage=\'plan\';renderPay()">返回选择方案</button>'+
       '<p style="text-align:center;font-size:11px;color:var(--ink-3);margin-top:10px;line-height:1.6">'+
-        '完成支付后点击上方按钮，权益立即写入你的账号<br>'+
-        '订单与资料永久可下载 · 一次买断无续费</p>';
+        '转账后联系管理员领取兑换码（微信：见收款方），在「我的 → 兑换码」输入即可解锁<br>'+
+        '权益由服务端核销发放，安全可追溯 · 订单与资料永久可下载</p>';
   }else{
     s+='<h3>选择方案</h3><p class="sub">资料下载与云端分析分开购买，一次买断、永久可用</p>'+
       '<div class="plan">'+

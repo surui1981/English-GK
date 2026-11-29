@@ -62,14 +62,15 @@ catch(e){ console.log('  脚本执行失败: ' + e.message); process.exit(2); }
 
 ev('Store.reset();Store.resetEnt();refreshOrderUI();');
 
-console.log('\n=== 1. 全包支付生成订单 ===');
+console.log('\n=== 1. 全包兑换码激活生成订单（P0：服务端权威，前端不自发） ===');
 ok(ev('loadOrders().length') === 0, '初始无订单');
 ok(getEl('orderCount').textContent === '0 笔', '订单计数初始为 0');
 ev('payAll()');
+ok(ev('loadOrders().length') === 0 && ev('Store.hasAll()') === false, '点支付按钮不再本地发权益/发订单（P0 安全修复）');
+ev('recordRedeemOrder("SC-ALL-2026","all")');
 const orders1 = ev('loadOrders()');
-ok(orders1.length === 1, '支付后生成 1 条订单（实际 ' + orders1.length + '）');
-ok(Number(orders1[0].amount) === 9.9, '订单金额为 ¥9.9');
-ok(orders1[0].name === '拾词全包' && orders1[0].key === 'all', '订单商品为全包');
+ok(orders1.length === 1, '兑换码激活后生成 1 条订单（实际 ' + orders1.length + '）');
+ok(orders1[0].name === '拾词全包（兑换码激活）' && orders1[0].key === 'all', '订单商品为全包兑换激活');
 ok(/^SC/.test(orders1[0].no), '生成订单号：' + orders1[0].no);
 ok(getEl('orderCount').textContent === '1 笔', '订单计数同步为 1');
 ok(ev('Store.snapshot().state.orders.length') === 1, '订单写入 learning_state.state.orders，随账号云同步');
@@ -92,11 +93,13 @@ ok(/链接不过期/.test(text), '凭证写明链接不过期');
 ok(/不含真题与教材原文/.test(text), '凭证含合规说明');
 ok(/拾词订单凭证_.*\.txt/.test(dl.name), '下载文件名正确：' + dl.name);
 
-console.log('\n=== 3. 资料包扫码支付与兑换码各生成订单 ===');
+console.log('\n=== 3. 资料包扫码支付不自发订单，兑换码档位正确 ===');
 ev("payPlan='materials';gotoQR();confirmPay()");
+ok(ev('loadOrders().length') === 1, '扫码点解锁后仍无新订单（P0）');
+ev('recordRedeemOrder("SC-MAT-2026","materials")');
 const orders2 = ev('loadOrders()');
-ok(orders2.length === 2, '资料包支付后共 2 条订单');
-ok(Number(orders2[0].amount) === 2.9 && orders2[0].key === 'materials', '资料包订单金额 ¥2.9 且绑定 materials');
+ok(orders2.length === 2, '资料包兑换激活后共 2 条订单');
+ok(orders2[0].key === 'materials' && /四本资料包/.test(orders2[0].name), '资料包订单绑定 materials 档');
 ev('recordRedeemOrder("SC-TEST-2026")');
 const orders3 = ev('loadOrders()');
 ok(orders3.length === 3, '兑换码激活后共 3 条订单');

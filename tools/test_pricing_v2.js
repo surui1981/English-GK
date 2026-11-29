@@ -80,21 +80,24 @@ B.ev('gotoQR();');
 ok(B.ev('payStage')==='qr','点支付后进入收款码阶段');
 let qr=B.el('sheet').innerHTML;
 ok(/assets\/pay-qr\.jpg/.test(qr) && /¥2\.90/.test(qr),'扫码态展示收款码与 2.90 金额提示');
-ok(/我已完成支付/.test(qr),'扫码态提供自助解锁按钮');
+ok(/输入兑换码解锁/.test(qr),'扫码态引导兑换码核销（P0：不再自助发权益）');
 B.ev('confirmPay();');
-ok(B.ev('Store.hasMaterials()')===true && B.ev('Store.hasAll()')===false,'支付后只发资料包权益');
+ok(B.ev('Store.hasMaterials()')===false && B.ev('Store.hasAll()')===false,'点解锁按钮后不本地发权益（P0 安全修复）');
 let orders=B.ev('loadOrders()');
-ok(orders.length===1 && Number(orders[0].amount)===2.9 && orders[0].key==='materials','订单记录 ¥2.9 / materials');
-ok(/资料包已生效/.test(B.el('sheet').innerHTML),'成功态按资料包文案展示');
+ok(orders.length===0,'点击支付不生成订单，权益由服务端兑换码核销');
+// 模拟服务端兑换码核销：管理员资料包码 → applyFullEntitlement('materials')
+B.ev('CloudStore.applyFullEntitlement("materials");recordRedeemOrder("SC-MAT-1","materials");');
+ok(B.ev('Store.hasMaterials()')===true && B.ev('Store.hasAll()')===false,'服务端 materials 档兑换后只发资料包');
+ok(B.ev('loadOrders()[0].key')==='materials','兑换订单绑定 materials 档');
 
 console.log('\n=== 4. ¥9.9 全包仍含云端与分析 ===');
 const C=makeCtx();
 C.ev('Store.reset();Store.resetEnt();payPlan="all";gotoQR();');
 ok(/¥9\.90/.test(C.el('sheet').innerHTML),'全包扫码态金额提示为 9.90');
-C.ev('confirmPay();');
-ok(C.ev('Store.hasAll()')===true && C.ev('loadOrders()[0].amount')===9.9,'全包订单 ¥9.9 且解锁全部');
+C.ev('CloudStore.applyFullEntitlement("all");');
+ok(C.ev('Store.hasAll()')===true,'服务端 all 档兑换后解锁全部');
 pay=C.el('sheet').innerHTML;
-let hpay=(C.ev("payPlan='all';renderPay();"),C.el('sheet').innerHTML);
+let hpay=(C.ev("payPlan='all';payStage='done';renderPay();"),C.el('sheet').innerHTML);
 ok(/云端账号服务/.test(hpay) && /全部分析/.test(hpay),'全包卖点包含云端账号与全部分析');
 
 console.log('\n=== 5. 云端分析门禁只认全包 ===');
