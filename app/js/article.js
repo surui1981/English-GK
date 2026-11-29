@@ -16,6 +16,9 @@ var Article = (function () {
     'Write ORIGINAL simulated reading material only. Never reproduce or adapt any real exam passage, option or explanation.',
     'The passage must be 120-180 English words, suitable for gaokao reading comprehension, with varied sentence length.',
     'Each target word appears EXACTLY ONCE in the whole passage, and only at its blank position.',
+    'Mark EVERY blank in the paragraphs with a unique token {{b1}}, {{b2}}, {{b3}} ... Each token appears EXACTLY ONCE.',
+    'Each blank object MUST carry a "slot" field equal to its token (e.g. "b1"), plus "surface" = the exact word form used in the passage.',
+    'The "no" field is only a display order and may differ from the slot number. Never infer slot from array order.',
     'Distractors must be the same part of speech and plausible in the same context; never use absurd options.',
     'Return ONLY one strict JSON object. No markdown fences, no commentary, no trailing text.'
   ].join(' ');
@@ -87,6 +90,63 @@ var Article = (function () {
     return !!(hit && hit.w === w);
   }
 
+  /* ── 空位身份协议 ──
+   * 每个空在正文中写成 {{bN}}，blanks[].slot 指向同一个 N。
+   * 渲染与回流一律按 slot 定位，不再依赖数组/出现顺序。 */
+  function escapeReg(s) {
+    return String(s || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+  function inflections(w) {
+    var lw = String(w || '').toLowerCase(), out = [lw];
+    if (!lw) return out;
+    out.push(lw + 's');
+    if (/(s|x|z|ch|sh)$/.test(lw)) out.push(lw + 'es');
+    if (/[^aeiou]y$/.test(lw)) out.push(lw.slice(0, -1) + 'ies');
+    out.push(lw + 'ed');
+    if (/e$/.test(lw)) out.push(lw + 'd');
+    if (/[^aeiou][aeiou][^aeiouyxw]$/.test(lw)) {
+      out.push(lw + lw.slice(-1) + 'ed', lw + lw.slice(-1) + 'ing');
+    }
+    out.push(lw + 'ing');
+    if (/e$/.test(lw)) out.push(lw.slice(0, -1) + 'ing');
+    return uniq(out);
+  }
+  function extractSlots(text) {
+    var counts = {}, order = [], re = /\{\{\s*b(\d+)\s*\}\}/g, m;
+    while ((m = re.exec(String(text || ''))) !== null) {
+      var k = 'b' + m[1];
+      counts[k] = (counts[k] || 0) + 1;
+      if (order.indexOf(k) < 0) order.push(k);
+    }
+    return { counts: counts, order: order };
+  }
+  /* 旧数据兼容：把 ____ 按顺序升级为 {{bN}}，并回填 slot/surface/paragraph */
+  function normalizeArticle(a) {
+    var body = a.paragraphs.join(' ');
+    if (/\{\{\s*b\d+\s*\}\}/.test(body)) return a;
+    var n = 0;
+    a.paragraphs = a.paragraphs.map(function (p, pi) {
+      return p.replace(/_{3,}/g, function () {
+        n++;
+        var b = a.blanks[n - 1];
+        if (b) {
+          if (!b.slot) b.slot = 'b' + n;
+          if (b.paragraph == null) b.paragraph = pi;
+          if (!b.surface) b.surface = b.answer;
+        }
+        return '{{b' + n + '}}';
+      });
+    });
+    a.blanks = a.blanks.map(function (b, i) {
+      if (!b.slot) b.slot = 'b' + (i + 1);
+      if (!b.surface) b.surface = b.answer;
+      if (b.paragraph == null) b.paragraph = 0;
+      return b;
+    });
+    a.compat = true;
+    return a;
+  }
+
   /* ── 选词：到期 → 高危 → 薄弱 → 精修高频兜底 ── */
   function pickWords(n) {
     n = n || 4;
@@ -155,9 +215,11 @@ var Article = (function () {
       'Target words (each must appear exactly once, at its blank):',
       lines.join('\n'), '',
       'Return strict JSON with this exact shape:',
-      '{"title":"...","theme":"...","paragraphs":["..."],"translation":"中文大意","blanks":[',
-      '{"no":1,"answer":"word1","sense_id":"","meaning":"中文义项","options":["word1","a","b","c"],"reason":"中文解析"}]}',
-      'Rules: 3-5 blanks; use ____ in paragraphs for each blank; 4 options per blank including the answer;',
+      '{"title":"...","theme":"...","paragraphs":["...{{b1}}...{{b2}}..."],"translation":"中文大意","blanks":[',
+      '{"no":1,"slot":"b1","answer":"word1","surface":"word1","paragraph":0,"sense_id":"","meaning":"中文义项","options":["word1","a","b","c"],"reason":"中文解析"}]}',
+      'Rules: 3-5 blanks; use {{b1}}, {{b2}} ... in paragraphs, each token EXACTLY ONCE; the slot field must match its token.',
+      'The "no" field is display order only and NEED NOT equal the slot number. "surface" is the exact word form in the passage.',
+      '4 options per blank including the answer; target words must NOT appear elsewhere in the passage (including inflected forms).',
       'all text in Chinese must be Simplified Chinese; sense_id may be left empty.'
     ].join('\n');
   }
@@ -214,21 +276,47 @@ var Article = (function () {
     var obj;
     try { obj = JSON.parse(cleanJson(text)); } catch (e) { return null; }
     if (!obj || !Array.isArray(obj.paragraphs) || !obj.paragraphs.length || !Array.isArray(obj.blanks)) return null;
-    var blanks = obj.blanks;
-    if (blanks.length < 3 || blanks.length > 5) return null;
-    var body = obj.paragraphs.join(' ');
-    var slots = (body.match(/_{3,}/g) || []).length;
-    if (slots < blanks.length) return null;
+    if (obj.blanks.length < 3 || obj.blanks.length > 5) return null;
+    var isNew = /\{\{\s*b\d+\s*\}\}/.test(obj.paragraphs.join(' '));
+    var norm = normalizeArticle({
+      paragraphs: obj.paragraphs.map(String),
+      blanks: obj.blanks.map(function (b) { return Object.assign({}, b || {}); })
+    });
+    var body = norm.paragraphs.join(' ');
+    var ex = extractSlots(body);
+    var slotKeys = Object.keys(ex.counts);
+
+    if (isNew) {
+      /* 新协议：正文 slot 与 blanks[].slot 必须一一对应，且各出现一次 */
+      var blankKeys = norm.blanks.map(function (b) { return String(b.slot || '').trim(); });
+      if (blankKeys.some(function (k) { return !k; })) return null;
+      if (uniq(blankKeys).length !== blankKeys.length) return null;
+      if (slotKeys.length !== blankKeys.length) return null;
+      for (var s = 0; s < slotKeys.length; s++) {
+        if (ex.counts[slotKeys[s]] !== 1) return null;
+        if (blankKeys.indexOf(slotKeys[s]) < 0) return null;
+      }
+    } else {
+      /* 旧格式：按顺序映射，只做基础数量校验 */
+      if (slotKeys.length < norm.blanks.length) return null;
+    }
+
     var clean = [];
-    for (var i = 0; i < blanks.length; i++) {
-      var b = blanks[i];
+    for (var i = 0; i < norm.blanks.length; i++) {
+      var b = norm.blanks[i];
       if (!b || typeof b.answer !== 'string' || !Array.isArray(b.options) || b.options.length !== 4) return null;
       var answer = b.answer.trim();
       if (!answer || b.options.map(String).indexOf(answer) < 0) return null;
       if (words && words.length && words.indexOf(answer.toLowerCase()) < 0) return null;
+      var surface = String(b.surface || answer).trim() || answer;
       var sid = String(b.sense_id || '').trim();
+      if (isNew && inflections(answer.toLowerCase()).indexOf(surface.toLowerCase()) < 0) return null;
       clean.push({
-        no: i + 1, answer: answer,
+        no: i + 1,
+        slot: String(b.slot || ('b' + (i + 1))),
+        answer: answer,
+        surface: surface,
+        paragraph: Math.max(0, +b.paragraph || 0),
         sense_id: validSense(answer, sid) ? sid : '',
         meaning: String(b.meaning || '').trim() || '结合上下文判断',
         options: b.options.map(String),
@@ -236,12 +324,25 @@ var Article = (function () {
         light: !validSense(answer, sid)
       });
     }
+
+    if (isNew) {
+      /* 防泄漏：移除空位标记后，正文不得出现任何目标词的常见词形 */
+      var stripped = body.replace(/\{\{\s*b\d+\s*\}\}/g, ' ');
+      for (var q = 0; q < clean.length; q++) {
+        var forms = inflections(clean[q].answer.toLowerCase());
+        for (var z = 0; z < forms.length; z++) {
+          if (forms[z].length < 3) continue;
+          if (new RegExp('\\b' + escapeReg(forms[z]) + '\\b', 'i').test(stripped)) return null;
+        }
+      }
+    }
+
     return {
       title: String(obj.title || '语境微读').trim(),
       theme: String(obj.theme || '综合语境').trim(),
-      paragraphs: obj.paragraphs.map(String),
+      paragraphs: norm.paragraphs,
       translation: String(obj.translation || '').trim(),
-      blanks: clean, source: 'ai'
+      blanks: clean, source: 'ai', compat: !!norm.compat
     };
   }
 
@@ -264,30 +365,45 @@ var Article = (function () {
     while (opts.length < 4) opts.push('option' + opts.length);
     return opts.slice(0, 4).sort(function () { return Math.random() - 0.5; });
   }
-  function maskSentence(sentence, word) {
+  /* 返回 {text, surface}：支持词形变化挖空，并记录文中实际词形 */
+  function maskSentence(sentence, word, slot) {
     var s = String(sentence || '');
-    var re = new RegExp('\\b' + word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
-    return re.test(s) ? s.replace(re, '____') : '';
+    var forms = inflections(word).slice().sort(function (a, b) { return b.length - a.length; });
+    var mark = '{{' + (slot || 'b1') + '}}';
+    for (var i = 0; i < forms.length; i++) {
+      var f = forms[i];
+      if (f.length < 3) continue;
+      var re = new RegExp('\\b' + escapeReg(f) + '\\b', 'i');
+      var m = re.exec(s);
+      if (m) {
+        return {
+          text: s.slice(0, m.index) + mark + s.slice(m.index + m[0].length),
+          surface: m[0]
+        };
+      }
+    }
+    return null;
   }
   function localFallback(words) {
     var bm = bookMap(), sm = senseMap(), paragraphs = [], blanks = [], themes = [];
     words.forEach(function (w, i) {
+      var slot = 'b' + (i + 1);
       var info = bm[w] || {}, senses = info.senses || [];
       if (info.theme) themes.push(info.theme.replace(/^T-/, ''));
       var anchors = senses.filter(function (s) { return s && s.example && s.example_zh; });
       var pick = anchors.filter(function (s) { return s.is_trap; })[0] || anchors[0] || null;
-      var masked = pick ? maskSentence(pick.example, w) : '';
-      if (!masked) {
-        masked = 'In the reading task, students were asked to ___ the best word for each blank.';
-        pick = null;
-      }
-      paragraphs.push(masked);
+      var masked = pick ? maskSentence(pick.example, w, slot) : null;
+      var surface = masked ? masked.surface : w;
+      var para = masked ? masked.text
+        : 'In the reading task, students were asked to {{' + slot + '}} the best word for each blank.';
+      if (!masked) pick = null;
+      paragraphs.push(para);
       var sid = '';
       if (pick) {
         for (var k in sm) { if (sm[k].w === w && sm[k].text === pick.text) { sid = k; break; } }
       }
       blanks.push({
-        no: i + 1, answer: w,
+        no: i + 1, slot: slot, answer: w, surface: surface, paragraph: i,
         sense_id: sid,
         meaning: pick ? pick.text : (info.core_meaning || '核心义'),
         options: makeOptions(w, w, pick),
@@ -300,7 +416,7 @@ var Article = (function () {
       theme: uniq(themes).join(' / ') || '综合语境',
       paragraphs: paragraphs,
       translation: blanks.map(function (b) { return b.zh; }).filter(Boolean).join(' '),
-      blanks: blanks, source: 'offline'
+      blanks: blanks, source: 'offline', compat: false
     };
   }
 
@@ -350,16 +466,43 @@ var Article = (function () {
     if (bar) bar.style.width = Math.round(total ? done / total * 100 : 0) + '%';
     if (cnt) cnt.textContent = total ? (done + '/' + total) : '';
   }
-  function textOf(a, showAnswer) {
-    return a.paragraphs.map(function (p) {
-      var s = esc(p);
-      if (showAnswer) {
-        a.blanks.forEach(function (b) { s = s.replace(/_{3,}/, '<mark class="ar-hl">' + esc(b.answer) + '</mark>'); });
-      } else {
-        s = s.replace(/_{3,}/g, '<span class="ar-slot">____</span>');
+  /* 按 slot 身份渲染，彻底取代「按出现顺序替换」。
+   * reading：全部还原为文中词形；answer：只高亮当前空，其余显示灰色答案；
+   * result：全部还原为词典答案。 */
+  function renderSlots(text, a, mode, focusSlot) {
+    return String(text || '').replace(/\{\{\s*b(\d+)\s*\}\}/g, function (all, n) {
+      var slot = 'b' + n, b = null;
+      for (var i = 0; i < a.blanks.length; i++) {
+        if (a.blanks[i].slot === slot) { b = a.blanks[i]; break; }
       }
-      return s;
+      if (!b) return esc(all);
+      if (mode === 'reading') return '<mark class="ar-hl">' + esc(b.surface || b.answer) + '</mark>';
+      if (mode === 'answer') {
+        return slot === focusSlot
+          ? '<span class="ar-slot">____</span>'
+          : '<span class="ar-locked">' + esc(b.surface || b.answer) + '</span>';
+      }
+      return '<mark class="ar-hl">' + esc(b.answer) + '</mark>';
+    });
+  }
+  function textOf(a, mode, focusSlot) {
+    return a.paragraphs.map(function (p) {
+      return renderSlots(p, a, mode || 'reading', focusSlot);
     }).join('</p><p>');
+  }
+  /* 只截取包含指定 slot 的那一句，避免学生在整篇里找空 */
+  function slotSentence(a, slot) {
+    var b = null;
+    for (var i = 0; i < a.blanks.length; i++) {
+      if (a.blanks[i].slot === slot) { b = a.blanks[i]; break; }
+    }
+    var text = (b && a.paragraphs[b.paragraph]) || a.paragraphs.join(' ');
+    var parts = String(text).match(/[^.!?。！？]+[.!?。！？]?/g) || [text];
+    var re = new RegExp('\\{\\{\\s*' + escapeReg(slot) + '\\s*\\}\\}');
+    for (var k = 0; k < parts.length; k++) {
+      if (re.test(parts[k])) return parts[k].trim();
+    }
+    return String(text).trim();
   }
   function render() {
     var el = body(); if (!el) return;
@@ -380,7 +523,7 @@ var Article = (function () {
       el.innerHTML = '<div class="ar-card">' +
         '<div class="ar-kicker">' + esc(a.theme) + ' · ' + (a.source === 'ai' ? 'AI 生成语境' : '离线语境包') + '</div>' +
         '<h3 class="ar-title">' + esc(a.title) + '</h3>' +
-        '<p class="ar-text">' + textOf(a, true) + '</p>' +
+        '<p class="ar-text">' + textOf(a, 'reading') + '</p>' +
         (a.translation ? '<div class="ar-zh' + (state.showZh ? ' on' : '') + '" onclick="Article.toggleZh()">' +
           '<b>中文大意 · ' + (state.showZh ? '点击收起' : '点击展开') + '</b>' +
           (state.showZh ? '<div>' + esc(a.translation) + '</div>' : '') + '</div>' : '') +
@@ -419,8 +562,11 @@ var Article = (function () {
           (idx + 1 < a.blanks.length ? '下一个空' : '查看本篇结果') + '</button></div>';
       }
       el.innerHTML = '<div class="ar-card">' +
-        '<div class="ar-qhead">第 ' + (idx + 1) + ' / ' + a.blanks.length + ' 空 · 已评 ' + done + ' 题</div>' +
-        '<p class="ar-text ar-sentence">' + esc(a.paragraphs.join(' ')).replace(/_{3,}/, '<span class="ar-slot">____</span>') + '</p>' +
+        '<div class="ar-qhead">第 ' + (idx + 1) + ' / ' + a.blanks.length + ' 空 · 空位 ' + esc(b.slot) +
+          (b.surface && b.surface.toLowerCase() !== b.answer.toLowerCase()
+            ? '（文中词形：' + esc(b.surface) + '）' : '') + ' · 已评 ' + done + ' 题</div>' +
+        '<p class="ar-text ar-sentence">' +
+          renderSlots(slotSentence(a, b.slot), a, 'answer', b.slot) + '</p>' +
         '<div class="ar-opts">' + opts + '</div>' + fb + '</div>';
       return;
     }
@@ -431,8 +577,11 @@ var Article = (function () {
         var meta = Store.studyMeta(b.answer);
         var due = meta && isFinite(meta.due) && meta.due !== Infinity
           ? Math.max(0, Math.ceil(meta.due)) + ' 天后复习' : '进入复习队列';
+        var form = (b.surface && b.surface.toLowerCase() !== b.answer.toLowerCase())
+          ? '文中 ' + esc(b.surface) + ' · ' : '';
         return '<div class="ar-row"><b>' + esc(b.answer) + '</b><span>' + esc(b.meaning) + '</span>' +
-          '<em>' + (state.rated[i] === 3 ? '认识' : (state.rated[i] === 2 ? '犹豫' : '忘了')) + ' · ' + due + '</em></div>';
+          '<em>' + esc(b.slot || ('b' + (i + 1))) + ' · ' + form +
+          (state.rated[i] === 3 ? '认识' : (state.rated[i] === 2 ? '犹豫' : '忘了')) + ' · ' + due + '</em></div>';
       }).join('');
       setBar(a.blanks.length, a.blanks.length);
       el.innerHTML = '<div class="ar-card">' +
@@ -512,6 +661,9 @@ var Article = (function () {
     toggleZh: toggleZh, pick: pick, rate: rate, next: next,
     pickWords: pickWords, buildPrompt: buildPrompt, parseArticle: parseArticle,
     localFallback: localFallback, generate: generate,
+    normalizeArticle: normalizeArticle, extractSlots: extractSlots,
+    inflections: inflections, renderSlots: renderSlots,
+    slotSentence: slotSentence, textOf: textOf,
     state: function () { return state; },
     _render: render
   };

@@ -23,7 +23,7 @@
 | 今日任务 | 按 FSRS 状态自动组卷：新学 → 复习 → 巩固闭环，20 词/轮；多轮差异化组卷（换一批 / 错题回炉），三种排序（字母/主题/随机），本轮与今日累计分母分开统计并云同步 |
 | 全量进度 | 4110 词逐一显示练习次数、熟练度、红绿状态；A–Z 字母索引与每字母学习统计 |
 | 专项训练 | 熟词僻义 100 题、1007 核心变体词熟练度（100 精修 + 564 高频688 + 343 必考）、词形发散复习、错因回流 |
-| 文章化背词 | 到期词/高危词自动成篇：通读 → 语境填词 → 三档自评 → 回流同一套 FSRS；运行时调用免密钥大模型生成，无网自动降级为词库例句离线语境包。本期不新增付费点 |
+| 文章化背词 | 到期词/高危词自动成篇：通读 → 语境填词 → 三档自评 → 回流同一套 FSRS；用显式 `{{bN}}` slot 绑定目标词与空位，支持乱序、同段多空与词形变化；运行时调用免密钥大模型生成，无网自动降级为词库例句离线语境包。本期不新增付费点 |
 | 学习激励 | 等级、里程碑、连续打卡、高考倒计时仪表盘、学习成效趋势 |
 | 账号与云端 | 手机号 OTP / 微信登录；学习状态、权益云端同步；游客可免费体验全部学习功能，进度本地暂存、登录后自动上云合并 |
 | 商业化 | 兑换码 = 学号，一码一号终身绑定；兑换即全包解锁；管理员后台（批次生成/作废/筛选/CSV 导出/统计） |
@@ -38,7 +38,7 @@
 | `app/` | **唯一可维护源**。`index.html` + `styles.css` + `js/`（config / cloud / fsrs / notices / lex / data / app / article / boot）+ `admin/`（兑换码后台，含「产品说明 · 使用场景」折叠面板）。用户端打开即应用本体：桌面居中预览，手机端全屏铺满；产品方案与变现位介绍只在后台可见 |
 | `prototype/` | 构建产物。`src/fsrs.js`、`src/lex.js` 是源文件副本；`index.html` 由 `tools/build_prototype.py` 内联生成，供轻量测试与离线预览 |
 | `data/product/` | 商品级数据源：`word_coverage.json`（4110 词）、`ai_paraphrase.json`（443 词自研释义）、`context_book.json`（4110 词全量补全版）、`context_examples_extra.txt`（224 词新增仿真例句源文件）、`context_ipa_autofill.json`（1000 词规则音标）、`colloc_book.json`（443 词 / 2302 搭配）、`quiz_book.json`（100 题）、`highfreq688.json`（688 高频词 / 考频排序）、`trap_variants.json`（1007 词 / 6991 条变体提示，三层：100 精修 + 564 高频688新词 + 343 必考）、`plan_book.json` |
-| `tools/` | 构建与校验流水线：`build_*.py` 生成数据/产物；`build_prototype.py` 内联多文件为单文件；`test_progress.js` / `test_cloud.js` / `test_daily.js` / `test_alpha.js` / `test_answerflow.js` / `test_pricing.js` / `test_orders.js` / `test_sticky.js` / `test_context.js` / `test_nav.js` / `test_daily_rounds.js` / `test_books.js` / `test_review.js` / `test_trap_access.js` / `test_weekly_export.js` / `test_pricing_v2.js` / `test_notices.js` / `test_highfreq_book.js` / `test_downloads.js` / `test_article_study.js` 为回归测试（共 20 组 769 项） |
+| `tools/` | 构建与校验流水线：`build_*.py` 生成数据/产物；`build_prototype.py` 内联多文件为单文件；`test_progress.js` / `test_cloud.js` / `test_daily.js` / `test_alpha.js` / `test_answerflow.js` / `test_pricing.js` / `test_orders.js` / `test_sticky.js` / `test_context.js` / `test_nav.js` / `test_daily_rounds.js` / `test_books.js` / `test_review.js` / `test_trap_access.js` / `test_weekly_export.js` / `test_pricing_v2.js` / `test_notices.js` / `test_highfreq_book.js` / `test_downloads.js` / `test_article_study.js` / `test_article_slot.js` 为回归测试（共 21 组 808 项） |
 | `docs/` | 教研与商品化方案文档 |
 | `output/` | 成品 PDF：训练册与体验样张 |
 | `data/`（根目录） | 素材库与教材原件（内部使用，见「版权与合规红线」） |
@@ -77,6 +77,7 @@ node tools/test_trap_access.js # 熟词僻义：首页100词口径/三层门禁1
 node tools/test_weekly_export.js # 周报完整版：深度归因/计划/图片与文字导出：31 项
 node tools/test_notices.js       # 站内触达：待办派生/忽略已读/断更召回/抢救小测：39 项
 node tools/test_article_study.js # 文章化背词：选词/生成协议/JSON校验/离线降级/FSRS回流：86 项
+node tools/test_article_slot.js  # 空位映射：乱序/同段多空/slot校验/词形与泄漏/定位渲染：39 项
 ```
 
 云端登录、兑换码等真实链路依赖线上域名，需通过分享链接访问测试。
@@ -116,7 +117,7 @@ node tools/test_article_study.js # 文章化背词：选词/生成协议/JSON校
 
 - **今日任务**：20 词闭环，可切换字母顺序 / 词义相近（77 个主题语义场）/ 随机（当日稳定）；多轮可「换一批新词」或「错题回炉」，错词间隔 3–5 题再出现，单轮同词最多 2 次；进度区分本轮作答与今日累计，会话状态随云同步。
 - **背单词**：选择题出题引擎，题型含僻义辨认、派生词、形近易混、词形归属、义项理解；非精修词用简化词义题 / 词性辨析题，答题结果回流到统一进度口径。
-- **文章化背词**：把 3–5 个到期词/高危词写进一篇连贯短文，先通读（可展开中文大意），再逐空填词，最后按「认识 / 犹豫 / 忘了」自评；写回原有义项卡、词形网与轻量进度，并给出下一篇推荐。短文在运行时由免密钥大模型生成（强制流式 + 应用自管 system 提示词），无网或生成失败自动切到词库例句离线语境包，页面明确标注来源。入口在首页推荐区与背词页顶部，本期不设付费墙。详见 `docs/文章化背词功能方案.md`。
+- **文章化背词**：把 3–5 个到期词/高危词写进一篇连贯短文，先通读（可展开中文大意），再逐空填词，最后按「认识 / 犹豫 / 忘了」自评；写回原有义项卡、词形网与轻量进度，并给出下一篇推荐。短文在运行时由免密钥大模型生成（强制流式 + 应用自管 system 提示词），无网或生成失败自动切到词库例句离线语境包，页面明确标注来源。入口在首页推荐区与背词页顶部，本期不设付费墙。详见 `docs/文章化背词功能方案.md`。空位与目标词通过显式 `{{bN}}` slot 一一绑定，通读/填词/结果三阶段按 slot 定位而非出现顺序，填词时只显示当前空所在句；解析层拦截 slot 重复/缺失/多余、词形不相容与目标词泄漏，旧 `____` 数据自动升级兼容。修复方案见 `docs/文章化背词空位映射修复方案.md`。
 - **发散复习**：一个核心词带出整族派生词与形近词，一网一张 FSRS 卡片（入口位于左侧导航最下端）。
 - **单词进度**：4110 词全量红绿列表 + A–Z 字母索引（每字母词数、已学数、掌握进度条），可与红绿筛选叠加。
 - **专项训练**：熟词僻义 100 题、1007 核心变体词熟练度反馈（含 688 高频词按考频排序）。
@@ -244,6 +245,7 @@ node tools/test_article_study.js # 文章化背词：选词/生成协议/JSON校
 | `docs/上线部署与管理员准备.md` | 上线部署步骤 + 管理员准备清单（云服务/自举/兑换码/运维） |
 | `docs/抗遗忘增值业务方案.md` | 抗遗忘增值业务头脑风暴与分阶段路线（站内提醒路线） |
 | `docs/文章化背词功能方案.md` | 文章化背词方案：选词、运行时 LLM 生成协议、JSON 校验、FSRS 回流与离线降级 |
+| `docs/文章化背词空位映射修复方案.md` | 目标词 ↔ 挖空位置错配的根因诊断、slot 协议与分层改造方案 |
 | `docs/熟词僻义专项商品化方案.md` | 熟词僻义单品方案 |
 | `docs/词汇教研体系v1.md` | 教研体系设计 |
 | `docs/首批100词精修规范.md` | 精修规范 |

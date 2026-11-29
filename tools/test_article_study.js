@@ -138,7 +138,7 @@ function installFakeLLM(T, json, calls){
   ok(!!parsed&&parsed.source==='ai','合法 AI 结果解析成功');
   ok(parsed&&parsed.blanks.length===3,'挖空题数量正确');
   ok(parsed&&parsed.blanks.every(b=>b.options.length===4),'每题四个选项');
-  ok(parsed&&parsed.paragraphs.join(' ').match(/_{3,}/g).length>=3,'短文含足够占位符');
+  ok(parsed&&parsed.paragraphs.join(' ').match(/\{\{b\d+\}\}/g).length>=3,'短文含足够 slot 标记（旧格式已升级）');
   D.ctx.wrapped='```json\n'+JSON.stringify(good)+'\n```';
   ok(!!D.ev("Article.parseArticle(wrapped,dw)"),'可剥离 Markdown 代码块');
   let bad=JSON.parse(JSON.stringify(good)); bad.blanks=[bad.blanks[0],bad.blanks[1]];
@@ -176,7 +176,7 @@ function installFakeLLM(T, json, calls){
   ok(off&&off.blanks.every(b=>b.options.length===4),'离线包每题四个选项');
   ok(off&&off.blanks.every(b=>b.options.indexOf(b.answer)>=0),'离线包答案在选项内');
   ok(off&&off.blanks.every(b=>!!b.meaning&&!!b.reason),'离线包带义项与解析');
-  ok(off&&off.paragraphs.some(p=>/_{3,}/.test(p)),'离线包例句已挖空');
+  ok(off&&off.paragraphs.some(p=>/\{\{b\d+\}\}/.test(p)),'离线包例句已挖空并标记 slot');
   ok(off&&off.blanks.every(b=>b.options.filter((x,i,a)=>a.indexOf(x)===i).length===4),'离线包选项无重复');
   const known=E.ev("['address']"); E.ctx.known=known;
   let off1=E.ev('Article.localFallback(known)');

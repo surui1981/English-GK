@@ -1107,6 +1107,7 @@ svg{display:block}
 .ar-text p{margin:0 0 10px}
 .ar-hl{background:#d1fae5;color:#065f46;padding:1px 3px;border-radius:4px;font-weight:600}
 .ar-slot{display:inline-block;min-width:56px;border-bottom:2px solid var(--accent);color:var(--accent);font-family:'Outfit',sans-serif;font-weight:700;letter-spacing:2px;text-align:center}
+.ar-locked{color:var(--ink-3);background:var(--line-2);border-radius:4px;padding:0 3px;font-size:.92em}
 .ar-zh{margin-top:14px;background:var(--canvas);border-radius:var(--r-m);padding:12px;font-size:12px;color:var(--ink-2);line-height:1.8;cursor:pointer}
 .ar-zh b{display:block;color:var(--accent-deep);margin-bottom:2px}
 .ar-zh div{margin-top:6px;color:var(--ink-2)}

@@ -131,7 +131,7 @@ footer .mono{font-size:9.5px}
   <div class="status">
     <span class="badge">已上线 · b6c2e8d</span>
     <span class="badge dim">方案 + 核心功能 + 回归完成</span>
-    <span class="mono">20 组 / 769 项 / 0 失败</span>
+    <span class="mono">21 组 / 808 项 / 0 失败</span>
   </div>
 </header>
 
@@ -189,14 +189,14 @@ footer .mono{font-size:9.5px}
     <section class="sec">
       <div class="sec-h"><span class="sec-n mono">04</span><h2>测试汇报</h2><span class="note">全量回归</span></div>
       <div class="stats">
-        <div class="stat"><div class="v">20</div><div class="l">测试组</div></div>
-        <div class="stat"><div class="v">769</div><div class="l">断言项</div></div>
+        <div class="stat"><div class="v">21</div><div class="l">测试组</div></div>
+        <div class="stat"><div class="v">808</div><div class="l">断言项</div></div>
         <div class="stat z"><div class="v">0</div><div class="l">失败</div></div>
-        <div class="stat"><div class="v">86</div><div class="l">本篇专项</div></div>
+        <div class="stat"><div class="v">125</div><div class="l">文章专项</div></div>
       </div>
       <div class="testlist">
         <div><span>test_progress</span><b>113</b></div>
-        <div><span>test_article_study</span><b>86</b></div>
+        <div><span>test_article_*</span><b>125</b></div>
         <div><span>test_cloud</span><b>53</b></div>
         <div><span>test_review</span><b>45</b></div>
         <div><span>test_trap_access</span><b>40</b></div>
@@ -217,8 +217,8 @@ footer .mono{font-size:9.5px}
         <div><span>test_alpha</span><b>18</b></div>
       </div>
       <div class="card" style="margin-top:10px">
-        <h3>86 项专项测试覆盖</h3>
-        <p>选词来自真实记忆状态 · 提示词与隐私边界 · JSON 硬校验（空数/选项/答案归属/sense_id）· 在线流式生成与当天缓存 · 离线语境包 · 完整状态机 · FSRS 回流 · 断网端到端 · 入口与构建产物。</p>
+        <h3>125 项文章专项覆盖</h3>
+        <p>选词/提示词/JSON 硬校验/流式生成与缓存/离线包/状态机/FSRS 回流/断网端到端；新增 slot 身份协议、乱序与同段多空、词形与泄漏、按 slot 定位渲染与正确回流。</p>
       </div>
     </section>
 
@@ -244,7 +244,7 @@ footer .mono{font-size:9.5px}
         <dl class="kv">
           <dt>方案</dt><dd>docs/文章化背词功能方案.md</dd>
           <dt>实现</dt><dd>app/js/article.js · s-article · cloud.getClient()</dd>
-          <dt>测试</dt><dd>tools/test_article_study.js（86 项）</dd>
+          <dt>测试</dt><dd>tools/test_article_{study,slot}.js（125 项）</dd>
           <dt>提交</dt><dd class="mono">b6c2e8d · origin/main</dd>
           <dt>线上</dt><dd class="mono">shici-english-gk · 分享链接不变</dd>
         </dl>
