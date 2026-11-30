@@ -1092,8 +1092,14 @@ svg{display:block}
 }
 
 /* ============ 文章化背词 ============ */
-.ar-entry{background:linear-gradient(120deg,#f2fbf7,#fff)!important;border-color:#bfe3d8!important}
-.ar-entry .k{background:#e6f7f0;color:#0f766e}
+/* 首页「文章化背词」入口：浅色卡片必须配深色文字，避免继承 .hero-entry 的白字导致看不清 */
+.ar-entry{background:linear-gradient(120deg,#eaf8f1,#fff)!important;border:1.5px solid #7fd4b4!important;color:var(--ink)!important;box-shadow:0 8px 22px -14px rgba(4,120,87,.5)!important}
+.ar-entry::after{background:rgba(16,185,129,.1)}
+.ar-entry .k{background:#d3f2e4;color:#065f46;font-weight:700}
+.ar-entry h4{color:var(--ink)}
+.ar-entry p{color:var(--ink-2);opacity:1}
+.ar-entry .go{background:var(--accent-deep);color:#fff}
+.ar-entry:hover{border-color:var(--accent)!important;box-shadow:0 10px 26px -12px rgba(4,120,87,.6)!important}
 .ar-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:22px 16px;box-shadow:var(--shadow-s)}
 .ar-loading{text-align:center;padding:36px 8px}
 .ar-loading b{display:block;margin-top:16px;font-size:14px;color:var(--ink)}
