@@ -279,6 +279,8 @@ var CloudStore = (function () {
       return Promise.resolve(false);
     }
     var snap = Store.snapshot();
+    /* 云端单条 learning_state 记录标注学段，避免切换资料包后误合并别的学段进度 */
+    snap.state._stage = (typeof Store.stage === 'function') ? Store.stage() : 'gaokao';
     pushing = true;
     dirty = false;
     var ls = cloud.database.from('learning_state').upsert(

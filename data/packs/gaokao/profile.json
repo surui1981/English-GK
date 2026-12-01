@@ -1,0 +1,29 @@
+{
+  "stage": "gaokao",
+  "label": "高考英语",
+  "shortLabel": "高考",
+  "examDate": "2027-06-07",
+  "totalWords": 4110,
+  "tiers": {
+    "free": 100,
+    "materials": 664,
+    "all": 1007
+  },
+  "themePrefix": "T-",
+  "copy": {
+    "countdown": "距 2027 高考",
+    "progressLabel": "备考词库掌握进度",
+    "homeTitle": "首页 · 今日任务",
+    "progressLine": "红=新词 · 绿=已学完 · 4110 词全量"
+  },
+  "dataFiles": {
+    "words": "words.json",
+    "collocations": "collocations.json",
+    "quizzes": "quizzes.json",
+    "traps": "traps.json",
+    "highfreq": "highfreq.json",
+    "plans": "plans.json",
+    "coverage": "coverage.json",
+    "paraphrases": "paraphrases.json"
+  }
+}

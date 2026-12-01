@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "defaultStage": "gaokao",
+  "stages": [
+    {
+      "id": "gaokao",
+      "label": "高考英语",
+      "short": "高考",
+      "dir": "gaokao",
+      "status": "active"
+    },
+    {
+      "id": "junior",
+      "label": "初中英语",
+      "short": "初中",
+      "dir": "junior",
+      "status": "sample"
+    },
+    {
+      "id": "primary",
+      "label": "小学英语",
+      "short": "小学",
+      "dir": "primary",
+      "status": "planned"
+    }
+  ]
+}

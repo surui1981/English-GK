@@ -48,6 +48,39 @@
     return false;
   }
   window.__requireLogin = requireLogin;
+  /* 供回归测试读取问候逻辑（只读，不改变渲染行为） */
+  window.__greet = { word: greetWord, mask: maskPhone, render: renderGreeting };
+  /* 供回归测试读取学段切换与文案（只读，不改变渲染行为） */
+  window.__stage = { render: renderStageSwitch, copy: applyStageCopy };
+
+  /* 时段问候：凌晨/早上/下午/晚上自动切换 */
+  function greetWord() {
+    var h = new Date().getHours();
+    if (h < 5) return '夜深了';
+    if (h < 11) return '早上好';
+    if (h < 14) return '中午好';
+    if (h < 18) return '下午好';
+    return '晚上好';
+  }
+  /* 手机号脱敏：保留前 3 后 4 位，中间星号，避免完整号码暴露 */
+  function maskPhone(phone) {
+    var s = String(phone || '').replace(/\D/g, '');
+    if (s.length === 11) return s.slice(0, 3) + '****' + s.slice(7);
+    if (s.length >= 7) return s.slice(0, 3) + '****' + s.slice(-4);
+    return s;
+  }
+  /* 首页问候语：登录用户=时段问候+脱敏手机号；游客=通用问候 */
+  function renderGreeting(session) {
+    var el = byId('cdGreet');
+    if (!el) return;
+    var u = (session && session.user) || {};
+    var phone = u.phone || u.phone_number || u.mobile || '';
+    if (session && phone) {
+      el.textContent = greetWord() + '，' + maskPhone(phone);
+    } else {
+      el.textContent = greetWord() + '，同学';
+    }
+  }
 
   function renderAuthUI(session) {
     var loggedIn = !!session;
@@ -60,6 +93,7 @@
     var av = byId('userAvatar'); if (av) av.textContent = (name || '同').slice(0, 1);
     var badge = byId('userTier');
     if (badge) badge.textContent = loggedIn ? (Store.hasAll() ? '全包用户' : '普通用户') : '游客';
+    renderGreeting(session);
   }
 
   /* 展示当前账号绑定的兑换码（学号） */
@@ -221,13 +255,18 @@
   function enterApp(session) {
     return CloudStore.load().then(function (remote) {
       var local = Store.snapshot();
-      if (remote && remote.state) {
-        Store.hydrate(mergeStates(local.state, remote.state), remote.entitlements);
+      var curStage = (typeof Store.stage === 'function') ? Store.stage() : 'gaokao';
+      var remoteState = remote && remote.state;
+      /* 云端快照带学段标记：不同学段不得互相合并，权益仍照常恢复 */
+      var crossStage = !!(remoteState && remoteState._stage && remoteState._stage !== curStage);
+      if (remoteState && !crossStage) {
+        Store.hydrate(mergeStates(local.state, remoteState), remote.entitlements);
         CloudStore.push(); // 合并结果立即回写云端，游客进度完成上云
       } else {
         Store.hydrate(local.state,
           (remote && remote.entitlements) ? remote.entitlements : local.entitlements);
         CloudStore.push();
+        if (crossStage) CloudStore.setStatus('当前资料包进度按本地保存', false);
       }
       Store.setSyncHook(CloudStore.schedulePush);
       CloudStore.markReady();
@@ -294,7 +333,43 @@
     });
   }
 
+  /* 启动页学段切换条：渲染各学段按钮，点击切换后重载以重建全部数据 */
+  function renderStageSwitch() {
+    var box = byId('stageSwitch');
+    if (!box || typeof Stage === 'undefined') return;
+    var cur = Stage.current();
+    var opts = Stage.options();
+    var html = '<span class="ss-label">资料</span>' + opts.map(function (s) {
+      return '<button class="ss-btn' + (s.id === cur ? ' on' : '') + '"' +
+        ' onclick="Stage && Stage.switchTo(\'' + s.id + '\')">' + escHtml(s.short || s.label) + '</button>';
+    }).join('');
+    box.innerHTML = html;
+  }
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  /* 应用当前学段的静态文案（倒计时标签 / 进度标签），供切换学段后刷新 */
+  function applyStageCopy() {
+    if (typeof Stage === 'undefined') return;
+    var p = Stage.profile();
+    var copy = p.copy || {};
+    var set = function (id, v) {
+      var el = byId(id);
+      if (el && v) el.textContent = v;
+    };
+    set('cdLabel', copy.countdown);
+    set('cdProgressLabel', copy.progressLabel);
+  }
+
   function start() {
+    /* 多学段：先按当前学段重绑定 CTX_*、渲染切换条与静态文案，再走原有启动流程 */
+    if (typeof Stage !== 'undefined') {
+      Stage.init();
+      renderStageSwitch();
+      applyStageCopy();
+    }
     wire();
     CloudStore.restoreAuth().then(function (res) {
       if (!res.session) {

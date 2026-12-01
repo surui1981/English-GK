@@ -33,11 +33,13 @@
           <!-- ===== HOME ===== -->
           <section class="screen on" id="s-home">
             <div class="ptop">
-              <!-- 高考倒计时置顶：首屏建立备考紧迫感 -->
+              <!-- 学段切换：启动页即可切换高考 / 初中资料包 -->
+              <div class="stage-switch" id="stageSwitch"></div>
+              <!-- 倒计时置顶：首屏建立备考紧迫感 -->
               <div class="countdown">
                 <div class="cd-top">
                   <div>
-                    <div class="lbl">距 2027 高考</div>
+                    <div class="lbl" id="cdLabel">距 2027 高考</div>
                     <div class="num"><span id="cdDays">203</span><small>天</small></div>
                   </div>
                   <div class="r">
@@ -45,11 +47,11 @@
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4-3 5-3 9a4 4 0 0 0 7 2.6C18 11 15 6 12 2Z" opacity=".9"/></svg>
                       连续打卡 <span id="kpiStreak">0</span> 天
                     </div>
-                    <div class="cd-greet">晚上好，林同学</div>
+                    <div class="cd-greet" id="cdGreet">你好，同学</div>
                   </div>
                 </div>
                 <div class="cd-meter">
-                  <div class="cd-mrow"><span class="t">备考词库掌握进度</span><span class="v"><b id="cdLearned">0</b> / <span id="cdTotal">4110</span> 词</span></div>
+                  <div class="cd-mrow"><span class="t" id="cdProgressLabel">备考词库掌握进度</span><span class="v"><b id="cdLearned">0</b> / <span id="cdTotal">4110</span> 词</span></div>
                   <div class="cd-track"><i id="cdBar"></i></div>
                 </div>
                 <div class="cd-stats">
@@ -505,7 +507,7 @@
               <div class="prof-head" id="memberHead" style="display:none">
                 <div class="avatar" id="userAvatar">林</div>
                 <div>
-                  <h3><span id="userName">林同学</span><span class="vipchip" id="userTier">普通用户</span></h3>
+                  <h3><span id="userName">同学</span><span class="vipchip" id="userTier">游客</span></h3>
                   <p>高三 · 累计学习 <span id="kpiMinutes">0</span> 分钟 · <span id="kpiStreak2">0</span> 天连续</p>
                 </div>
               </div>
@@ -634,6 +636,7 @@
 <script src="js/notices.js"></script>
 <script src="js/lex.js"></script>
 <script src="js/data.js"></script>
+<script src="js/stage.js"></script>
 <script src="js/app.js"></script>
 <script src="js/article.js"></script>
 <script src="js/boot.js"></script>

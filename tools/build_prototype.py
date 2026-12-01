@@ -45,49 +45,89 @@ def write(p, s):
 
 
 def refresh_data():
-    """从数据源刷新三个生成物，避免手改被覆盖。"""
+    """从学段资料包刷新生成物，避免手改被覆盖。
+
+    多学段解耦：data/packs/<stage>/ 每包含 profile.json + 统一词表（主键 w）。
+    产出的 data.js 含：
+      STAGE_MANIFEST  学段清单
+      STAGE_PROFILES  各学段 profile 字典
+      STAGE_PACKS     各学段数据字典（books/words/... 及 coverage  slim 版）
+      CTX_*           默认学段的兼容别名（页面旧代码继续用）
+    """
     for name in ('fsrs.js', 'lex.js'):
         shutil.copyfile(os.path.join(SRC, name), os.path.join(APP, 'js', name))
 
-    def inject_json(filename, varname, note):
-        p = os.path.join(ROOT, 'data', 'product', filename)
-        if not os.path.exists(p):
-            return ''
-        data = json.load(open(p, encoding='utf-8'))
-        return ('/* %s · 由 tools/build_*.py 生成 */\nvar %s = %s;\n'
-                % (note, varname, json.dumps(data, ensure_ascii=False)))
+    packs_root = os.path.join(ROOT, 'data', 'packs')
+    manifest_path = os.path.join(packs_root, 'manifest.json')
+    if not os.path.exists(manifest_path):
+        raise SystemExit('缺少 data/packs/manifest.json，请先运行资料迁移')
+    manifest = json.load(open(manifest_path, encoding='utf-8'))
 
-    def coverage_js():
-        p = os.path.join(ROOT, 'data', 'product', 'word_coverage.json')
-        if not os.path.exists(p):
-            return ''
-        data = json.load(open(p, encoding='utf-8'))
-        keep = ('w', 'ipa', 'pos', 'theme', 'tier', 'deep', 'sense_count', 'is_phrase')
-        slim = lambda w: {k: w[k] for k in keep if k in w}
+    # 兼容别名：pack 数据文件键 → 旧 CTX 变量名
+    ALIAS = {
+        'words': 'CTX_BOOK',
+        'collocations': 'CTX_COLLOC',
+        'quizzes': 'CTX_QUIZ',
+        'traps': 'CTX_TRAP',
+        'highfreq': 'CTX_HIGHFREQ',
+        'plans': 'CTX_PLAN',
+        'paraphrases': 'CTX_PARAPHRASE',
+    }
+    COVERAGE_KEYS = ('w', 'ipa', 'pos', 'theme', 'tier', 'deep', 'sense_count', 'is_phrase')
+
+    def coverage_slim(data):
+        slim = lambda w: {k: w[k] for k in COVERAGE_KEYS if k in w}
         all_words = [slim(w) for w in data.get('words', [])]
         required = [w for w in all_words if w.get('tier') == 'required']
         recommended = [w for w in all_words if w.get('tier') == 'recommended']
-        payload = OrderedDict([
+        return OrderedDict([
             ('meta', data.get('meta', {})),
             ('all', all_words),
             ('required', required),
             ('recommended_sample', recommended[:80]),
             ('recommended_total', len(recommended)),
         ])
-        return ('/* 全包覆盖层 · 已移除教材原始释义字段 · all 为全量进度词表 */\n'
-                'var CTX_COVERAGE = %s;\n' % json.dumps(payload, ensure_ascii=False))
 
-    js = '\n'.join(filter(None, [
-        inject_json('context_book.json', 'CTX_BOOK', '《仿真语境版》成书数据'),
-        inject_json('colloc_book.json', 'CTX_COLLOC', '《高频搭配速记手册》成书数据'),
-        inject_json('quiz_book.json', 'CTX_QUIZ', '《熟词僻义100题训练册》成书数据'),
-        inject_json('trap_variants.json', 'CTX_TRAP', '熟词僻义 · 高考常考变体词汇数据'),
-        inject_json('highfreq688.json', 'CTX_HIGHFREQ', '《高考核心高频688词》成书数据'),
-        inject_json('plan_book.json', 'CTX_PLAN', '《30天冲刺计划表》成书数据'),
-        coverage_js(),
-        inject_json('ai_paraphrase.json', 'CTX_PARAPHRASE', '必考层 · 自研释义改写数据'),
-    ]))
-    write(os.path.join(APP, 'js', 'data.js'), js.rstrip() + '\n')
+    profiles = OrderedDict()
+    packs = OrderedDict()
+    for stage_info in manifest.get('stages', []):
+        stage = stage_info['id']
+        sdir = os.path.join(packs_root, stage_info.get('dir', stage))
+        profile_path = os.path.join(sdir, 'profile.json')
+        if not os.path.exists(profile_path):
+            continue
+        profile = json.load(open(profile_path, encoding='utf-8'))
+        profiles[stage] = profile
+        pack = OrderedDict()
+        for key, fname in (profile.get('dataFiles') or {}).items():
+            fpath = os.path.join(sdir, fname)
+            if not os.path.exists(fpath):
+                continue
+            d = json.load(open(fpath, encoding='utf-8'))
+            if key == 'coverage':
+                pack[key] = coverage_slim(d)
+            elif key == 'lex' and isinstance(d, dict) and 'words' in d:
+                # LEX 是数组；lex.json 沿用 {meta, words} 封装，打包时解包
+                pack[key] = d['words']
+            else:
+                pack[key] = d
+        packs[stage] = pack
+
+    default = manifest.get('defaultStage', 'gaokao')
+    default_pack = packs.get(default, {})
+    lines = [
+        '/* 学段资料包数据 · 由 tools/build_prototype.py 从 data/packs 生成，请勿手改 */',
+        'var STAGE_MANIFEST = %s;' % json.dumps(manifest, ensure_ascii=False),
+        'var STAGE_PROFILES = %s;' % json.dumps(profiles, ensure_ascii=False),
+        'var STAGE_PACKS = %s;' % json.dumps(packs, ensure_ascii=False),
+        '/* 默认学段兼容别名：旧页面代码继续引用 CTX_*；切换学段由 stage.js 重绑定 */',
+    ]
+    for key, varname in ALIAS.items():
+        if key in default_pack:
+            lines.append('var %s = %s;' % (varname, json.dumps(default_pack[key], ensure_ascii=False)))
+    if 'coverage' in default_pack:
+        lines.append('var CTX_COVERAGE = %s;' % json.dumps(default_pack['coverage'], ensure_ascii=False))
+    write(os.path.join(APP, 'js', 'data.js'), '\n'.join(lines) + '\n')
 
 
 def build_bundle():

@@ -216,6 +216,12 @@ svg{display:block}
 
 /* ---------- home ---------- */
 /* 高考备考仪表盘：倒计时 + 备考进度 + 危机感数据，绑定真实学习数据 */
+/* 启动页学段切换条：浅色 chip，选中态用深绿底白字 */
+.stage-switch{display:flex;align-items:center;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.stage-switch .ss-label{font-size:11px;color:var(--ink-3);margin-right:2px}
+.stage-switch .ss-btn{font-size:12px;line-height:1;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink-2);cursor:pointer;transition:.15s}
+.stage-switch .ss-btn:hover{border-color:var(--accent);color:var(--accent-deep)}
+.stage-switch .ss-btn.on{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff;font-weight:600}
 .countdown{display:block;background:linear-gradient(135deg,#16211c 0%,var(--ink) 55%,#0b120f 100%);color:#fff;border-radius:var(--r-l);padding:14px 16px 13px;margin-bottom:16px;box-shadow:var(--shadow-m);position:relative;overflow:hidden}
 .countdown::before{content:"";position:absolute;right:-30px;top:-50px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(244,63,94,.16),rgba(244,63,94,0) 68%)}
 .cd-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}

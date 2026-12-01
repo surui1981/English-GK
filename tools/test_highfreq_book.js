@@ -55,7 +55,7 @@ ok(hf.meta.freq_range && hf.meta.freq_range[1]===310,'考频区间上限 310');
 console.log('\n=== 2. 数据注入：CTX_HIGHFREQ 进入前端 ===');
 ok(DATA.indexOf('var CTX_HIGHFREQ =')>=0,'data.js 注入 CTX_HIGHFREQ');
 ok(PROTO.indexOf('var CTX_HIGHFREQ =')>=0,'单文件原型注入 CTX_HIGHFREQ');
-ok(/inject_json\('highfreq688\.json', 'CTX_HIGHFREQ'/.test(BUILD),'构建脚本注入规则已登记（重建不丢）');
+ok(/'highfreq': 'CTX_HIGHFREQ'/.test(BUILD) && /"highfreq": "highfreq.json"/.test(fs.readFileSync(path.join(ROOT,'data/packs/gaokao/profile.json'),'utf8')),'构建脚本按学段资料包登记 CTX_HIGHFREQ 注入规则（重建不丢）');
 
 console.log('\n=== 3. 资料页入口卡片 ===');
 ok(HTML.indexOf('id="highfreqCard"')>=0,'资料商店新增 688 词表入口卡片');

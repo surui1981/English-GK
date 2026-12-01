@@ -1,0 +1,165 @@
+/* 多学段资料包专项验证：manifest / w 主键 / Stage 适配 / 启动页切换 / 进度隔离
+ * 运行：node tools/test_stage_pack.js
+ */
+const fs = require('fs');
+const vm = require('vm');
+const path = require('path');
+const ROOT = path.join(__dirname, '..');
+const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
+const script = read('prototype/index.html').match(/<script>([\s\S]*?)<\/script>/)[1];
+const HTML = read('app/index.html');
+const BOOT = read('app/js/boot.js');
+const STAGE = read('app/js/stage.js');
+const APP = read('app/js/app.js');
+const CSS = read('app/styles.css');
+const MANIFEST = JSON.parse(read('data/packs/manifest.json'));
+const GAOKAO_PROFILE = JSON.parse(read('data/packs/gaokao/profile.json'));
+const JUNIOR_PROFILE = JSON.parse(read('data/packs/junior/profile.json'));
+let PASS = 0, FAIL = 0;
+function ok(cond, msg) {
+  if (cond) { PASS++; console.log('  PASS  ' + msg); }
+  else { FAIL++; console.log('  FAIL  ' + msg); }
+}
+
+function mk(id) {
+  return {
+    id, _html: '', _text: '', dataset: {}, style: {},
+    classList: { toggle() {}, add() {}, remove() {}, contains() { return false; } },
+    get innerHTML() { return this._html; }, set innerHTML(v) { this._html = String(v); },
+    get textContent() { return this._text; }, set textContent(v) { this._text = String(v); },
+    addEventListener() {}, appendChild() {}, querySelector() { return null; },
+    querySelectorAll() { return []; }, scrollTop: 0, focus() {}, click() {}
+  };
+}
+function makeCtx(seed) {
+  const els = {}, store = Object.assign({}, seed || {});
+  const document = {
+    getElementById(id) { return els[id] || (els[id] = mk(id)); },
+    querySelector() { return mk('q'); }, querySelectorAll() { return []; },
+    createElement(t) { return mk(t); }, addEventListener() {},
+    body: mk('body'), documentElement: mk('html'), visibilityState: 'visible', readyState: 'complete'
+  };
+  const ctx = {
+    console, document, Symbol, Date,
+    localStorage: {
+      getItem(k) { return k in store ? store[k] : null; },
+      setItem(k, v) { store[k] = String(v); },
+      removeItem(k) { delete store[k]; }
+    },
+    sessionStorage: { getItem() { return null; }, setItem() {}, removeItem() {} },
+    URL: global.URL, location: { href: 'https://x.com/', origin: 'https://x.com', assign() {}, reload() {} },
+    history: { replaceState() {} },
+    setTimeout() { return 0; }, clearTimeout() {}, setInterval() { return 0; }, clearInterval() {},
+    requestAnimationFrame() { return 0; },
+    Promise, parseInt, parseFloat, isFinite, alert() {}, confirm() { return true; }, print() {}
+  };
+  ctx.window = ctx; ctx.globalThis = ctx;
+  vm.createContext(ctx); vm.runInContext(script, ctx, { filename: 'index.html' });
+  return { ctx, ev: e => vm.runInContext(e, ctx), el: id => document.getElementById(id), store };
+}
+
+console.log('\n=== 1. 源码与清单结构 ===');
+ok(fs.existsSync(path.join(ROOT, 'data/packs/gaokao/profile.json')), '高考资料包 profile 存在');
+ok(fs.existsSync(path.join(ROOT, 'data/packs/junior/profile.json')), '初中资料包 profile 存在');
+ok(MANIFEST.defaultStage === 'gaokao', '默认学段为高考（兼容老数据）');
+ok(MANIFEST.stages.some(s => s.id === 'junior' && s.status === 'sample'), '初中包标记为样例');
+ok(MANIFEST.stages.some(s => s.id === 'primary' && s.status === 'planned'), '小学包标记为规划中');
+ok(read('app/js/data.js').indexOf('var STAGE_MANIFEST') >= 0, 'data.js 输出学段清单');
+ok(read('app/js/data.js').indexOf('var STAGE_PACKS') >= 0, 'data.js 输出各学段数据包');
+ok(read('app/js/data.js').indexOf('var STAGE_PROFILES') >= 0, 'data.js 输出学段配置');
+ok(STAGE.indexOf('function stateKey') >= 0, 'Stage 提供进度隔离 key');
+ok(HTML.indexOf('id="stageSwitch"') >= 0, '启动页含学段切换容器');
+ok(HTML.indexOf('js/stage.js') >= 0, '页面在 data.js 之后载入 stage.js');
+ok(BOOT.indexOf('Stage.init()') >= 0 && BOOT.indexOf('renderStageSwitch()') >= 0, '启动流程渲染学段切换条');
+ok(CSS.indexOf('.stage-switch') >= 0 && CSS.indexOf('.ss-btn.on') >= 0, '切换条与选中态样式存在');
+ok(APP.indexOf('examDateFromProfile') >= 0 && APP.indexOf('GAOKAO_DATE') < 0, '倒计时日期改由学段配置提供');
+ok(read('app/js/cloud.js').indexOf('snap.state._stage') >= 0, '云端快照标注学段');
+ok(BOOT.indexOf('crossStage') >= 0, '登录恢复时拦截跨学段进度合并');
+
+console.log('\n=== 2. 统一主键 w 与包数据 ===');
+const C = makeCtx();
+const packs = C.ev('Stage.packs()');
+const profiles = C.ev('Stage.profiles()');
+let wTotal = 0, wBad = 0;
+Object.keys(packs).forEach(stage => {
+  Object.keys(packs[stage]).forEach(key => {
+    const box = packs[stage][key];
+    const rows = Array.isArray(box) ? box
+      : (box && (box.words || box.questions || box.all)) || [];
+    rows.forEach(r => { if (r && typeof r === 'object') { wTotal++; if (!('w' in r)) wBad++; } });
+  });
+});
+ok(wBad === 0, '全部学段数据包记录都有 w 主键（' + wTotal + ' 条）');
+ok(C.ev('Stage.packs().gaokao.words.words.length') === 4110, '高考包 4110 词已迁移');
+ok(C.ev('Stage.packs().junior.words.words.length') === 20, '初中样例包 20 词已就位');
+ok(C.ev("Stage.packs().junior.words.words.every(function(x){return typeof x.w==='string'&&x.w.length>0;})"), '初中包词主键均为非空字符串');
+ok(profiles.gaokao.examDate === '2027-06-07', '高考考试日期来自 profile');
+ok(profiles.junior.examDate === '2027-06-20', '初中考试日期来自 profile');
+ok(GAOKAO_PROFILE.tiers.all === 1007 && JUNIOR_PROFILE.tiers.all === 20, '两学段分层配置独立');
+ok(C.ev('CTX_BOOK.words.length') === 4110, '默认学段下 CTX_BOOK 仍指向高考词表（旧代码兼容）');
+ok(C.ev('LEX.length') === 100, '默认 LEX 仍为高考 100 精修词');
+ok(C.ev('Stage.packs().junior.lex.length') === 20, '初中包携带 20 条精修词条');
+
+console.log('\n=== 3. Stage 切换 API ===');
+ok(C.ev('Stage.current()') === 'gaokao', '无本地偏好时当前为高考');
+ok(JSON.stringify(C.ev('Stage.options().map(function(s){return s.id;})')) === '["gaokao","junior"]', '切换条只暴露可用学段（小学隐藏）');
+ok(C.ev("Stage.stateKey('shici_state_v1')") === 'shici_state_v1', '默认学段沿用原状态 key');
+ok(C.ev("Stage.select('junior')") === true, '可选择初中样例包');
+ok(C.ev('Stage.current()') === 'junior', '选择后当前学段为初中');
+ok(C.ev('CTX_BOOK.words.length') === 20, 'CTX_BOOK 被重绑定到初中词表');
+ok(C.ev('CTX_TRAP.words.length') === 3, 'CTX_TRAP 被重绑定到初中熟词僻义');
+ok(C.ev('LEX.length') === 20 && C.ev('LEX[0].w') === 'achieve', 'LEX 被重绑定到初中精修词（背词页取词随之切换）');
+ok(C.ev('CTX_BOOK.meta.coverage.current_words') === 20, '初中 meta 兼容图书详情渲染口径');
+ok(C.ev("(function(){try{renderBook();renderBook2();return true;}catch(e){return false;}})()"), '初中资料详情页渲染不抛错');
+ok(C.ev('Stage.profile().examDate') === '2027-06-20', 'profile() 返回当前学段配置');
+ok(C.ev("Stage.profile('gaokao').examDate") === '2027-06-07', 'profile(id) 可指定学段');
+ok(C.ev("Stage.select('primary')") === false, '未建包的小学不可切换');
+ok(C.ev("Stage.select('bogus')") === false, '非法学段不可切换');
+ok(C.ev("Stage.stateKey('shici_state_v1')") === 'shici_state_v1_junior', '初中状态 key 带 _junior 后缀');
+ok(C.ev("Stage.select('gaokao')") === true, '可切回高考学段');
+ok(C.ev('LEX.length') === 100 && C.ev('CTX_BOOK.words.length') === 4110, '切回高考后恢复原词库引用');
+ok(C.ev("Stage.select('junior')") === true, '再次切回初中继续后续验收');
+
+console.log('\n=== 4. 启动页切换条与文案 ===');
+ok(C.ev('typeof window.__stage.render') === 'function', 'boot 暴露切换条渲染钩子');
+C.ev('window.__stage.render()');
+const swHtml = C.el('stageSwitch').innerHTML;
+ok(swHtml.indexOf('高考') >= 0 && swHtml.indexOf('初中') >= 0, '切换条同时展示高考与初中');
+ok(/class="ss-btn on"[^>]*>初中/.test(swHtml), '当前学段按钮带选中态');
+ok(swHtml.indexOf("Stage.switchTo('junior')") >= 0, '按钮调用 Stage.switchTo 切换');
+C.ev('window.__stage.copy()');
+ok(C.el('cdLabel').textContent === '距 2027 中考', '倒计时文案切为中考');
+ok(C.el('cdProgressLabel').textContent === '初中词库掌握进度', '进度标签切为初中词库');
+const d = C.ev('examDateFromProfile()');
+ok(d.getFullYear() === 2027 && d.getMonth() === 5 && d.getDate() === 20, '倒计时日期按初中 profile 计算');
+ok(C.ev("getDailyPlan().words.slice(0,3).join(',')") === 'achieve,afford,agree', '切换学段后今日任务缓存失效，预览词来自初中');
+
+console.log('\n=== 5. 学习进度按学段隔离 ===');
+const G = makeCtx();
+ok(G.ev('Store.stage()') === 'gaokao', 'Store 当前学段跟随 Stage');
+ok(G.ev("Store.stateKey('shici_state_v1')") === 'shici_state_v1', '高考进度写原 key');
+G.ev('Store.practiceQuick("achieve",3);Store.save();');
+const gaokaoSnap = G.store['shici_state_v1'];
+ok(!!gaokaoSnap && gaokaoSnap.indexOf('achieve') >= 0, '高考进度写入 shici_state_v1');
+ok(!('shici_state_v1_junior' in G.store), '高考学习不产生初中 key');
+G.ev("Stage.select('junior')");
+ok(G.ev("Store.stateKey('shici_state_v1')") === 'shici_state_v1_junior', '切初中后状态 key 改变');
+G.ev('Store.save();');
+ok(G.store['shici_state_v1'] === gaokaoSnap, '写初中进度不覆盖高考快照');
+ok(!!G.store['shici_state_v1_junior'], '初中进度写入独立 key');
+G.ev('Store.grantMaterials();');
+ok(!!G.store['shici_entitlements_v1'], '权益仍写共享 key');
+ok(!('shici_entitlements_v1_junior' in G.store), '权益不按学段隔离（账号级资产）');
+
+/* 模拟页面重载：只预置初中 key，不得误读高考进度 */
+const R = makeCtx({ shici_stage_v1: 'junior', shici_state_v1: JSON.stringify({ quiz: { answered: 99 } }),
+  shici_state_v1_junior: JSON.stringify({ quiz: { answered: 7, right: 6, wrong: 1 } }) });
+ok(R.ev('Stage.current()') === 'junior', '重载后恢复初中学段偏好');
+ok(R.ev('Store.load().quiz.answered') === 7, '重载后只读初中进度（7）');
+const R2 = makeCtx({ shici_stage_v1: 'junior', shici_state_v1: JSON.stringify({ quiz: { answered: 99 } }) });
+ok(R2.ev('Store.load().quiz.answered') === 0, '初中无本地数据时不会误读高考进度');
+const R3 = makeCtx({ shici_state_v1: JSON.stringify({ quiz: { answered: 42 } }) });
+ok(R3.ev('Store.load().quiz.answered') === 42, '默认学段仍读到老数据');
+
+console.log('\n结果：' + PASS + ' 通过 / ' + FAIL + ' 失败');
+process.exit(FAIL ? 1 : 0);

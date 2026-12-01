@@ -182,7 +182,13 @@ let famQueue=[], famIdx=0, famFilter='all', famSched=null, famDone=0;
 let pgFilter='all', pgQuery='', pgShown=40, pgReviewQueue=null, pgReviewIdx=0, pgReviewWord=null;
 let pgLetter=''; // A-Z 字母筛选：空=全部；点选后只显示该字母开头的词
 let _gcLastLearned=null; // 成长看板：上次已学词数（用于数字滚动闪烁判定）
-const GAOKAO_DATE = new Date(2027, 5, 7); // 高考日期，月份 0-based：5 = 6 月
+/* 考试日期随学段变化：从 Stage.profile().examDate 读取（默认高考 2027-06-07）。
+ * 所有倒计时计算统一走这里，切换学段后自动按新 profile 计算。 */
+function examDateFromProfile(){
+  const raw=(typeof Stage!=='undefined'&&Stage.profile&&Stage.profile().examDate)||'2027-06-07';
+  const p=String(raw).split('-').map(Number);
+  return new Date(p[0],(p[1]||1)-1,p[2]||1);
+}
 let qIdx=0, qAnswered=false, qScore=0, qRight=0, qWrong=0, quizReflow=false;
 let twFilter='all', twQuery='', twShown=40, twLastWord='';
 let payPlan='year', payStage='plan', buyItem=null, couponUsed=false;
@@ -197,7 +203,7 @@ const META={
  's-study':['背单词卡','词卡正面是词，背面是释义、仿真语境例句、搭配与熟词僻义提示。必须翻面才能评价 —— 这是记忆算法唯一可靠的数据来源。'],
  's-article':['文章化背词','把待复习词放进一篇连贯短文：先通读，再语境填词，最后三档自评。结果回流同一套 FSRS，不另起记忆系统。'],
  's-fam':['发散复习','词形网专属复习：一个核心词带出整族派生词与形近词，三档评价喂给词形网 FSRS 卡片，按到期优先排期。'],
- 's-progress':['单词进度','全量 4110 词的练习次数与熟练度一目了然：红=新词优先复习，绿=已学完降低频率，点击即可快速学习。'],
+ 's-progress':['单词进度','全量词库的练习次数与熟练度一目了然：红=新词优先复习，绿=已学完降低频率，点击即可快速学习。'],
  's-book':['仿真语境版 · 图书详情','一词三义 + 仿真例句 + 真实搭配，单本 ¥2.9 买断，可免费试读真实内容（非样张占位）。'],
  's-book2':['高频搭配速记手册 · 图书详情','一词一组、按义项分组的高频搭配，词块整体记忆，可免费试读真实搭配卡。'],
  's-book3':['熟词僻义100题训练册 · 图书详情','100 题 / 100 词 / 100 个陷阱义，附高考常考变体词卡：词形、形近、搭配与常见义干扰，可免费试读 3 题。'],
@@ -215,7 +221,7 @@ const META={
 const NAVLIST=[
  ['s-home','首页','今日任务与推荐'],
  ['s-study','背单词','词卡与记忆算法'],
- ['s-progress','单词进度','4110 词 · 红绿复习'],
+ ['s-progress','单词进度','全量词 · 红绿复习'],
  ['s-quiz','专项训练','熟词僻义付费墙','pay'],
  ['s-review','学习复盘','失分地图 · 学习周报'],
  ['s-shop','资料商店','电商与订阅','pay'],
@@ -277,7 +283,9 @@ document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
  *   用户可切换段内排序：字母顺序 / 词义相近（主题语义场）/ 随机（当天稳定）。
  * 首页卡片展示三段构成与今日词预览；点击后用这份计划驱动背词页。 */
 function getDailyPlan(){
-  const key=dailyOrder+'-'+new Date().toDateString();
+  /* 缓存键带学段：切换资料包后必须重新组卷，不能沿用高考的今日计划 */
+  const stage=(typeof Stage!=='undefined'&&Stage.current)?Stage.current():'gaokao';
+  const key=stage+'-'+dailyOrder+'-'+new Date().toDateString();
   if(!dailyCache||dailyCache.key!==key){
     dailyCache={key:key,plan:Store.dailyPlan(dailyOrder)};
   }
@@ -1318,7 +1326,7 @@ function dailyWrapData(){
   const st=Store.stats();
   const learnedAll=(typeof CTX_COVERAGE!=='undefined'&&CTX_COVERAGE.all)?CTX_COVERAGE.all.length:4110;
   const remain=Math.max(0,learnedAll-Store.learnedCount());
-  const days=Math.max(0,Math.ceil((GAOKAO_DATE-new Date())/86400000));
+  const days=Math.max(0,Math.ceil((examDateFromProfile()-new Date())/86400000));
   return {
     right:sess.roundRight||studyRight, wrong:sess.roundWrong||studyWrong, answered:total,
     acc:total?Math.round((sess.roundRight||studyRight)/total*100):0,
@@ -1801,7 +1809,12 @@ function pgAll(){
   if(typeof CTX_COVERAGE==='undefined'||!CTX_COVERAGE||!CTX_COVERAGE.all)return [];
   return CTX_COVERAGE.all;
 }
-function pgPosOf(w){return (w&&w.pos&&w.pos.length)?w.pos.slice(0,3).join('/'):'';}
+function pgPosOf(w){
+  if(!w||!w.pos)return '';
+  if(Array.isArray(w.pos))return w.pos.slice(0,3).join('/');
+  /* 学段包可能把词性写成单字符串，兼容渲染 */
+  return String(w.pos);
+}
 /* A-Z 首字母：跳过前导非字母（如「(be) bound to」→ b、「(get/be)used to」→ g），
  * 短语词条因此能归入真实首字母，而不是落进「#」。 */
 function pgFirstLetter(word){
@@ -2054,7 +2067,7 @@ function renderParentReport(){
   document.querySelectorAll('.rp-full').forEach(n=>{n.style.display=owned?'':'none';});
   const now=new Date(), mon=rpWeekStart(now), sun=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+6);
   set('rpRange',(mon.getMonth()+1)+'.'+mon.getDate()+' – '+(sun.getMonth()+1)+'.'+sun.getDate());
-  const left=Math.max(0,Math.ceil((GAOKAO_DATE-now)/86400000));
+  const left=Math.max(0,Math.ceil((examDateFromProfile()-now)/86400000));
   set('rpBannerKText','本周学习实录 · 距 2027 高考 '+left+' 天');
   const learned=st.learnedAt||{};
   const stamps=Object.keys(learned).map(k=>Number(learned[k])).filter(t=>!isNaN(t));
@@ -2893,7 +2906,7 @@ function rollNumber(el, to, flash){
 function daysToGaokao(){
   const now=new Date();
   const t=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  return Math.max(0, Math.round((GAOKAO_DATE - t)/86400000));
+  return Math.max(0, Math.round((examDateFromProfile() - t)/86400000));
 }
 /* 备考仪表盘：把「剩余时间 × 剩余词量」绑成危机感数据。
  * 每天要拿下 = 未学词数 / 剩余天数（向上取整，至少 1）；
@@ -2922,7 +2935,7 @@ function syncCountdown(){
     if(days===0){
       msg='就是今天，把会的都稳住 —— 你已经积累了 <b>'+learned+'</b> 词';
     }else if(remain===0){
-      msg='4110 词全部拿下，剩下的是稳住复习节奏，稳赢';
+      msg=total+' 词全部拿下，剩下的是稳住复习节奏，稳赢';
     }else if(todayNew>=perDay){
       msg='今日已学 <b>'+todayNew+'</b> 词，超过每天的「'+perDay+' 词」底线，保持住';
     }else{
@@ -3002,7 +3015,7 @@ function renderGrowth(flash){
   if(mot){
     let m;
     if(learned===0) m='从第一个词开始，每一天都算数';
-    else if(lv.isMax) m='4110 词全部拿下，你已经是词汇词霸';
+    else if(lv.isMax) m=learned+' 词全部拿下，你已经是词汇词霸';
     else if(lv.toNext<=5) m='再学 <b>'+lv.toNext+'</b> 词就升到「'+lv.nextName+'」，冲刺！';
     else if(todayNew>=20) m='今日目标已达成，继续保持这股势头';
     else if(todayNew>0) m='今天已拿下 <b>'+todayNew+'</b> 个新词，再接再厉';

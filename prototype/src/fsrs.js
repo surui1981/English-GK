@@ -149,16 +149,27 @@ var FSRS = (function () {
  * ============================================================ */
 var Store = (function () {
   'use strict';
-  var KEY = 'shici_state_v1';
+  var KEY_BASE = 'shici_state_v1';
   var ENT_KEY = 'shici_entitlements_v1';  // 购买权益独立持久化，与学习状态分离
   var DAY = 86400000;
+
+  /* 多学段：学习进度按学段隔离（默认高考沿用原 key，兼容老数据）；
+   * 权益属账号级付费资产，跨学段共享。Stage 未加载时回退原 key。 */
+  function currentStage() {
+    return (typeof Stage !== 'undefined' && Stage && typeof Stage.current === 'function')
+      ? Stage.current() : 'gaokao';
+  }
+  function stateKey() {
+    return (typeof Stage !== 'undefined' && Stage && typeof Stage.stateKey === 'function')
+      ? Stage.stateKey(KEY_BASE) : KEY_BASE;
+  }
 
   var state = null;
   var entitlements = null;
   /* 云端同步钩子：由 js/cloud.js 注入。未注入时保持原型单机行为，
    * 注入后每次 save/saveEnt 都会把快照投递给云端（本地写入仅作离线暂存）。 */
   var syncHook = null;
-  var CACHE_KEY = KEY, ENT_CACHE_KEY = ENT_KEY;
+  var ENT_CACHE_KEY = ENT_KEY;
   function setSyncHook(fn) { syncHook = (typeof fn === 'function') ? fn : null; }
   function snapshot() {
     return {
@@ -177,7 +188,7 @@ var Store = (function () {
     if (!state.quiz) state.quiz = b.quiz;
     if (!state.quiz.wrongLog) state.quiz.wrongLog = [];
     try {
-      localStorage.setItem(CACHE_KEY, JSON.stringify(state));
+      localStorage.setItem(stateKey(), JSON.stringify(state));
       localStorage.setItem(ENT_CACHE_KEY, JSON.stringify(entitlements));
     } catch (e) { /* 隐私模式：缓存失败不影响云端主存储 */ }
     return state;
@@ -211,7 +222,7 @@ var Store = (function () {
   function load() {
     if (state) return state;
     try {
-      var raw = localStorage.getItem(KEY);
+      var raw = localStorage.getItem(stateKey());
       state = raw ? JSON.parse(raw) : blank();
     } catch (e) { state = blank(); }
     // 兼容字段缺失
@@ -226,7 +237,7 @@ var Store = (function () {
   }
 
   function save() {
-    try { localStorage.setItem(CACHE_KEY, JSON.stringify(state)); } catch (e) { /* 隐私模式 */ }
+    try { localStorage.setItem(stateKey(), JSON.stringify(state)); } catch (e) { /* 隐私模式 */ }
     if (syncHook) syncHook('state');
   }
 
@@ -1072,6 +1083,7 @@ var Store = (function () {
 
   return {
     load: load, save: save, reset: reset, card: card,
+    stage: currentStage, stateKey: stateKey,
     setSyncHook: setSyncHook, snapshot: snapshot, hydrate: hydrate,
     reviewSense: reviewSense, mastery: mastery, dueText: dueText,
     reviewFamily: reviewFamily, reflowOnError: reflowOnError,

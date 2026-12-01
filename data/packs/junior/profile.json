@@ -1,0 +1,30 @@
+{
+  "stage": "junior",
+  "label": "初中英语",
+  "shortLabel": "初中",
+  "examDate": "2027-06-20",
+  "totalWords": 20,
+  "tiers": {
+    "free": 8,
+    "materials": 14,
+    "all": 20
+  },
+  "themePrefix": "T-",
+  "copy": {
+    "countdown": "距 2027 中考",
+    "progressLabel": "初中词库掌握进度",
+    "homeTitle": "首页 · 今日任务",
+    "progressLine": "红=新词 · 绿=已学完 · 20 词样例包"
+  },
+  "dataFiles": {
+    "lex": "lex.json",
+    "words": "words.json",
+    "collocations": "collocations.json",
+    "quizzes": "quizzes.json",
+    "traps": "traps.json",
+    "highfreq": "highfreq.json",
+    "plans": "plans.json",
+    "coverage": "coverage.json",
+    "paraphrases": "paraphrases.json"
+  }
+}
