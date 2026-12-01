@@ -185,9 +185,9 @@ const H=makeCtx();
 H.ev('Store.reset();');
 H.ctx.ws=H.ev("Article.pickWords(4)");
 let off=H.ev('Article.localFallback(ws)');
-ok(off.blanks.every((b,i)=>b.slot==='b'+(i+1)),'离线包 slot 连续且唯一');
-ok(off.blanks.every((b,i)=>b.paragraph===i),'离线包段落索引正确');
-ok(off.paragraphs.every((p,i)=>p.indexOf('{{b'+(i+1)+'}}')>=0),'离线包每段含对应 slot 标记');
+ok(off.blanks.every((b,i)=>b.slot==='b'+i),'离线包 slot 从 b0 起连续且唯一（b0 为引导句空位）');
+ok(off.blanks.every((b,i)=>off.paragraphs[b.paragraph]&&off.paragraphs[b.paragraph].indexOf('{{'+b.slot+'}}')>=0),'离线包段落索引指向含 slot 的段落');
+ok(off.blanks.every(b=>off.paragraphs.filter(p=>p.indexOf('{{'+b.slot+'}}')>=0).length===1),'离线包每个 slot 在正文恰好出现一次');
 ok(off.blanks.every(b=>!!b.surface),'离线包记录文中实际词形');
 ok(H.ev('Article.textOf(Article.localFallback(ws),"reading")').indexOf('{{b')<0,'离线包渲染不残留 slot 标记');
 

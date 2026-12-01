@@ -172,7 +172,7 @@ function installFakeLLM(T, json, calls){
   E.ctx.ew=ew;
   let off=E.ev('Article.localFallback(ew)');
   ok(off&&off.source==='offline','离线包标记来源，不冒充 AI 生成');
-  ok(off&&off.paragraphs.length===2,'每个目标词生成一段语境');
+  ok(off&&off.blanks.filter(b=>b.slot!=='b0').length===2,'每个目标词生成一道填词题（另有 b0 引导句题）');
   ok(off&&off.blanks.every(b=>b.options.length===4),'离线包每题四个选项');
   ok(off&&off.blanks.every(b=>b.options.indexOf(b.answer)>=0),'离线包答案在选项内');
   ok(off&&off.blanks.every(b=>!!b.meaning&&!!b.reason),'离线包带义项与解析');
@@ -180,7 +180,8 @@ function installFakeLLM(T, json, calls){
   ok(off&&off.blanks.every(b=>b.options.filter((x,i,a)=>a.indexOf(x)===i).length===4),'离线包选项无重复');
   const known=E.ev("['address']"); E.ctx.known=known;
   let off1=E.ev('Article.localFallback(known)');
-  ok(off1&&off1.blanks[0].sense_id!=='','词库例句能绑定真实 sense_id');
+  ok(off1&&off1.blanks[0].slot==='b0'&&off1.blanks[0].options.length===4,'引导句 b0 为完整四选项填词题');
+  ok(off1&&off1.blanks.slice(1).some(b=>b.sense_id!==''),'词库例句能绑定真实 sense_id');
 
   console.log('\n=== 6. 在线生成、流式收集与缓存 ===');
   const F=makeCtx();

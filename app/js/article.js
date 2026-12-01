@@ -453,36 +453,164 @@ var Article = (function () {
     }
     return null;
   }
-  function localFallback(words) {
-    var bm = bookMap(), sm = senseMap(), paragraphs = [], blanks = [], themes = [];
+  /* ── 离线语境包：多例句 + 多结构 ──
+   * 不再一词一句拼凑。四种骨架轮换，例句按篇序在多义项间轮换，
+   * 全部基于词库真实仿真例句，挖不到空时改试其它义项而非通用占位句。 */
+  var FORMS = [
+    { key: 'scene', name: '场景串联' },
+    { key: 'contrast', name: '义项辨析' },
+    { key: 'theme', name: '主题串讲' },
+    { key: 'quick', name: '快问快答' }
+  ];
+  var CONNECTORS = [
+    'Meanwhile,', 'However,', 'Later that day,', 'In another case,',
+    'By contrast,', 'What is more,', 'As a result,', 'For example,'
+  ];
+  /* 引导句题库：每条骨架两句，句子语义通顺、答案明确。
+   * b0 是真填词题，答案/选项/解析逐条写定，按篇序轮换。 */
+  var INTRO_BANK = {
+    scene: [
+      { t: 'Read the passage and {{b0}} the best word for each blank.',
+        a: 'choose', o: ['choose', 'make', 'take', 'give'], m: '选择；挑选',
+        r: 'choose the best word 是阅读填空题的固定表达。' },
+      { t: 'Before you start, {{b0}} the whole passage once.',
+        a: 'scan', o: ['scan', 'write', 'draw', 'copy'], m: '快速浏览；扫读',
+        r: '做题前先通读全文，scan the passage 指快速扫读。' }
+    ],
+    contrast: [
+      { t: 'A careful reader will {{b0}} that one word has several meanings.',
+        a: 'notice', o: ['notice', 'ignore', 'hide', 'forget'], m: '注意到；察觉',
+        r: 'notice that 后接完整从句，表示察觉到某件事。' },
+      { t: 'The same word may {{b0}} differently in another sentence.',
+        a: 'read', o: ['read', 'write', 'draw', 'sing'], m: '理解；解读',
+        r: 'read ... differently 表示以不同方式理解同一个词。' }
+    ],
+    theme: [
+      { t: 'In this short text, several words {{b0}} to one common theme.',
+        a: 'relate', o: ['relate', 'turn', 'lead', 'point'], m: '与……有关',
+        r: 'relate to 表示与某事相关。' },
+      { t: 'All these words are {{b0}} to the same topic.',
+        a: 'related', o: ['related', 'separate', 'different', 'opposite'], m: '相关的',
+        r: 'be related to 表示与……相关。' }
+    ],
+    quick: [
+      { t: 'Read each line and {{b0}} the word that best fits.',
+        a: 'select', o: ['select', 'reject', 'ignore', 'repeat'], m: '选择；挑选',
+        r: 'select 表示从多个选项中挑出正确的一个。' },
+      { t: 'For each question, {{b0}} one answer only.',
+        a: 'mark', o: ['mark', 'erase', 'skip', 'guess'], m: '标记；选出',
+        r: 'mark one answer 表示只标出一个答案。' }
+    ]
+  };
+  function pickSenseExamples(info, w, rotate) {
+    var senses = (info && info.senses || []).filter(function (s) {
+      return s && s.example && maskSentence(s.example, w);
+    });
+    if (!senses.length) return [];
+    var trap = senses.filter(function (s) { return s.is_trap; });
+    var base = trap.length ? trap : senses;
+    /* 从可挖空的例句里按篇序轮换起点，保证同一词不同篇出现不同义项 */
+    var out = base.slice();
+    var off = ((rotate % out.length) + out.length) % out.length;
+    return out.slice(off).concat(out.slice(0, off));
+  }
+  function localFallback(words, rotate) {
+    var bm = bookMap(), sm = senseMap(), blanks = [], themes = [];
+    var form = FORMS[(((rotate || 0) % FORMS.length) + FORMS.length) % FORMS.length];
+    var picks = [];
     words.forEach(function (w, i) {
       var slot = 'b' + (i + 1);
-      var info = bm[w] || {}, senses = info.senses || [];
+      var info = bm[w] || {};
       if (info.theme) themes.push(info.theme.replace(/^T-/, ''));
-      var anchors = senses.filter(function (s) { return s && s.example && s.example_zh; });
-      var pick = anchors.filter(function (s) { return s.is_trap; })[0] || anchors[0] || null;
+      var examples = pickSenseExamples(info, w, (rotate || 0) + i);
+      var pick = examples[0] || null;
       var masked = pick ? maskSentence(pick.example, w, slot) : null;
       var surface = masked ? masked.surface : w;
-      var para = masked ? masked.text
-        : 'In the reading task, students were asked to {{' + slot + '}} the best word for each blank.';
-      if (!masked) pick = null;
-      paragraphs.push(para);
+      var text = masked ? masked.text : w + ' is a key word in this unit.';
+      picks.push({ w: w, slot: slot, pick: pick, masked: masked, text: text,
+        surface: surface, info: info });
+    });
+    /* 按骨架组织段落，slot 标记保持不变，渲染层按 slot 定位 */
+    var paragraphs = [], intro = '', outro = '';
+    var themeLabel = uniq(themes).join(' / ') || '综合语境';
+    /* 引导句也挖一个空：用 b0 slot，句子/答案/解析逐条写定并轮换。 */
+    var bank = INTRO_BANK[form.key] || INTRO_BANK.scene;
+    /* 句子轮换用 Math.floor(rotate/4)，与骨架的 rotate%4 错开周期，
+     * 否则同一骨架永远配到同一句，失去轮换意义。 */
+    var qi = Math.floor((rotate || 0) / 4);
+    var introQ = bank[((qi % bank.length) + bank.length) % bank.length];
+    var introText = introQ.t;
+    if (form.key === 'scene') {
+      intro = introText;
+      picks.forEach(function (p, i) {
+        var lead = i === 0 ? '' : (CONNECTORS[(rotate + i) % CONNECTORS.length] + ' ');
+        var bodyText = p.text.charAt(0).toLowerCase() + p.text.slice(1);
+        paragraphs.push(lead ? lead + bodyText : p.text);
+      });
+      outro = 'The four words above are all high-frequency in gaokao reading.';
+    } else if (form.key === 'contrast') {
+      intro = introText;
+      picks.forEach(function (p) {
+        paragraphs.push(p.text);
+        var alts = pickSenseExamples(p.info, p.w, (rotate || 0) + 1);
+        var alt = alts.filter(function (s) { return s !== p.pick; })[0];
+        if (alt) {
+          paragraphs.push('（辨析：' + esc(p.w) + ' 还可表示「' + esc(alt.text || '') + '」，但本句语境取「' + esc(p.pick ? p.pick.text : '') + '」。）');
+        }
+      });
+      outro = 'Same word, different sense — context decides.';
+    } else if (form.key === 'theme') {
+      intro = themeLabel + ' · ' + introText;
+      picks.forEach(function (p) { paragraphs.push(p.text); });
+      outro = 'Notice how each word takes a different role in its sentence.';
+    } else {
+      intro = introText;
+      picks.forEach(function (p, i) {
+        paragraphs.push('Q' + (i + 1) + '. ' + p.text);
+      });
+      outro = 'Check your choices against the meanings below.';
+    }
+    if (intro) paragraphs.unshift(intro);
+    if (outro) paragraphs.push(outro);
+
+    /* 引导句空位 b0：句子/答案/选项/解析逐条写定，按篇序轮换 */
+    blanks.push({
+      no: 1, slot: 'b0', answer: introQ.a,
+      surface: introQ.a,
+      paragraph: 0,
+      sense_id: '',
+      meaning: introQ.m,
+      options: introQ.o.slice(),
+      reason: introQ.r,
+      source: 'offline',
+      light: true, zh: ''
+    });
+
+    picks.forEach(function (p, i) {
       var sid = '';
-      if (pick) {
-        for (var k in sm) { if (sm[k].w === w && sm[k].text === pick.text) { sid = k; break; } }
+      if (p.pick) {
+        for (var k in sm) { if (sm[k].w === p.w && sm[k].text === p.pick.text) { sid = k; break; } }
+      }
+      var altMeaning = p.info.core_meaning || '核心义';
+      /* 找到该 slot 实际所在段落，供 slotSentence 精确取句 */
+      var paraAt = 0;
+      for (var pi = 0; pi < paragraphs.length; pi++) {
+        if (paragraphs[pi].indexOf(p.slot) >= 0) { paraAt = pi; break; }
       }
       blanks.push({
-        no: i + 1, slot: slot, answer: w, surface: surface, paragraph: i,
+        no: i + 2, slot: p.slot, answer: p.w, surface: p.surface, paragraph: paraAt,
         sense_id: sid,
-        meaning: pick ? pick.text : (info.core_meaning || '核心义'),
-        options: makeOptions(w, w, pick),
-        reason: pick ? ('语境线索：' + pick.text) : '根据上下文选择最恰当的词。',
-        light: !sid, zh: pick ? pick.example_zh : ''
+        meaning: p.pick ? p.pick.text : altMeaning,
+        options: makeOptions(p.w, p.w, p.pick),
+        reason: p.pick ? ('语境线索：' + p.pick.text + (p.pick.example_zh ? '（' + p.pick.example_zh + '）' : '')) : '根据上下文选择最恰当的词。',
+        source: 'offline',
+        light: !sid, zh: p.pick ? p.pick.example_zh : ''
       });
     });
     return {
-      title: '语境微读 · ' + words.slice(0, 2).join(' & '),
-      theme: uniq(themes).join(' / ') || '综合语境',
+      title: '语境微读 · ' + form.name + ' · ' + words.slice(0, 2).join(' & '),
+      theme: themeLabel,
+      form: form.key, formName: form.name,
       paragraphs: paragraphs,
       translation: blanks.map(function (b) { return b.zh; }).filter(Boolean).join(' '),
       blanks: blanks, source: 'offline', compat: false
@@ -590,7 +718,7 @@ var Article = (function () {
     if (state.stage === 'reading') {
       setBar(0, a.blanks.length);
       el.innerHTML = '<div class="ar-card">' +
-        '<div class="ar-kicker">' + esc(a.theme) + ' · ' + (a.source === 'ai' ? 'AI 生成语境' : '离线语境包') + '</div>' +
+        '<div class="ar-kicker">' + esc(a.theme) + ' · ' + (a.source === 'ai' ? 'AI 生成语境' : '离线语境包' + (a.formName ? ' · ' + esc(a.formName) : '')) + '</div>' +
         '<h3 class="ar-title">' + esc(a.title) + '</h3>' +
         '<p class="ar-text">' + textOf(a, 'reading') + '</p>' +
         (a.translation ? '<div class="ar-zh' + (state.showZh ? ' on' : '') + '" onclick="Article.toggleZh()">' +
@@ -678,7 +806,7 @@ var Article = (function () {
     return generate(words, !!force).then(function (a) {
       // 用户中途离开则不覆盖当前页面
       if (state.stage !== 'loading' || words.join() !== state.words.join()) return;
-      state.article = a || localFallback(words);
+      state.article = a || localFallback(words, _startCount - 1);
       state.source = state.article.source;
       state.stage = 'reading';
       render();
