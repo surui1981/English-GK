@@ -81,10 +81,19 @@ var Stage = (function () {
   function profile(stage) {
     return profiles()[stage || current()] || profiles()[defaultStage()] || {};
   }
-  /* 清单里可展示的学段（status != planned 或已有包） */
+  /* 清单里可切换的学段（status != planned 或已有包） */
   function options() {
     return manifest().stages.filter(function (s) {
       return s.status !== 'planned' || exists(s.id);
+    });
+  }
+  /* 资料页切换条用：展示全部学段，附 available 标记，未建包的显示「筹备中」 */
+  function allStages() {
+    return manifest().stages.map(function (s) {
+      var item = {};
+      Object.keys(s).forEach(function (k) { item[k] = s[k]; });
+      item.available = exists(s.id);
+      return item;
     });
   }
   /* 学段隔离的 localStorage key：默认学段保持原 key，兼容老数据 */
@@ -102,6 +111,13 @@ var Stage = (function () {
     var label = (profiles()[stage] && profiles()[stage].label) || stage;
     if (typeof window !== 'undefined' && window.confirm &&
         !window.confirm('切换到「' + label + '」资料包？学习进度按学段分开保存。')) return;
+    /* 整页重载会丢失路由：记下当前页面，重载后由 boot.js 恢复（资料页切换后仍停留资料页） */
+    try {
+      var active = (typeof document !== 'undefined' && document.querySelector)
+        ? document.querySelector('.screen.on') : null;
+      if (active && active.id && typeof sessionStorage !== 'undefined')
+        sessionStorage.setItem('shici_stage_return', active.id);
+    } catch (e) { /* 隐私模式忽略 */ }
     select(stage);
     if (typeof location !== 'undefined') {
       try { location.reload(); } catch (e) { location.href = location.href; }
@@ -111,7 +127,7 @@ var Stage = (function () {
   return {
     KEY: KEY,
     current: current, select: select, init: init, apply: apply,
-    profile: profile, options: options, exists: exists,
+    profile: profile, options: options, allStages: allStages, exists: exists,
     manifest: manifest, packs: packs, profiles: profiles,
     stateKey: stateKey, defaultStage: defaultStage, switchTo: switchTo
   };

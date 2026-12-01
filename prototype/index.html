@@ -232,6 +232,8 @@ svg{display:block}
 .stage-switch .ss-btn{font-size:12px;line-height:1;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink-2);cursor:pointer;transition:.15s}
 .stage-switch .ss-btn:hover{border-color:var(--accent);color:var(--accent-deep)}
 .stage-switch .ss-btn.on{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff;font-weight:600}
+.stage-switch .ss-btn.off{opacity:.52;border-style:dashed;cursor:not-allowed;white-space:nowrap}
+.stage-switch .ss-btn.off:hover{border-color:var(--line);color:var(--ink-3)}
 .countdown{display:block;background:linear-gradient(135deg,#16211c 0%,var(--ink) 55%,#0b120f 100%);color:#fff;border-radius:var(--r-l);padding:14px 16px 13px;margin-bottom:16px;box-shadow:var(--shadow-m);position:relative;overflow:hidden}
 .countdown::before{content:"";position:absolute;right:-30px;top:-50px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(244,63,94,.16),rgba(244,63,94,0) 68%)}
 .cd-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
@@ -1191,8 +1193,6 @@ svg{display:block}
           <!-- ===== HOME ===== -->
           <section class="screen on" id="s-home">
             <div class="ptop">
-              <!-- 学段切换：启动页即可切换高考 / 初中资料包 -->
-              <div class="stage-switch" id="stageSwitch"></div>
               <!-- 倒计时置顶：首屏建立备考紧迫感 -->
               <div class="countdown">
                 <div class="cd-top">
@@ -1582,6 +1582,8 @@ svg{display:block}
             <div class="ptop">
               <h2 class="scr-title">资料商店</h2>
               <p class="scr-sub">配合学习进度使用，效果最好</p>
+              <!-- 学段切换：资料页集中管理高考 / 初中 / 小学资料包 -->
+              <div class="stage-switch" id="stageSwitch"></div>
               <div class="shoptop">
                 <button class="chip on">全部</button>
                 <button class="chip">词书</button>
@@ -16644,10 +16646,19 @@ var Stage = (function () {
   function profile(stage) {
     return profiles()[stage || current()] || profiles()[defaultStage()] || {};
   }
-  /* 清单里可展示的学段（status != planned 或已有包） */
+  /* 清单里可切换的学段（status != planned 或已有包） */
   function options() {
     return manifest().stages.filter(function (s) {
       return s.status !== 'planned' || exists(s.id);
+    });
+  }
+  /* 资料页切换条用：展示全部学段，附 available 标记，未建包的显示「筹备中」 */
+  function allStages() {
+    return manifest().stages.map(function (s) {
+      var item = {};
+      Object.keys(s).forEach(function (k) { item[k] = s[k]; });
+      item.available = exists(s.id);
+      return item;
     });
   }
   /* 学段隔离的 localStorage key：默认学段保持原 key，兼容老数据 */
@@ -16665,6 +16676,13 @@ var Stage = (function () {
     var label = (profiles()[stage] && profiles()[stage].label) || stage;
     if (typeof window !== 'undefined' && window.confirm &&
         !window.confirm('切换到「' + label + '」资料包？学习进度按学段分开保存。')) return;
+    /* 整页重载会丢失路由：记下当前页面，重载后由 boot.js 恢复（资料页切换后仍停留资料页） */
+    try {
+      var active = (typeof document !== 'undefined' && document.querySelector)
+        ? document.querySelector('.screen.on') : null;
+      if (active && active.id && typeof sessionStorage !== 'undefined')
+        sessionStorage.setItem('shici_stage_return', active.id);
+    } catch (e) { /* 隐私模式忽略 */ }
     select(stage);
     if (typeof location !== 'undefined') {
       try { location.reload(); } catch (e) { location.href = location.href; }
@@ -16674,7 +16692,7 @@ var Stage = (function () {
   return {
     KEY: KEY,
     current: current, select: select, init: init, apply: apply,
-    profile: profile, options: options, exists: exists,
+    profile: profile, options: options, allStages: allStages, exists: exists,
     manifest: manifest, packs: packs, profiles: profiles,
     stateKey: stateKey, defaultStage: defaultStage, switchTo: switchTo
   };
@@ -21071,15 +21089,18 @@ var Article = (function () {
     });
   }
 
-  /* 启动页学段切换条：渲染各学段按钮，点击切换后重载以重建全部数据 */
+  /* 资料页学段切换条：高考 / 初中可切换，小学未建包时显示筹备中 */
   function renderStageSwitch() {
     var box = byId('stageSwitch');
     if (!box || typeof Stage === 'undefined') return;
     var cur = Stage.current();
-    var opts = Stage.options();
-    var html = '<span class="ss-label">资料</span>' + opts.map(function (s) {
-      return '<button class="ss-btn' + (s.id === cur ? ' on' : '') + '"' +
-        ' onclick="Stage && Stage.switchTo(\'' + s.id + '\')">' + escHtml(s.short || s.label) + '</button>';
+    var list = (typeof Stage.allStages === 'function') ? Stage.allStages() : Stage.options();
+    var html = '<span class="ss-label">学段资料</span>' + list.map(function (s) {
+      var avail = s.available !== false;
+      return '<button class="ss-btn' + (s.id === cur ? ' on' : '') + (avail ? '' : ' off') + '"' +
+        (avail ? ' onclick="Stage && Stage.switchTo(\'' + s.id + '\')"'
+               : ' disabled title="资料筹备中，暂不可切换"') + '>' +
+        escHtml(s.short || s.label) + (avail ? '' : ' · 筹备中') + '</button>';
     }).join('');
     box.innerHTML = html;
   }
@@ -21109,6 +21130,14 @@ var Article = (function () {
       applyStageCopy();
     }
     wire();
+    /* 学段切换后重载，恢复原先所在页面（从资料页切换仍回到资料页） */
+    try {
+      var ret = sessionStorage.getItem('shici_stage_return');
+      if (ret) {
+        sessionStorage.removeItem('shici_stage_return');
+        if (typeof go === 'function' && byId(ret)) go(ret);
+      }
+    } catch (e) { /* 隐私模式忽略 */ }
     CloudStore.restoreAuth().then(function (res) {
       if (!res.session) {
         enterGuest(res.callback ? (CloudStore.lastErrorMessage() || '登录未完成，请重试。') : null);

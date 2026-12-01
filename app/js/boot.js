@@ -333,15 +333,18 @@
     });
   }
 
-  /* 启动页学段切换条：渲染各学段按钮，点击切换后重载以重建全部数据 */
+  /* 资料页学段切换条：高考 / 初中可切换，小学未建包时显示筹备中 */
   function renderStageSwitch() {
     var box = byId('stageSwitch');
     if (!box || typeof Stage === 'undefined') return;
     var cur = Stage.current();
-    var opts = Stage.options();
-    var html = '<span class="ss-label">资料</span>' + opts.map(function (s) {
-      return '<button class="ss-btn' + (s.id === cur ? ' on' : '') + '"' +
-        ' onclick="Stage && Stage.switchTo(\'' + s.id + '\')">' + escHtml(s.short || s.label) + '</button>';
+    var list = (typeof Stage.allStages === 'function') ? Stage.allStages() : Stage.options();
+    var html = '<span class="ss-label">学段资料</span>' + list.map(function (s) {
+      var avail = s.available !== false;
+      return '<button class="ss-btn' + (s.id === cur ? ' on' : '') + (avail ? '' : ' off') + '"' +
+        (avail ? ' onclick="Stage && Stage.switchTo(\'' + s.id + '\')"'
+               : ' disabled title="资料筹备中，暂不可切换"') + '>' +
+        escHtml(s.short || s.label) + (avail ? '' : ' · 筹备中') + '</button>';
     }).join('');
     box.innerHTML = html;
   }
@@ -371,6 +374,14 @@
       applyStageCopy();
     }
     wire();
+    /* 学段切换后重载，恢复原先所在页面（从资料页切换仍回到资料页） */
+    try {
+      var ret = sessionStorage.getItem('shici_stage_return');
+      if (ret) {
+        sessionStorage.removeItem('shici_stage_return');
+        if (typeof go === 'function' && byId(ret)) go(ret);
+      }
+    } catch (e) { /* 隐私模式忽略 */ }
     CloudStore.restoreAuth().then(function (res) {
       if (!res.session) {
         enterGuest(res.callback ? (CloudStore.lastErrorMessage() || '登录未完成，请重试。') : null);

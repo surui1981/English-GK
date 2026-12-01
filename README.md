@@ -27,7 +27,7 @@
 | 学习激励 | 等级、里程碑、连续打卡、高考倒计时仪表盘、学习成效趋势 |
 | 账号与云端 | 手机号 OTP / 微信登录；学习状态、权益云端同步；游客可免费体验全部学习功能，进度本地暂存、登录后自动上云合并 |
 | 商业化 | 兑换码 = 学号，一码一号终身绑定，分全包 ¥9.9 / 资料包 ¥2.9 两档；服务端 `redeem_code()` 按档位权威发放（前端支付按钮不再本地发权益）；管理员后台走邮箱+密码登录（短信未接入的临时方案，密码不落前端），支持批次生成/作废/筛选/CSV 导出/统计 |
-| 多学段资料包 | 资料按学段解耦为可插拔包（`data/packs/<stage>/`）：高考为默认包（4110 词），初中为 20 词样例包，小学预留；启动页「资料：高考 / 初中」一键切换，词表与题型数据整体重绑定，学习进度按学段隔离，权益仍为账号级共享 |
+| 多学段资料包 | 资料按学段解耦为可插拔包（`data/packs/<stage>/`）：高考为默认包（4110 词），初中为 20 词样例包，小学预留；**资料商店页**「学段资料：高考 / 初中 / 小学（筹备中）」切换，切换后仍停留资料页，词表与题型数据整体重绑定，学习进度按学段隔离，权益仍为账号级共享 |
 | 发布状态 | **已上线**，线上主应用 / 后台 / 静态资源均 200 |
 
 ---
@@ -40,7 +40,7 @@
 | `prototype/` | 构建产物。`src/fsrs.js`、`src/lex.js` 是源文件副本；`index.html` 由 `tools/build_prototype.py` 内联生成，供轻量测试与离线预览 |
 | `data/product/` | 商品级数据源：`word_coverage.json`（4110 词）、`ai_paraphrase.json`（443 词自研释义）、`context_book.json`（4110 词全量补全版）、`context_examples_extra.txt`（224 词新增仿真例句源文件）、`context_ipa_autofill.json`（1000 词规则音标）、`colloc_book.json`（443 词 / 2302 搭配）、`quiz_book.json`（100 题）、`highfreq688.json`（688 高频词 / 考频排序）、`trap_variants.json`（1007 词 / 6991 条变体提示，三层：100 精修 + 564 高频688新词 + 343 必考）、`plan_book.json` |
 | `data/packs/` | 多学段资料包：`manifest.json` 声明学段与启用状态；每包含 `profile.json`（考试日期/词数/分层/文案/数据文件表）与统一 `w` 主键的 words / traps / collocations / quizzes / highfreq / coverage / paraphrases / plans；当前 `gaokao` 正式、`junior` 样例、`primary` 预留 |
-| `tools/` | 构建与校验流水线：`build_*.py` 生成数据/产物；`migrate_to_pack.py` 迁移旧数据、`validate_pack.js` 校验新包、`build_junior_pack.py` 生成样例；`build_prototype.py` 内联多文件为单文件；`test_progress.js` / `test_cloud.js` / `test_daily.js` / `test_alpha.js` / `test_answerflow.js` / `test_pricing.js` / `test_orders.js` / `test_sticky.js` / `test_context.js` / `test_nav.js` / `test_daily_rounds.js` / `test_books.js` / `test_review.js` / `test_trap_access.js` / `test_weekly_export.js` / `test_pricing_v2.js` / `test_notices.js` / `test_highfreq_book.js` / `test_downloads.js` / `test_article_study.js` / `test_article_slot.js` / `test_article_rotation.js` / `test_article_offline.js` / `test_admin_auth.js` / `test_greeting.js` / `test_stage_pack.js` 为回归测试（共 26 组 1024 项） |
+| `tools/` | 构建与校验流水线：`build_*.py` 生成数据/产物；`migrate_to_pack.py` 迁移旧数据、`validate_pack.js` 校验新包、`build_junior_pack.py` 生成样例；`build_prototype.py` 内联多文件为单文件；`test_progress.js` / `test_cloud.js` / `test_daily.js` / `test_alpha.js` / `test_answerflow.js` / `test_pricing.js` / `test_orders.js` / `test_sticky.js` / `test_context.js` / `test_nav.js` / `test_daily_rounds.js` / `test_books.js` / `test_review.js` / `test_trap_access.js` / `test_weekly_export.js` / `test_pricing_v2.js` / `test_notices.js` / `test_highfreq_book.js` / `test_downloads.js` / `test_article_study.js` / `test_article_slot.js` / `test_article_rotation.js` / `test_article_offline.js` / `test_admin_auth.js` / `test_greeting.js` / `test_stage_pack.js` 为回归测试（共 26 组 1030 项） |
 | `docs/` | 教研与商品化方案文档 |
 | `output/` | 成品 PDF：训练册与体验样张 |
 | `data/`（根目录） | 素材库与教材原件（内部使用，见「版权与合规红线」） |
@@ -89,7 +89,7 @@ node tools/test_article_rotation.js # 选词轮转/近期词避开/每篇换新�
 node tools/test_article_offline.js # 离线语境包四结构/多例句/b0引导句空位：78 项
 node tools/test_admin_auth.js    # 后台邮箱+密码登录/两档兑换码/P0服务端权威发放：26 项
 node tools/test_greeting.js      # 首页时段问候/手机号脱敏/游客与登录态：24 项
-node tools/test_stage_pack.js    # 多学段资料包：清单/profile/w主键/切换/文案/LEX重绑定/进度隔离：65 项
+node tools/test_stage_pack.js    # 多学段资料包：清单/profile/w主键/切换/文案/LEX重绑定/进度隔离/资料页入口：71 项
 node tools/validate_pack.js      # 资料包结构校验（主键统一、文件齐备）：61 项
 ```
 

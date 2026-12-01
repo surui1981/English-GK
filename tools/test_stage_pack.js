@@ -68,7 +68,11 @@ ok(read('app/js/data.js').indexOf('var STAGE_MANIFEST') >= 0, 'data.js 输出学
 ok(read('app/js/data.js').indexOf('var STAGE_PACKS') >= 0, 'data.js 输出各学段数据包');
 ok(read('app/js/data.js').indexOf('var STAGE_PROFILES') >= 0, 'data.js 输出学段配置');
 ok(STAGE.indexOf('function stateKey') >= 0, 'Stage 提供进度隔离 key');
-ok(HTML.indexOf('id="stageSwitch"') >= 0, '启动页含学段切换容器');
+const shopBlock = HTML.slice(HTML.indexOf('id="s-shop"'), HTML.indexOf('id="s-me"'));
+const homeBlock = HTML.slice(HTML.indexOf('id="s-home"'), HTML.indexOf('id="s-study"'));
+ok(shopBlock.indexOf('id="stageSwitch"') >= 0, '资料页含学段切换容器');
+ok(homeBlock.indexOf('id="stageSwitch"') < 0, '学段切换入口已从首页移至资料页');
+ok(BOOT.indexOf('shici_stage_return') >= 0 && STAGE.indexOf('shici_stage_return') >= 0, '切换后重载会恢复资料页路由');
 ok(HTML.indexOf('js/stage.js') >= 0, '页面在 data.js 之后载入 stage.js');
 ok(BOOT.indexOf('Stage.init()') >= 0 && BOOT.indexOf('renderStageSwitch()') >= 0, '启动流程渲染学段切换条');
 ok(CSS.indexOf('.stage-switch') >= 0 && CSS.indexOf('.ss-btn.on') >= 0, '切换条与选中态样式存在');
@@ -102,7 +106,9 @@ ok(C.ev('Stage.packs().junior.lex.length') === 20, '初中包携带 20 条精修
 
 console.log('\n=== 3. Stage 切换 API ===');
 ok(C.ev('Stage.current()') === 'gaokao', '无本地偏好时当前为高考');
-ok(JSON.stringify(C.ev('Stage.options().map(function(s){return s.id;})')) === '["gaokao","junior"]', '切换条只暴露可用学段（小学隐藏）');
+ok(JSON.stringify(C.ev('Stage.options().map(function(s){return s.id;})')) === '["gaokao","junior"]', '可切换学段仍只含高考与初中');
+ok(JSON.stringify(C.ev('Stage.allStages().map(function(s){return s.id;})')) === '["gaokao","junior","primary"]', 'allStages 覆盖全部三个学段');
+ok(C.ev("Stage.allStages().filter(function(s){return s.available;}).length") === 2, '小学标记为尚未建包');
 ok(C.ev("Stage.stateKey('shici_state_v1')") === 'shici_state_v1', '默认学段沿用原状态 key');
 ok(C.ev("Stage.select('junior')") === true, '可选择初中样例包');
 ok(C.ev('Stage.current()') === 'junior', '选择后当前学段为初中');
@@ -124,9 +130,11 @@ console.log('\n=== 4. 启动页切换条与文案 ===');
 ok(C.ev('typeof window.__stage.render') === 'function', 'boot 暴露切换条渲染钩子');
 C.ev('window.__stage.render()');
 const swHtml = C.el('stageSwitch').innerHTML;
-ok(swHtml.indexOf('高考') >= 0 && swHtml.indexOf('初中') >= 0, '切换条同时展示高考与初中');
+ok(swHtml.indexOf('高考') >= 0 && swHtml.indexOf('初中') >= 0 && swHtml.indexOf('小学') >= 0, '资料页切换条展示高考 / 初中 / 小学');
 ok(/class="ss-btn on"[^>]*>初中/.test(swHtml), '当前学段按钮带选中态');
 ok(swHtml.indexOf("Stage.switchTo('junior')") >= 0, '按钮调用 Stage.switchTo 切换');
+ok(/disabled[^>]*>小学 · 筹备中/.test(swHtml), '小学按钮显示筹备中且不可点击');
+ok(CSS.indexOf('.ss-btn.off') >= 0, '筹备中按钮有独立置灰样式');
 C.ev('window.__stage.copy()');
 ok(C.el('cdLabel').textContent === '距 2027 中考', '倒计时文案切为中考');
 ok(C.el('cdProgressLabel').textContent === '初中词库掌握进度', '进度标签切为初中词库');
