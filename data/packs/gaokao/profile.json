@@ -14,7 +14,8 @@
     "countdown": "距 2027 高考",
     "progressLabel": "备考词库掌握进度",
     "homeTitle": "首页 · 今日任务",
-    "progressLine": "红=新词 · 绿=已学完 · 4110 词全量"
+    "progressLine": "红=新词 · 绿=已学完 · 4110 词全量",
+    "quizTitle": "熟词僻义专项"
   },
   "dataFiles": {
     "words": "words.json",

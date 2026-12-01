@@ -1747,10 +1747,20 @@ function fpStats(){
           deep:cov.deep_refined||0,
           paraphrased:pc.paraphrased_words||(p.words||[]).length};
 }
+/* 词库分层文案随学段切换：高考=必考/推荐，初中=核心/拓展，小学=掌握/了解 */
+function stageLabels(){
+  const stage=(typeof Stage!=='undefined'&&Stage.current)?Stage.current():'gaokao';
+  if(stage==='primary')return {scope:'小学课标主题（掌握 / 了解）',a:'掌握',b:'了解',
+    aDesc:'毕业需初步运用的核心词',bDesc:'认读理解为主的拓展词'};
+  if(stage==='junior')return {scope:'初中核心主题词',a:'核心',b:'拓展',
+    aDesc:'初中阶段核心词',bDesc:'主题拓展词'};
+  return {scope:'约 3500+ 考纲范围',a:'必考',b:'推荐',
+    aDesc:'T1/T2 高频 + 精修词',bDesc:'课标范围内补充覆盖'};
+}
 function renderFullPackTeaser(){
   const el=document.getElementById('fullpackStats');if(!el)return;
-  const s=fpStats();
-  el.innerHTML='覆盖 <b>'+s.total+'</b> 词（约 3500+ 考纲范围） · 必考 <b>'+s.required+'</b> · 推荐 <b>'+s.recommended+'</b> · 自研释义 <b>'+s.paraphrased+'</b>';
+  const s=fpStats(),L=stageLabels();
+  el.innerHTML='覆盖 <b>'+s.total+'</b> 词（'+L.scope+'） · '+L.a+' <b>'+s.required+'</b> · '+L.b+' <b>'+s.recommended+'</b> · 自研释义 <b>'+s.paraphrased+'</b>';
 }
 function fpParaMap(){
   const m={};(paraCtx().words||[]).forEach(w=>{m[w.w]=w.senses||[];});return m;
@@ -1767,10 +1777,10 @@ function fpLayerWords(){
 function fpSetLayer(l){fpLayer=l;fpShown=8;renderFullPack();}
 function renderFullPack(){
   const body=document.getElementById('fullPackBody');if(!body)return;
-  const s=fpStats(),pm=fpParaMap(),list=fpLayerWords(),shown=list.slice(0,fpShown);
-  const stats=[['总覆盖词数',s.total,'约 3500+ 考纲范围'],['必考层',s.required,'T1/T2 高频 + 精修词'],
-               ['推荐层',s.recommended,'课标范围内补充覆盖'],['自研释义',s.paraphrased,'必考层已逐词改写']];
-  const layers=[['required','必考层'],['recommended','推荐层（样例）'],['deep','深度精修']];
+  const s=fpStats(),pm=fpParaMap(),list=fpLayerWords(),shown=list.slice(0,fpShown),L=stageLabels();
+  const stats=[['总覆盖词数',s.total,L.scope],[L.a+'层',s.required,L.aDesc],
+               [L.b+'层',s.recommended,L.bDesc],['自研释义',s.paraphrased,L.a+'层已逐词改写']];
+  const layers=[['required',L.a+'层'],['recommended',L.b+'层'],['deep','深度精修']];
   const wordHtml=shown.map(w=>{
     const senses=pm[w.w];
     const senseHtml=senses?senses.map(x=>'<div class="pv-sense"><span class="pv-st">'+x.pos+' '+x.meaning+'</span>'+
@@ -2712,7 +2722,17 @@ function syncStats(){
   if(ring) ring.style.background='conic-gradient(var(--accent) 0 '+Math.round(done/plan*100)+'%, var(--line-2) '+Math.round(done/plan*100)+'% 100%)';
   // 首页/我的页文案随真实作答变化（不再写死 62% / 54 个）
   const hq=document.getElementById('homeQuizLine');
-  if(hq) hq.textContent=st.quizAnswered?('100 个高频陷阱词 · 你的正确率 '+st.accuracy+'%'):'100 个高频陷阱词 · 100 道仿真题 · 做完 3 题看真实正确率';
+  if(hq){
+    const stage=(typeof Stage!=='undefined'&&Stage.current)?Stage.current():'gaokao';
+    const quizName=stage==='primary'?'小学常见用法':(stage==='junior'?'初中词义辨析':'高频陷阱词');
+    /* 高考免费精修层固定 100 词 / 100 题；其他学段按包内实际数量 */
+    const quizN=stage==='gaokao'?100
+      :((typeof CTX_TRAP!=='undefined'&&CTX_TRAP&&CTX_TRAP.words)?CTX_TRAP.words.length:100);
+    const quizQN=stage==='gaokao'?100
+      :((typeof CTX_QUIZ!=='undefined'&&CTX_QUIZ&&CTX_QUIZ.questions)?CTX_QUIZ.questions.length:100);
+    hq.textContent=st.quizAnswered?(quizN+' 个'+quizName+' · 你的正确率 '+st.accuracy+'%')
+      :(quizN+' 个'+quizName+' · '+quizQN+' 道仿真题 · 做完 3 题看真实正确率');
+  }
   const et=document.getElementById('errTotal');
   if(et) et.textContent='全部 '+st.quizWrong+' 个';
   const eb=document.getElementById('errBook');

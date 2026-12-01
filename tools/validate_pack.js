@@ -15,8 +15,12 @@ ok(!!manifest, 'manifest.json 可读');
 ok(manifest && Array.isArray(manifest.stages) && manifest.stages.length >= 2, '至少含两个学段');
 ok(manifest && manifest.stages.some(s => s.id === 'gaokao'), '含高考学段');
 ok(manifest && manifest.stages.some(s => s.id === 'junior'), '含初中样例包');
+ok(manifest && manifest.stages.some(s => s.id === 'primary'), '含小学学段');
 
-const stages = process.argv[2] ? [process.argv[2]] : ['gaokao', 'junior'];
+/* 默认校验清单中所有已建包的学段；传参可只校验单个学段 */
+const stages = process.argv[2] ? [process.argv[2]]
+  : (manifest ? manifest.stages.filter(s =>
+      fs.existsSync(path.join(PACKS, s.dir || s.id, 'profile.json'))).map(s => s.id) : []);
 stages.forEach(stage => {
   console.log('\n=== 学段：' + stage + ' ===');
   const dir = path.join(PACKS, stage);

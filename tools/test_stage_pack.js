@@ -15,6 +15,7 @@ const CSS = read('app/styles.css');
 const MANIFEST = JSON.parse(read('data/packs/manifest.json'));
 const GAOKAO_PROFILE = JSON.parse(read('data/packs/gaokao/profile.json'));
 const JUNIOR_PROFILE = JSON.parse(read('data/packs/junior/profile.json'));
+const PRIMARY_PROFILE = JSON.parse(read('data/packs/primary/profile.json'));
 let PASS = 0, FAIL = 0;
 function ok(cond, msg) {
   if (cond) { PASS++; console.log('  PASS  ' + msg); }
@@ -61,9 +62,11 @@ function makeCtx(seed) {
 console.log('\n=== 1. 源码与清单结构 ===');
 ok(fs.existsSync(path.join(ROOT, 'data/packs/gaokao/profile.json')), '高考资料包 profile 存在');
 ok(fs.existsSync(path.join(ROOT, 'data/packs/junior/profile.json')), '初中资料包 profile 存在');
+ok(fs.existsSync(path.join(ROOT, 'data/packs/primary/profile.json')), '小学资料包 profile 存在');
+ok(fs.existsSync(path.join(ROOT, 'tools/build_primary_pack.py')), '小学资料包生成器存在');
 ok(MANIFEST.defaultStage === 'gaokao', '默认学段为高考（兼容老数据）');
 ok(MANIFEST.stages.some(s => s.id === 'junior' && s.status === 'sample'), '初中包标记为样例');
-ok(MANIFEST.stages.some(s => s.id === 'primary' && s.status === 'planned'), '小学包标记为规划中');
+ok(MANIFEST.stages.some(s => s.id === 'primary' && s.status === 'active'), '小学包已激活可用');
 ok(read('app/js/data.js').indexOf('var STAGE_MANIFEST') >= 0, 'data.js 输出学段清单');
 ok(read('app/js/data.js').indexOf('var STAGE_PACKS') >= 0, 'data.js 输出各学段数据包');
 ok(read('app/js/data.js').indexOf('var STAGE_PROFILES') >= 0, 'data.js 输出学段配置');
@@ -97,6 +100,12 @@ ok(wBad === 0, '全部学段数据包记录都有 w 主键（' + wTotal + ' 条�
 ok(C.ev('Stage.packs().gaokao.words.words.length') === 4110, '高考包 4110 词已迁移');
 ok(C.ev('Stage.packs().junior.words.words.length') === 20, '初中样例包 20 词已就位');
 ok(C.ev("Stage.packs().junior.words.words.every(function(x){return typeof x.w==='string'&&x.w.length>0;})"), '初中包词主键均为非空字符串');
+ok(C.ev('Stage.packs().primary.words.words.length') === PRIMARY_PROFILE.totalWords, '小学包词数与 profile 一致（329）');
+ok(C.ev("Stage.packs().primary.lex.length") === PRIMARY_PROFILE.totalWords, '小学包 LEX 词条齐备');
+ok(C.ev("Stage.packs().primary.coverage.all.filter(function(x){return x.tier==='required';}).length") === 272, '小学掌握层 272 词');
+ok(C.ev("Stage.packs().primary.coverage.all.filter(function(x){return x.tier==='recommended';}).length") === 57, '小学了解层 57 词');
+ok(C.ev("Stage.packs().primary.quizzes.questions.length") === 120, '小学词义专项 120 题');
+ok(PRIMARY_PROFILE.tiers.materials === 272 && PRIMARY_PROFILE.tiers.all === 329, '小学分层与掌握/了解口径对齐');
 ok(profiles.gaokao.examDate === '2027-06-07', '高考考试日期来自 profile');
 ok(profiles.junior.examDate === '2027-06-20', '初中考试日期来自 profile');
 ok(GAOKAO_PROFILE.tiers.all === 1007 && JUNIOR_PROFILE.tiers.all === 20, '两学段分层配置独立');
@@ -106,9 +115,9 @@ ok(C.ev('Stage.packs().junior.lex.length') === 20, '初中包携带 20 条精修
 
 console.log('\n=== 3. Stage 切换 API ===');
 ok(C.ev('Stage.current()') === 'gaokao', '无本地偏好时当前为高考');
-ok(JSON.stringify(C.ev('Stage.options().map(function(s){return s.id;})')) === '["gaokao","junior"]', '可切换学段仍只含高考与初中');
+ok(JSON.stringify(C.ev('Stage.options().map(function(s){return s.id;})')) === '["gaokao","junior","primary"]', '三个学段均可切换');
 ok(JSON.stringify(C.ev('Stage.allStages().map(function(s){return s.id;})')) === '["gaokao","junior","primary"]', 'allStages 覆盖全部三个学段');
-ok(C.ev("Stage.allStages().filter(function(s){return s.available;}).length") === 2, '小学标记为尚未建包');
+ok(C.ev("Stage.allStages().filter(function(s){return s.available;}).length") === 3, '三个学段数据包均已就绪');
 ok(C.ev("Stage.stateKey('shici_state_v1')") === 'shici_state_v1', '默认学段沿用原状态 key');
 ok(C.ev("Stage.select('junior')") === true, '可选择初中样例包');
 ok(C.ev('Stage.current()') === 'junior', '选择后当前学段为初中');
@@ -119,7 +128,15 @@ ok(C.ev('CTX_BOOK.meta.coverage.current_words') === 20, '初中 meta 兼容图�
 ok(C.ev("(function(){try{renderBook();renderBook2();return true;}catch(e){return false;}})()"), '初中资料详情页渲染不抛错');
 ok(C.ev('Stage.profile().examDate') === '2027-06-20', 'profile() 返回当前学段配置');
 ok(C.ev("Stage.profile('gaokao').examDate") === '2027-06-07', 'profile(id) 可指定学段');
-ok(C.ev("Stage.select('primary')") === false, '未建包的小学不可切换');
+ok(C.ev("Stage.select('primary')") === true, '小学可切换');
+ok(C.ev('Stage.current()') === 'primary', '选择后当前学段为小学');
+ok(C.ev('LEX.length') === 329 && C.ev('LEX[0].w') === 'one', 'LEX 重绑定到小学词库（首字母 one）');
+ok(C.ev('CTX_BOOK.words.length') === 329, 'CTX_BOOK 重绑定到小学词表');
+ok(C.ev('Stage.profile().examDate') === '2027-06-30', '小学 profile 提供毕业倒计时日期');
+ok(C.ev("Stage.stateKey('shici_state_v1')") === 'shici_state_v1_primary', '小学状态 key 带 _primary 后缀');
+ok(C.ev('Stage.profile().copy.quizTitle') === '小学词义辨析', '小学专项文案来自 profile');
+ok(C.ev("stageLabels().a === '掌握' && stageLabels().b === '了解'"), '小学词库分层文案为掌握/了解');
+ok(C.ev("Stage.select('junior')") === true, '切回初中继续后续验收');
 ok(C.ev("Stage.select('bogus')") === false, '非法学段不可切换');
 ok(C.ev("Stage.stateKey('shici_state_v1')") === 'shici_state_v1_junior', '初中状态 key 带 _junior 后缀');
 ok(C.ev("Stage.select('gaokao')") === true, '可切回高考学段');
@@ -133,14 +150,22 @@ const swHtml = C.el('stageSwitch').innerHTML;
 ok(swHtml.indexOf('高考') >= 0 && swHtml.indexOf('初中') >= 0 && swHtml.indexOf('小学') >= 0, '资料页切换条展示高考 / 初中 / 小学');
 ok(/class="ss-btn on"[^>]*>初中/.test(swHtml), '当前学段按钮带选中态');
 ok(swHtml.indexOf("Stage.switchTo('junior')") >= 0, '按钮调用 Stage.switchTo 切换');
-ok(/disabled[^>]*>小学 · 筹备中/.test(swHtml), '小学按钮显示筹备中且不可点击');
-ok(CSS.indexOf('.ss-btn.off') >= 0, '筹备中按钮有独立置灰样式');
+ok(swHtml.indexOf("Stage.switchTo('primary')") >= 0, '小学按钮可直接切换');
+ok(swHtml.indexOf('筹备中') < 0, '小学不再显示筹备中标记');
 C.ev('window.__stage.copy()');
 ok(C.el('cdLabel').textContent === '距 2027 中考', '倒计时文案切为中考');
 ok(C.el('cdProgressLabel').textContent === '初中词库掌握进度', '进度标签切为初中词库');
 const d = C.ev('examDateFromProfile()');
 ok(d.getFullYear() === 2027 && d.getMonth() === 5 && d.getDate() === 20, '倒计时日期按初中 profile 计算');
 ok(C.ev("getDailyPlan().words.slice(0,3).join(',')") === 'achieve,afford,agree', '切换学段后今日任务缓存失效，预览词来自初中');
+C.ev("Stage.select('primary')");
+C.ev('window.__stage.copy()');
+ok(C.el('cdLabel').textContent === '距小学毕业', '小学倒计时文案来自 profile');
+ok(C.el('homeQuizTitle').textContent === '小学词义辨析', '小学专项标题来自 profile');
+ok(C.ev("getDailyPlan().words.every(function(w){return Stage.packs().primary.words.words.some(function(x){return x.w===w;});})"), '小学今日任务全部取自小学词表');
+C.ev("Stage.select('junior')");
+C.ev('window.__stage.copy()');
+C.ev('window.__stage.render()');
 
 console.log('\n=== 5. 学习进度按学段隔离 ===');
 const G = makeCtx();

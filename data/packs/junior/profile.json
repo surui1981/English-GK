@@ -14,7 +14,8 @@
     "countdown": "距 2027 中考",
     "progressLabel": "初中词库掌握进度",
     "homeTitle": "首页 · 今日任务",
-    "progressLine": "红=新词 · 绿=已学完 · 20 词样例包"
+    "progressLine": "红=新词 · 绿=已学完 · 20 词样例包",
+    "quizTitle": "词义辨析专项"
   },
   "dataFiles": {
     "lex": "lex.json",

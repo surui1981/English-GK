@@ -364,6 +364,7 @@
     };
     set('cdLabel', copy.countdown);
     set('cdProgressLabel', copy.progressLabel);
+    set('homeQuizTitle', copy.quizTitle);
   }
 
   function start() {

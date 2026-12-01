@@ -1,0 +1,31 @@
+{
+  "stage": "primary",
+  "label": "小学英语",
+  "shortLabel": "小学",
+  "examDate": "2027-06-30",
+  "totalWords": 329,
+  "tiers": {
+    "free": 60,
+    "materials": 272,
+    "all": 329
+  },
+  "themePrefix": "T-",
+  "copy": {
+    "countdown": "距小学毕业",
+    "progressLabel": "小学词库掌握进度",
+    "homeTitle": "首页 · 今日任务",
+    "progressLine": "红=新词 · 绿=已学完 · 掌握 272 / 了解 57",
+    "quizTitle": "小学词义辨析"
+  },
+  "dataFiles": {
+    "lex": "lex.json",
+    "words": "words.json",
+    "traps": "traps.json",
+    "collocations": "collocations.json",
+    "quizzes": "quizzes.json",
+    "highfreq": "highfreq.json",
+    "coverage": "coverage.json",
+    "paraphrases": "paraphrases.json",
+    "plans": "plans.json"
+  }
+}
