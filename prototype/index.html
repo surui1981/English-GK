@@ -19745,7 +19745,10 @@ var Article = (function () {
   ].join(' ');
 
   var CACHE_PREFIX = 'shici_article_v1_';
+  var RECENT_KEY = 'shici_article_recent_v1';
   var _memCache = {};   // 隐私模式 / 无 sessionStorage 时的同页缓存兜底
+  var _recentMem = null; // 近期用词（localStorage 不可用时的同页兜底）
+  var _startCount = 0;  // 本页生成次数，用于补足池的轮转偏移
   var state = {
     words: [], article: null, stage: 'idle',
     idx: 0, picked: [], rated: [], source: '', showZh: false
@@ -19788,6 +19791,39 @@ var Article = (function () {
       if (typeof sessionStorage === 'undefined') return;
       sessionStorage.setItem(k, JSON.stringify(article));
     } catch (e) { /* 隐私模式忽略 */ }
+  }
+  /* ── 近期用词轮转 ──
+   * 记录最近若干篇用过的词，下一篇优先避开，避免「每次都是同一篇」。
+   * 只记录词形，不记录文章正文，符合「不落库文章正文」的边界。 */
+  function recentGet() {
+    if (_recentMem) return _recentMem.slice();
+    var arr = [];
+    try {
+      if (typeof localStorage !== 'undefined') {
+        var raw = localStorage.getItem(RECENT_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed)) arr = parsed;
+        }
+      }
+    } catch (e) { /* 隐私模式忽略 */ }
+    _recentMem = arr.filter(function (x) { return typeof x === 'string'; }).slice(-40);
+    return _recentMem.slice();
+  }
+  function recentSet(arr) {
+    _recentMem = (arr || []).slice(-40);
+    try {
+      if (typeof localStorage !== 'undefined') localStorage.setItem(RECENT_KEY, JSON.stringify(_recentMem));
+    } catch (e) { /* 隐私模式忽略 */ }
+  }
+  function recentMark(words) {
+    var seen = recentGet();
+    (words || []).forEach(function (w) {
+      var at = seen.indexOf(w);
+      if (at >= 0) seen.splice(at, 1);
+      seen.push(w);
+    });
+    recentSet(seen);
   }
   function senseMap() {
     if (_senseMap) return _senseMap;
@@ -19868,13 +19904,23 @@ var Article = (function () {
     return a;
   }
 
-  /* ── 选词：到期 → 高危 → 薄弱 → 精修高频兜底 ── */
+  /* ── 选词：到期 → 高危 → 薄弱 → 精修高频兜底 ──
+   * 新鲜度优先：近期用过的词排到队尾，兜底/补足池按轮转偏移取词，
+   * 保证连续打开、生成下一篇时都换到新词，而不是永远 first-four。 */
   function pickWords(n) {
     n = n || 4;
     var st = Store.load(), now = Date.now(), scored = {};
+    var recent = recentGet();
     function add(w, score) {
       if (!w) return;
       scored[w] = Math.max(scored[w] || 0, score);
+    }
+    function freshFirst(arr) {
+      var fresh = [], used = [];
+      (arr || []).forEach(function (w) {
+        (recent.indexOf(w) >= 0 ? used : fresh).push(w);
+      });
+      return fresh.concat(used);
     }
     (function () {
       var cards = st.cards || {}, sm = senseMap();
@@ -19895,24 +19941,47 @@ var Article = (function () {
       }
     })();
     var list = Object.keys(scored).sort(function (a, b) { return scored[b] - scored[a]; });
-    if (!list.length) {
-      list = (typeof LEX !== 'undefined' && LEX ? LEX : []).slice(0, 12).map(function (x) { return x.w; });
+    if (list.length) {
+      /* 有真实记忆状态时：新鲜（近期没用过）的到期词优先 */
+      list = freshFirst(list);
+    } else {
+      /* 新用户兜底：从整个精修词库轮转，不再永远取 LEX 前 12 个 */
+      var lex = (typeof LEX !== 'undefined' && LEX ? LEX : []).map(function (x) { return x.w; }).filter(Boolean);
+      if (lex.length) {
+        var off = ((_startCount % lex.length) + lex.length) % lex.length;
+        list = lex.slice(off).concat(lex.slice(0, off));
+      }
     }
     /* 同主题优先聚成一篇，读起来才是连贯短文而不是词表 */
     var bm = bookMap(), first = bm[list[0]], theme = first && first.theme;
     if (theme) {
       var same = list.filter(function (w) { return bm[w] && bm[w].theme === theme; });
-      if (same.length >= 3) list = same;
+      /* 只用「近期没用过」的同主题词聚类，避免把上一篇刚用过的词拉回，造成相邻重复 */
+      var freshSame = same.filter(function (w) { return recent.indexOf(w) < 0; });
+      if (freshSame.length >= 3) list = freshSame.concat(list.filter(function (w) { return freshSame.indexOf(w) < 0; }));
     }
-    /* 只有 1–2 个已学词时，补足到 3–5 词，避免生成出「一篇只有一空」的文章。
-     * 补足词不写入记忆状态，只是给短文提供语境同伴。 */
+    /* 补足到 3–5 词：先在「近期没用过」的全词库里按轮转偏移取，
+     * 仍不够才放宽到全部词。补足词不写入记忆状态，只作语境同伴。 */
     if (list.length < n) {
-      (typeof LEX !== 'undefined' && LEX ? LEX : []).forEach(function (x) {
-        if (list.length < n && x.w && list.indexOf(x.w) < 0) list.push(x.w);
-      });
+      var pool = [];
+      (typeof LEX !== 'undefined' && LEX ? LEX : []).forEach(function (x) { if (x && x.w) pool.push(x.w); });
       (typeof CTX_BOOK !== 'undefined' && CTX_BOOK && CTX_BOOK.words ? CTX_BOOK.words : []).forEach(function (x) {
-        if (list.length < n && x && x.headword && list.indexOf(x.headword) < 0) list.push(x.headword);
+        if (x && x.headword) pool.push(x.headword);
       });
+      pool = uniq(pool);
+      var freshPool = pool.filter(function (w) { return recent.indexOf(w) < 0 && list.indexOf(w) < 0; });
+      var base = freshPool.length ? freshPool : pool;
+      var off2 = ((_startCount * n) % (base.length || 1) + (base.length || 1)) % (base.length || 1);
+      var rotated = base.slice(off2).concat(base.slice(0, off2));
+      rotated.forEach(function (w) {
+        if (list.length < n && w && list.indexOf(w) < 0) list.push(w);
+      });
+      /* 极端小库兜底：仍不足时从全词库顺序补齐 */
+      if (list.length < n) {
+        pool.forEach(function (w) {
+          if (list.length < n && w && list.indexOf(w) < 0) list.push(w);
+        });
+      }
     }
     return uniq(list).slice(0, n);
   }
@@ -20320,6 +20389,9 @@ var Article = (function () {
   function start(force) {
     state.toAnswerAt = null;
     state.words = pickWords(4);
+    /* 本篇选词记为「近期已用」，下一篇自动避开；递增轮转偏移。 */
+    recentMark(state.words);
+    _startCount++;
     state.stage = 'loading'; state.idx = 0; state.picked = []; state.rated = [];
     state.showZh = false;
     render();
