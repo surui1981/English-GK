@@ -6,8 +6,16 @@ const vm = require('vm');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
-const script = read('prototype/index.html').match(/<script>([\s\S]*?)<\/script>/)[1];
+
+/* 被测代码直接取 app/js/*.js 源码，按 index.html 的加载顺序拼接。
+ * 不读 prototype/index.html：那是构建产物，改了 app/ 忘记重建时，
+ * 测试会静默跑在旧代码上并给出「通过」，正是本文最容易踩的坑。 */
 const HTML = read('app/index.html');
+const SCRIPTS = Array.from(HTML.matchAll(/<script src="js\/([^"]+\.js)"><\/script>/g)).map(m => m[1]);
+if (!SCRIPTS.length) throw new Error('未从 app/index.html 解析到脚本加载顺序');
+const script = SCRIPTS.map(n => read('app/js/' + n)).join('\n\n');
+
+const DATAJS = read('app/js/data.js');
 const BOOT = read('app/js/boot.js');
 const STAGE = read('app/js/stage.js');
 const APP = read('app/js/app.js');
@@ -41,7 +49,7 @@ function makeCtx(seed) {
     body: mk('body'), documentElement: mk('html'), visibilityState: 'visible', readyState: 'complete'
   };
   const ctx = {
-    console, document, Symbol, Date,
+    console, document, Symbol, Set, Map, Date,
     localStorage: {
       getItem(k) { return k in store ? store[k] : null; },
       setItem(k, v) { store[k] = String(v); },
@@ -67,9 +75,10 @@ ok(fs.existsSync(path.join(ROOT, 'tools/build_primary_pack.py')), '小学资料�
 ok(MANIFEST.defaultStage === 'gaokao', '默认学段为高考（兼容老数据）');
 ok(MANIFEST.stages.some(s => s.id === 'junior' && s.status === 'sample'), '初中包标记为样例');
 ok(MANIFEST.stages.some(s => s.id === 'primary' && s.status === 'active'), '小学包已激活可用');
-ok(read('app/js/data.js').indexOf('var STAGE_MANIFEST') >= 0, 'data.js 输出学段清单');
-ok(read('app/js/data.js').indexOf('var STAGE_PACKS') >= 0, 'data.js 输出各学段数据包');
-ok(read('app/js/data.js').indexOf('var STAGE_PROFILES') >= 0, 'data.js 输出学段配置');
+ok(DATAJS.indexOf('var STAGE_MANIFEST') >= 0, 'data.js 输出学段清单');
+ok(DATAJS.indexOf('var STAGE_PACKS') >= 0, 'data.js 输出各学段数据包');
+ok(DATAJS.indexOf('var STAGE_PROFILES') >= 0, 'data.js 输出学段配置');
+ok(SCRIPTS.join(',') === 'config.js,cloud.js,fsrs.js,notices.js,lex.js,data.js,stage.js,app.js,article.js,boot.js', '被测脚本按 index.html 声明顺序加载（stage 在 data 之后、boot 在最后）');
 ok(STAGE.indexOf('function stateKey') >= 0, 'Stage 提供进度隔离 key');
 const shopBlock = HTML.slice(HTML.indexOf('id="s-shop"'), HTML.indexOf('id="s-me"'));
 const homeBlock = HTML.slice(HTML.indexOf('id="s-home"'), HTML.indexOf('id="s-study"'));
@@ -107,6 +116,10 @@ ok(C.ev("Stage.packs().primary.coverage.all.filter(function(x){return x.tier==='
 ok(C.ev("Stage.packs().primary.quizzes.questions.length") === 200, '小学词义专项 200 题');
 ok(PRIMARY_PROFILE.tiers.materials === 1011 && PRIMARY_PROFILE.tiers.all === 1226, '小学分层与掌握/了解口径对齐');
 ok(C.ev("Stage.packs().primary.words.words.every(function(x){return x.ipa && x.ipa.length>2;})"), '小学全量词条均带音标');
+ok(C.ev("(function(){var w=Stage.packs().primary.words.words;return w.length===new Set(w.map(function(x){return x.w;})).size;})()"), '小学词主键唯一（进度按 w 记账，重复会串词）');
+ok(C.ev("Stage.packs().primary.words.words.every(function(x){return (x.core_tier==='required')===((x.editions||[]).indexOf('3q')>=0);})"), '分层与教材版本互斥：三起词=掌握，一起独有词=了解');
+ok(C.ev("(function(){var m={},ws=Stage.packs().primary.words.words;for(var i=0;i<ws.length;i++)m[ws[i].w]=ws[i];var c=Stage.packs().primary.coverage.all;for(var j=0;j<c.length;j++){var x=c[j];if(!m[x.w]||m[x.w].core_tier!==x.tier)return false;}return true;})()"), 'coverage 与 words 的分层口径一致（两份生成文件不得漂移）');
+ok(C.ev("(function(){var b=['三上','三下','四上','四下','五上','五下','六上','六下','一上','一下','二上','二下'];return Stage.packs().primary.words.words.every(function(x){return b.indexOf(x.firstBook)>=0;});})()"), '首现册次全部落在教材册次范围内');
 ok(profiles.gaokao.examDate === '2027-06-07', '高考考试日期来自 profile');
 ok(profiles.junior.examDate === '2027-06-20', '初中考试日期来自 profile');
 ok(GAOKAO_PROFILE.tiers.all === 1007 && JUNIOR_PROFILE.tiers.all === 20, '两学段分层配置独立');
