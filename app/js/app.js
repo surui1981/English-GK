@@ -1750,8 +1750,8 @@ function fpStats(){
 /* 词库分层文案随学段切换：高考=必考/推荐，初中=核心/拓展，小学=掌握/了解 */
 function stageLabels(){
   const stage=(typeof Stage!=='undefined'&&Stage.current)?Stage.current():'gaokao';
-  if(stage==='primary')return {scope:'小学课标主题（掌握 / 了解）',a:'掌握',b:'了解',
-    aDesc:'毕业需初步运用的核心词',bDesc:'认读理解为主的拓展词'};
+  if(stage==='primary')return {scope:'外研版教材词（三起 / 一起）',a:'掌握',b:'了解',
+    aDesc:'三年级起点教材核心词，会认会用',bDesc:'一年级起点独有词，认读理解为主'};
   if(stage==='junior')return {scope:'初中核心主题词',a:'核心',b:'拓展',
     aDesc:'初中阶段核心词',bDesc:'主题拓展词'};
   return {scope:'约 3500+ 考纲范围',a:'必考',b:'推荐',
@@ -2745,6 +2745,8 @@ function syncStats(){
   }
   // 高考倒计时仪表盘：剩余天数 × 未学词量 → 危机感数据
   if(typeof syncCountdown==='function') syncCountdown();
+  // 学段专属首屏：小学星星卡/课本进度、初中单元卡，随学习记录刷新
+  if(typeof renderStageHome==='function') renderStageHome();
   // 今日任务组卷：三段构成随作答/登录后云端状态实时刷新
   if(typeof renderDailyCard==='function') renderDailyCard();
   // 学习周报：基础数据随真实学习记录刷新，完整版门禁随权益刷新

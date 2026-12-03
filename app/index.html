@@ -33,8 +33,37 @@
           <!-- ===== HOME ===== -->
           <section class="screen on" id="s-home">
             <div class="ptop">
-              <!-- 倒计时置顶：首屏建立备考紧迫感 -->
-              <div class="countdown">
+              <!-- 学段标识：说明当前首页是哪套布局（切换入口在「我的」） -->
+              <div class="home-stage-line" id="homeStageLine">
+                <span class="hs-chip" id="hsChip">高考</span>
+                <span class="hs-text" id="hsText">冲刺模式 · 倒计时驱动</span>
+              </div>
+
+              <!-- 小学首屏：把「今天认几个词」做成看得见的星星，不施压 -->
+              <div class="hero-kid hmod" id="homePrimaryHero" data-only="primary">
+                <div class="hk-top">
+                  <div class="hk-stars" id="hkStars"></div>
+                  <div class="hk-count"><b id="hkDone">0</b><small>/<span id="hkGoal">10</span> 词</small></div>
+                </div>
+                <div class="hk-title" id="hkTitle">今天还没开始，先认 3 个词热热身</div>
+                <div class="hk-sub" id="hkSub">连续打卡 0 天 · 一起把星星点亮</div>
+                <button class="hk-btn" onclick="startDailyPlan()">开始今天的单词 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+              </div>
+
+              <!-- 初中首屏：先看课本同步到哪，再看时间 -->
+              <div class="hero-jun hmod" id="homeJuniorHero" data-only="junior">
+                <div class="hj-k">课本同步 · 单元进度</div>
+                <div class="hj-unit" id="hjUnit">Unit 1 · 名词与冠词</div>
+                <div class="hj-track"><i id="hjBar" style="width:0%"></i></div>
+                <div class="hj-row">
+                  <span id="hjLearned">0 / 20 词</span>
+                  <span id="hjNext">下一单元 · 待解锁</span>
+                </div>
+                <button class="hj-btn" onclick="startDailyPlan()">继续本单元</button>
+              </div>
+
+              <!-- 倒计时置顶：首屏建立备考紧迫感（高中学段首屏，初中降为次位） -->
+              <div class="countdown hmod" id="homeCountdown">
                 <div class="cd-top">
                   <div>
                     <div class="lbl" id="cdLabel">距 2027 高考</div>
@@ -67,7 +96,7 @@
               <div id="forgetAlert"></div>
 
               <!-- 今日任务：首屏解决「今天该学什么」 -->
-              <div class="card today-card" style="display:block">
+              <div class="card today-card hmod" id="homeToday" style="display:block">
                 <div class="today-top">
                   <div class="ring" id="ring">
                     <div class="ring-in"><b id="ringp">0</b><span id="ringSub">今日 0/20</span></div>
@@ -89,7 +118,7 @@
               </div>
 
               <!-- 学习成长看板：把「我学到了什么」放到首页最显眼处 -->
-              <div class="growth">
+              <div class="growth hmod" id="homeGrowth">
                 <div class="gc-top">
                   <div class="gc-kicker"><span class="spark"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.2 6.3 6.6.5-5.1 4.3 1.6 6.4L12 16.3l-5.3 3.2 1.6-6.4L3.2 8.8l6.6-.5L12 2Z"/></svg></span>我的学习成长</div>
                   <div class="gc-num"><span id="gcLearned">0</span><small>词已学</small></div>
@@ -110,8 +139,17 @@
                 </div>
               </div>
 
+              <!-- 小学专有：课本进度（按册看学到哪一课），模块顺序由 Stage 布局决定 -->
+              <div class="card book-prog hmod" id="homeBooks" data-only="primary">
+                <div class="bp-hd">
+                  <h4>课本进度</h4>
+                  <span id="bpTotal">三起 8 册 · 已学 0 词</span>
+                </div>
+                <div class="bp-list" id="bpList"></div>
+              </div>
+
               <!-- 学习成效：把「进步」变成看得见的趋势与分布 -->
-              <div class="effect">
+              <div class="effect hmod" id="homeEffect">
                 <div class="sec-head"><h3>学习成效</h3><span class="more" style="color:var(--ink-3);font-weight:500">看得见的进步 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></div>
                 <div class="eff-card">
                   <div class="eff-hd"><h4>近 7 天新学词</h4><span class="v" id="effWeekTotal">0 词</span></div>
@@ -128,6 +166,8 @@
                 </div>
               </div>
 
+              <!-- 推荐位：整体作为一个模块参与学段布局重排 -->
+              <div class="home-rec hmod" id="homeRec">
               <div class="sec-head"><h3>为你推荐</h3><span class="more" style="color:var(--ink-3);font-weight:500">今日精练</span></div>
 
               <div class="hero-entry ar-entry" onclick="Article.open()">
@@ -153,6 +193,7 @@
                   <span class="go">开始练习 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
                   <button class="hero-alt" onclick="event.stopPropagation();openTrapWords()">看 100 个陷阱词表</button>
                 </div>
+              </div>
               </div>
 
             </div>
@@ -543,6 +584,11 @@
                 <div class="stat"><b id="kpiStreak3">0<em>天</em></b><span>连续打卡</span></div>
                 <div class="stat"><b id="kpiMinutes2">0<em>min</em></b><span>累计学习时长</span></div>
               </div>
+
+              <!-- 学习阶段：设定后首页布局与配色整体切换（进度按阶段隔离） -->
+              <div class="sec-head"><h3>学习阶段</h3><span class="more" id="stagePickHint">当前 · 高考</span></div>
+              <div class="stage-cards" id="stageCards"></div>
+              <p class="stage-tip">切换后首页会换成对应阶段的布局与配色，学习进度按阶段分开保存，互不影响。</p>
 
               <div class="sec-head"><h3>我的</h3></div>
               <div class="card" style="overflow:hidden">

@@ -104,6 +104,41 @@ var Stage = (function () {
   /* 启动时调用：确保 CTX_* 与当前学段一致 */
   function init() { apply(current()); }
 
+  /* ---------- 学段布局与配色 ----------
+   * 三套首页不是三套代码：同一批模块按不同顺序摆放、按需显隐，
+   * 再给 <html> 打上 data-stage，由 styles.css 换整套配色令牌。
+   * 未列出的模块保持在原位（如学段标识条）。 */
+  var HOME_ORDER = {
+    gaokao: ['homeCountdown', 'forgetAlert', 'homeToday', 'homeGrowth', 'homeEffect', 'homeRec'],
+    junior: ['homeJuniorHero', 'homeToday', 'homeCountdown', 'forgetAlert', 'homeGrowth', 'homeEffect', 'homeRec'],
+    primary: ['homePrimaryHero', 'homeToday', 'forgetAlert', 'homeBooks', 'homeGrowth', 'homeEffect', 'homeRec']
+  };
+  /* 首页全部可重排模块：不在当前布局表里的一律隐藏（如小学不显示倒计时） */
+  var HOME_MODULES = ['homeCountdown', 'forgetAlert', 'homeToday', 'homeGrowth', 'homeEffect',
+    'homeRec', 'homePrimaryHero', 'homeBooks', 'homeJuniorHero'];
+  var LAYOUT_META = {
+    gaokao: { chip: '高考', text: '冲刺模式 · 倒计时驱动' },
+    junior: { chip: '初中', text: '同步模式 · 课本单元推进' },
+    primary: { chip: '小学', text: '启蒙模式 · 每天 10 个词' }
+  };
+  function homeOrder(stage) {
+    return HOME_ORDER[stage || current()] || HOME_ORDER[defaultStage()] || [];
+  }
+  function layoutMeta(stage) {
+    return LAYOUT_META[stage || current()] || LAYOUT_META[defaultStage()] || { chip: '', text: '' };
+  }
+  /* 把学段写到 <html data-stage>，CSS 主题与首页模块顺序都依赖它 */
+  function chrome(stage) {
+    var s = stage || current();
+    try {
+      if (typeof document !== 'undefined' && document.documentElement &&
+          document.documentElement.setAttribute) {
+        document.documentElement.setAttribute('data-stage', s);
+      }
+    } catch (e) { /* 非浏览器环境忽略 */ }
+    return s;
+  }
+
   /* 切换按钮入口：确认 → 选学段 → 整页重载，重建引擎/数据/文案。
    * 放在 stage.js 内以保持自包含，不依赖 boot.js 内部函数。 */
   function switchTo(stage) {
@@ -129,6 +164,8 @@ var Stage = (function () {
     current: current, select: select, init: init, apply: apply,
     profile: profile, options: options, allStages: allStages, exists: exists,
     manifest: manifest, packs: packs, profiles: profiles,
-    stateKey: stateKey, defaultStage: defaultStage, switchTo: switchTo
+    stateKey: stateKey, defaultStage: defaultStage, switchTo: switchTo,
+    homeOrder: homeOrder, layoutMeta: layoutMeta, chrome: chrome,
+    HOME_ORDER: HOME_ORDER, LAYOUT_META: LAYOUT_META, HOME_MODULES: HOME_MODULES
   };
 })();

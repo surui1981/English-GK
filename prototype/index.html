@@ -28,6 +28,33 @@
   --shadow-l:0 18px 44px -10px rgba(16,24,20,.22);
   --r-s:10px; --r-m:14px; --r-l:20px; --r-xl:26px;
 }
+/* ============================================================
+ * 学段主题 · 一套结构三套配色
+ * ------------------------------------------------------------
+ * stage.js 把当前学段写到 <html data-stage="gaokao|junior|primary">，
+ * 这里只换令牌，组件样式不动，避免逐页改色导致漏改。
+ *   高考 = 靛蓝（紧迫、冲刺）
+ *   初中 = 青绿（同步、成长）
+ *   小学 = 暖橙（轻松、鼓励）
+ * ============================================================ */
+html[data-stage="gaokao"]{
+  --canvas:#f4f6f5; --ink:#111c18; --ink-2:#42514c; --ink-3:#78857f;
+  --line:#e4e8e3; --line-2:#eef1ed;
+  --accent:#10b981; --accent-deep:#047857; --accent-tint:#ecfdf5;
+  --stage-hero-1:#16211c; --stage-hero-2:#0b120f;
+}
+html[data-stage="junior"]{
+  --canvas:#f1f7f6; --ink:#0c1f1d; --ink-2:#3a514e; --ink-3:#748a86;
+  --line:#dfeae8; --line-2:#edf5f3;
+  --accent:#14b8a6; --accent-deep:#0f766e; --accent-tint:#effcfa;
+  --stage-hero-1:#0d3b38; --stage-hero-2:#061e1c;
+}
+html[data-stage="primary"]{
+  --canvas:#fdf8f2; --ink:#241a10; --ink-2:#5b4634; --ink-3:#96816c;
+  --line:#f2e6d8; --line-2:#f9f1e7;
+  --accent:#f97316; --accent-deep:#c2410c; --accent-tint:#fff6ec;
+  --stage-hero-1:#3b2415; --stage-hero-2:#211209;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{
@@ -234,7 +261,7 @@ svg{display:block}
 .stage-switch .ss-btn.on{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff;font-weight:600}
 .stage-switch .ss-btn.off{opacity:.52;border-style:dashed;cursor:not-allowed;white-space:nowrap}
 .stage-switch .ss-btn.off:hover{border-color:var(--line);color:var(--ink-3)}
-.countdown{display:block;background:linear-gradient(135deg,#16211c 0%,var(--ink) 55%,#0b120f 100%);color:#fff;border-radius:var(--r-l);padding:14px 16px 13px;margin-bottom:16px;box-shadow:var(--shadow-m);position:relative;overflow:hidden}
+.countdown{display:block;background:linear-gradient(135deg,var(--stage-hero-1,#16211c) 0%,var(--ink) 55%,var(--stage-hero-2,#0b120f) 100%);color:#fff;border-radius:var(--r-l);padding:14px 16px 13px;margin-bottom:16px;box-shadow:var(--shadow-m);position:relative;overflow:hidden}
 .countdown::before{content:"";position:absolute;right:-30px;top:-50px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(244,63,94,.16),rgba(244,63,94,0) 68%)}
 .cd-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
 .countdown .lbl{font-size:11.5px;opacity:.66}
@@ -895,7 +922,7 @@ svg{display:block}
 
 /* ===== 学习成长看板（首页 · 获得感 + 激励） ===== */
 .growth{margin-top:12px}
-.gc-top{background:linear-gradient(135deg,#0f9b73 0%,#047857 60%,#065f46 100%);border-radius:var(--r-l);padding:16px 17px 15px;color:#fff;position:relative;overflow:hidden;box-shadow:0 12px 26px -14px rgba(4,120,87,.7)}
+.gc-top{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-deep) 60%,var(--stage-hero-1,#065f46) 100%);border-radius:var(--r-l);padding:16px 17px 15px;color:#fff;position:relative;overflow:hidden;box-shadow:0 12px 26px -14px rgba(4,120,87,.7)}
 .gc-top::before{content:"";position:absolute;right:-26px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 68%)}
 .gc-top::after{content:"";position:absolute;left:-30px;bottom:-46px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(167,243,208,.18),rgba(255,255,255,0) 70%)}
 .gc-kicker{display:flex;align-items:center;gap:6px;font-size:11px;opacity:.85;font-weight:500;position:relative;z-index:1}
@@ -1168,6 +1195,85 @@ svg{display:block}
 .ar-row span{color:var(--ink-2)}
 .ar-row em{grid-column:1/-1;font-style:normal;font-size:11px;color:var(--ink-3)}
 @media (min-width:520px){.ar-opts{grid-template-columns:1fr 1fr}}
+
+/* ============================================================
+ * 学段首页组件
+ * ------------------------------------------------------------
+ * 首页模块由 boot.js 按 Stage 的布局表重排，这里只提供三套外观：
+ *   .home-stage-line  当前学段标识（解释这套布局是哪一阶段）
+ *   .hero-kid         小学首屏：星星进度 + 鼓励语，不出现倒计时
+ *   .hero-jun         初中首屏：课本单元同步进度
+ *   .book-prog        小学专有：按册课本进度
+ * ============================================================ */
+.home-stage-line{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.hs-chip{font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#fff;background:var(--accent-deep);padding:4px 9px;border-radius:999px}
+.hs-text{font-size:11.5px;color:var(--ink-3)}
+
+/* 小学：星星卡 */
+.hero-kid{background:linear-gradient(150deg,#fff8f0 0%,#ffecd6 100%);border:1px solid #f7dcc0;border-radius:var(--r-l);padding:15px 16px 14px;margin-bottom:14px;box-shadow:0 10px 26px -18px rgba(194,65,12,.55)}
+.hk-top{display:flex;align-items:center;justify-content:space-between}
+.hk-stars{display:flex;gap:4px}
+.hk-stars span{font-size:16px;line-height:1;color:#eadbc9;transition:color .2s,transform .2s}
+.hk-stars span.on{color:#f97316;text-shadow:0 2px 7px rgba(249,115,22,.45);transform:scale(1.06)}
+.hk-count{font-family:'Outfit',sans-serif;color:#9a3412}
+.hk-count b{font-size:23px;font-weight:700}
+.hk-count small{font-size:11.5px;opacity:.75;margin-left:2px}
+.hk-title{font-size:14px;font-weight:700;color:#3b2415;margin-top:10px;line-height:1.4}
+.hk-sub{font-size:11.5px;color:#9a7355;margin-top:4px}
+.hk-btn{display:inline-flex;align-items:center;gap:5px;margin-top:11px;background:#f97316;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 8px 18px -10px rgba(249,115,22,.9);transition:transform .16s}
+.hk-btn:active{transform:scale(.97)}
+
+/* 初中：课本同步卡 */
+.hero-jun{background:linear-gradient(150deg,#eafaf7 0%,#d3f2ed 100%);border:1px solid #b9e6df;border-radius:var(--r-l);padding:15px 16px 14px;margin-bottom:14px;box-shadow:0 10px 26px -18px rgba(15,118,110,.5)}
+.hj-k{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#0f766e}
+.hj-unit{font-size:16px;font-weight:700;color:#0b2e2b;margin:6px 0 2px;letter-spacing:-.01em}
+.hj-track{height:8px;background:rgba(15,118,110,.14);border-radius:99px;overflow:hidden;margin:9px 0 7px}
+.hj-track i{display:block;height:100%;background:linear-gradient(90deg,#2dd4bf,#0f766e);border-radius:99px;transition:width .7s cubic-bezier(.4,0,.2,1)}
+.hj-row{display:flex;justify-content:space-between;font-size:11px;color:#4a6d69}
+.hj-btn{margin-top:11px;width:100%;background:#0f766e;color:#fff;border:0;border-radius:12px;padding:11px;font-size:13px;font-weight:700;cursor:pointer;transition:transform .16s}
+.hj-btn:active{transform:scale(.98)}
+
+/* 小学：按册课本进度 */
+.book-prog{padding:15px 16px 14px;margin-top:14px}
+.bp-hd{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.bp-hd h4{font-size:13.5px;font-weight:700}
+.bp-hd span{font-size:11px;color:var(--ink-3)}
+.bp-list{display:flex;flex-direction:column;gap:8px}
+.bp-row{display:grid;grid-template-columns:42px 1fr 52px;gap:9px;align-items:center;font-size:11.5px}
+.bp-row .bk{color:var(--ink-2);font-weight:600}
+.bp-row .tr{height:6px;background:var(--line-2);border-radius:99px;overflow:hidden}
+.bp-row .tr i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#fbbf24,#f97316)}
+.bp-row .vv{text-align:right;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+/* 「我的」页：学习阶段选择 */
+.stage-cards{display:grid;gap:8px}
+.stage-card{display:flex;align-items:center;gap:11px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;text-align:left;width:100%;transition:.15s}
+.stage-card:hover{border-color:var(--accent)}
+.stage-card.on{border-color:var(--accent-deep);background:var(--accent-tint)}
+.stage-card .dot{width:27px;height:27px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex:0 0 auto}
+.stage-card[data-stage="gaokao"] .dot{background:linear-gradient(140deg,#6366f1,#4338ca)}
+.stage-card[data-stage="junior"] .dot{background:linear-gradient(140deg,#2dd4bf,#0f766e)}
+.stage-card[data-stage="primary"] .dot{background:linear-gradient(140deg,#fbbf24,#f97316)}
+.stage-card .tx{flex:1;min-width:0}
+.stage-card .tx b{display:block;font-size:13.5px;font-weight:700}
+.stage-card .tx span{font-size:11px;color:var(--ink-3)}
+.stage-card .tag{font-size:10.5px;font-weight:600;color:var(--accent-deep);border:1px solid var(--accent);border-radius:999px;padding:3px 8px;flex:0 0 auto}
+.stage-tip{font-size:11px;color:var(--ink-3);line-height:1.55;margin:8px 2px 4px}
+
+/* 小学：整体更圆、更暖，弱化「考核」感 */
+html[data-stage="primary"] .card{border-radius:18px}
+html[data-stage="primary"] .today-card .ring-in b{color:var(--accent-deep)}
+html[data-stage="primary"] .hero-entry{box-shadow:0 10px 24px -14px rgba(194,65,12,.6)}
+html[data-stage="primary"] .sec-head .more{color:var(--accent-deep)}
+/* 初中：倒计时降为次位，弱化压迫感 */
+html[data-stage="junior"] .countdown{background:linear-gradient(135deg,#12433f 0%,#0b2b28 60%,#061e1c 100%)}
+
+/* 桌面原型的外壳颜色也随学段变化（移动端全屏时外壳不可见，故限定宽度） */
+@media(min-width:641px){
+  html[data-stage="gaokao"] .phone{background:#0d1512}
+  html[data-stage="junior"] .phone{background:#08211f}
+  html[data-stage="primary"] .phone{background:#2a1c11}
+}
 </style>
 </head>
 <body>
@@ -1193,8 +1299,37 @@ svg{display:block}
           <!-- ===== HOME ===== -->
           <section class="screen on" id="s-home">
             <div class="ptop">
-              <!-- 倒计时置顶：首屏建立备考紧迫感 -->
-              <div class="countdown">
+              <!-- 学段标识：说明当前首页是哪套布局（切换入口在「我的」） -->
+              <div class="home-stage-line" id="homeStageLine">
+                <span class="hs-chip" id="hsChip">高考</span>
+                <span class="hs-text" id="hsText">冲刺模式 · 倒计时驱动</span>
+              </div>
+
+              <!-- 小学首屏：把「今天认几个词」做成看得见的星星，不施压 -->
+              <div class="hero-kid hmod" id="homePrimaryHero" data-only="primary">
+                <div class="hk-top">
+                  <div class="hk-stars" id="hkStars"></div>
+                  <div class="hk-count"><b id="hkDone">0</b><small>/<span id="hkGoal">10</span> 词</small></div>
+                </div>
+                <div class="hk-title" id="hkTitle">今天还没开始，先认 3 个词热热身</div>
+                <div class="hk-sub" id="hkSub">连续打卡 0 天 · 一起把星星点亮</div>
+                <button class="hk-btn" onclick="startDailyPlan()">开始今天的单词 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+              </div>
+
+              <!-- 初中首屏：先看课本同步到哪，再看时间 -->
+              <div class="hero-jun hmod" id="homeJuniorHero" data-only="junior">
+                <div class="hj-k">课本同步 · 单元进度</div>
+                <div class="hj-unit" id="hjUnit">Unit 1 · 名词与冠词</div>
+                <div class="hj-track"><i id="hjBar" style="width:0%"></i></div>
+                <div class="hj-row">
+                  <span id="hjLearned">0 / 20 词</span>
+                  <span id="hjNext">下一单元 · 待解锁</span>
+                </div>
+                <button class="hj-btn" onclick="startDailyPlan()">继续本单元</button>
+              </div>
+
+              <!-- 倒计时置顶：首屏建立备考紧迫感（高中学段首屏，初中降为次位） -->
+              <div class="countdown hmod" id="homeCountdown">
                 <div class="cd-top">
                   <div>
                     <div class="lbl" id="cdLabel">距 2027 高考</div>
@@ -1227,7 +1362,7 @@ svg{display:block}
               <div id="forgetAlert"></div>
 
               <!-- 今日任务：首屏解决「今天该学什么」 -->
-              <div class="card today-card" style="display:block">
+              <div class="card today-card hmod" id="homeToday" style="display:block">
                 <div class="today-top">
                   <div class="ring" id="ring">
                     <div class="ring-in"><b id="ringp">0</b><span id="ringSub">今日 0/20</span></div>
@@ -1249,7 +1384,7 @@ svg{display:block}
               </div>
 
               <!-- 学习成长看板：把「我学到了什么」放到首页最显眼处 -->
-              <div class="growth">
+              <div class="growth hmod" id="homeGrowth">
                 <div class="gc-top">
                   <div class="gc-kicker"><span class="spark"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.2 6.3 6.6.5-5.1 4.3 1.6 6.4L12 16.3l-5.3 3.2 1.6-6.4L3.2 8.8l6.6-.5L12 2Z"/></svg></span>我的学习成长</div>
                   <div class="gc-num"><span id="gcLearned">0</span><small>词已学</small></div>
@@ -1270,8 +1405,17 @@ svg{display:block}
                 </div>
               </div>
 
+              <!-- 小学专有：课本进度（按册看学到哪一课），模块顺序由 Stage 布局决定 -->
+              <div class="card book-prog hmod" id="homeBooks" data-only="primary">
+                <div class="bp-hd">
+                  <h4>课本进度</h4>
+                  <span id="bpTotal">三起 8 册 · 已学 0 词</span>
+                </div>
+                <div class="bp-list" id="bpList"></div>
+              </div>
+
               <!-- 学习成效：把「进步」变成看得见的趋势与分布 -->
-              <div class="effect">
+              <div class="effect hmod" id="homeEffect">
                 <div class="sec-head"><h3>学习成效</h3><span class="more" style="color:var(--ink-3);font-weight:500">看得见的进步 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></div>
                 <div class="eff-card">
                   <div class="eff-hd"><h4>近 7 天新学词</h4><span class="v" id="effWeekTotal">0 词</span></div>
@@ -1288,6 +1432,8 @@ svg{display:block}
                 </div>
               </div>
 
+              <!-- 推荐位：整体作为一个模块参与学段布局重排 -->
+              <div class="home-rec hmod" id="homeRec">
               <div class="sec-head"><h3>为你推荐</h3><span class="more" style="color:var(--ink-3);font-weight:500">今日精练</span></div>
 
               <div class="hero-entry ar-entry" onclick="Article.open()">
@@ -1313,6 +1459,7 @@ svg{display:block}
                   <span class="go">开始练习 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
                   <button class="hero-alt" onclick="event.stopPropagation();openTrapWords()">看 100 个陷阱词表</button>
                 </div>
+              </div>
               </div>
 
             </div>
@@ -1703,6 +1850,11 @@ svg{display:block}
                 <div class="stat"><b id="kpiStreak3">0<em>天</em></b><span>连续打卡</span></div>
                 <div class="stat"><b id="kpiMinutes2">0<em>min</em></b><span>累计学习时长</span></div>
               </div>
+
+              <!-- 学习阶段：设定后首页布局与配色整体切换（进度按阶段隔离） -->
+              <div class="sec-head"><h3>学习阶段</h3><span class="more" id="stagePickHint">当前 · 高考</span></div>
+              <div class="stage-cards" id="stageCards"></div>
+              <p class="stage-tip">切换后首页会换成对应阶段的布局与配色，学习进度按阶段分开保存，互不影响。</p>
 
               <div class="sec-head"><h3>我的</h3></div>
               <div class="card" style="overflow:hidden">
@@ -16669,6 +16821,41 @@ var Stage = (function () {
   /* 启动时调用：确保 CTX_* 与当前学段一致 */
   function init() { apply(current()); }
 
+  /* ---------- 学段布局与配色 ----------
+   * 三套首页不是三套代码：同一批模块按不同顺序摆放、按需显隐，
+   * 再给 <html> 打上 data-stage，由 styles.css 换整套配色令牌。
+   * 未列出的模块保持在原位（如学段标识条）。 */
+  var HOME_ORDER = {
+    gaokao: ['homeCountdown', 'forgetAlert', 'homeToday', 'homeGrowth', 'homeEffect', 'homeRec'],
+    junior: ['homeJuniorHero', 'homeToday', 'homeCountdown', 'forgetAlert', 'homeGrowth', 'homeEffect', 'homeRec'],
+    primary: ['homePrimaryHero', 'homeToday', 'forgetAlert', 'homeBooks', 'homeGrowth', 'homeEffect', 'homeRec']
+  };
+  /* 首页全部可重排模块：不在当前布局表里的一律隐藏（如小学不显示倒计时） */
+  var HOME_MODULES = ['homeCountdown', 'forgetAlert', 'homeToday', 'homeGrowth', 'homeEffect',
+    'homeRec', 'homePrimaryHero', 'homeBooks', 'homeJuniorHero'];
+  var LAYOUT_META = {
+    gaokao: { chip: '高考', text: '冲刺模式 · 倒计时驱动' },
+    junior: { chip: '初中', text: '同步模式 · 课本单元推进' },
+    primary: { chip: '小学', text: '启蒙模式 · 每天 10 个词' }
+  };
+  function homeOrder(stage) {
+    return HOME_ORDER[stage || current()] || HOME_ORDER[defaultStage()] || [];
+  }
+  function layoutMeta(stage) {
+    return LAYOUT_META[stage || current()] || LAYOUT_META[defaultStage()] || { chip: '', text: '' };
+  }
+  /* 把学段写到 <html data-stage>，CSS 主题与首页模块顺序都依赖它 */
+  function chrome(stage) {
+    var s = stage || current();
+    try {
+      if (typeof document !== 'undefined' && document.documentElement &&
+          document.documentElement.setAttribute) {
+        document.documentElement.setAttribute('data-stage', s);
+      }
+    } catch (e) { /* 非浏览器环境忽略 */ }
+    return s;
+  }
+
   /* 切换按钮入口：确认 → 选学段 → 整页重载，重建引擎/数据/文案。
    * 放在 stage.js 内以保持自包含，不依赖 boot.js 内部函数。 */
   function switchTo(stage) {
@@ -16694,7 +16881,9 @@ var Stage = (function () {
     current: current, select: select, init: init, apply: apply,
     profile: profile, options: options, allStages: allStages, exists: exists,
     manifest: manifest, packs: packs, profiles: profiles,
-    stateKey: stateKey, defaultStage: defaultStage, switchTo: switchTo
+    stateKey: stateKey, defaultStage: defaultStage, switchTo: switchTo,
+    homeOrder: homeOrder, layoutMeta: layoutMeta, chrome: chrome,
+    HOME_ORDER: HOME_ORDER, LAYOUT_META: LAYOUT_META, HOME_MODULES: HOME_MODULES
   };
 })();
 
@@ -18451,8 +18640,8 @@ function fpStats(){
 /* 词库分层文案随学段切换：高考=必考/推荐，初中=核心/拓展，小学=掌握/了解 */
 function stageLabels(){
   const stage=(typeof Stage!=='undefined'&&Stage.current)?Stage.current():'gaokao';
-  if(stage==='primary')return {scope:'小学课标主题（掌握 / 了解）',a:'掌握',b:'了解',
-    aDesc:'毕业需初步运用的核心词',bDesc:'认读理解为主的拓展词'};
+  if(stage==='primary')return {scope:'外研版教材词（三起 / 一起）',a:'掌握',b:'了解',
+    aDesc:'三年级起点教材核心词，会认会用',bDesc:'一年级起点独有词，认读理解为主'};
   if(stage==='junior')return {scope:'初中核心主题词',a:'核心',b:'拓展',
     aDesc:'初中阶段核心词',bDesc:'主题拓展词'};
   return {scope:'约 3500+ 考纲范围',a:'必考',b:'推荐',
@@ -19446,6 +19635,8 @@ function syncStats(){
   }
   // 高考倒计时仪表盘：剩余天数 × 未学词量 → 危机感数据
   if(typeof syncCountdown==='function') syncCountdown();
+  // 学段专属首屏：小学星星卡/课本进度、初中单元卡，随学习记录刷新
+  if(typeof renderStageHome==='function') renderStageHome();
   // 今日任务组卷：三段构成随作答/登录后云端状态实时刷新
   if(typeof renderDailyCard==='function') renderDailyCard();
   // 学习周报：基础数据随真实学习记录刷新，完整版门禁随权益刷新
@@ -20827,7 +21018,13 @@ var Article = (function () {
   /* 供回归测试读取问候逻辑（只读，不改变渲染行为） */
   window.__greet = { word: greetWord, mask: maskPhone, render: renderGreeting };
   /* 供回归测试读取学段切换与文案（只读，不改变渲染行为） */
-  window.__stage = { render: renderStageSwitch, copy: applyStageCopy };
+  window.__stage = {
+    render: renderStageSwitch, copy: applyStageCopy,
+    pickers: renderStagePickers, layout: applyHomeLayout, home: renderStageHome
+  };
+  /* 首页模块随学习记录变化刷新（app.js 的 syncStats 会调用） */
+  window.renderStageHome = renderStageHome;
+  window.applyHomeLayout = applyHomeLayout;
 
   /* 时段问候：凌晨/早上/下午/晚上自动切换 */
   function greetWord() {
@@ -21143,12 +21340,205 @@ var Article = (function () {
     set('homeQuizTitle', copy.quizTitle);
   }
 
+  /* ============================================================
+   * 学段首页：一套结构、三套布局与配色
+   * ------------------------------------------------------------
+   * 学段来源只有一个（Stage.current()），这里只做三件事：
+   *   1) 给 <html> 打 data-stage，CSS 换整套配色令牌
+   *   2) 按学段布局表重排首页模块，并显隐学段专属卡片
+   *   3) 填充阶段专属首屏（小学星星卡 / 初中单元卡 / 小学课本进度）
+   * 切换入口在「我的 → 学习阶段」，首页只展示当前阶段。
+   * ============================================================ */
+  function applyHomeLayout() {
+    if (typeof Stage === 'undefined' || !document.querySelector) return;
+    var cur = Stage.current();
+    /* 配色与布局同源：每次都按当前学段重打 data-stage，避免两处状态不一致 */
+    if (Stage.chrome) Stage.chrome(cur);
+    var ptop = document.querySelector('#s-home .ptop');
+    if (!ptop) return;
+    var order = Stage.homeOrder(cur);
+    var listed = {};
+    order.forEach(function (id) { listed[id] = 1; });
+
+    /* 1) 显隐：布局表未列出的模块一律隐藏（小学因此没有倒计时卡）
+     * 注意：今日任务卡的 display:block 是行内样式、且是布局前提（CSS 里是 flex），
+     * 所以显隐必须「记住原始行内值再还原」，不能简单置空。 */
+    var setHidden = function (el, hide) {
+      if (!el || !el.style) return;
+      /* 原始值存在元素自身上，避免依赖 DOM 属性 API（测试环境是精简桩） */
+      if (el.__odisp === undefined) el.__odisp = el.style.display || '';
+      el.style.display = hide ? 'none' : el.__odisp;
+    };
+    var mods = Stage.HOME_MODULES || [];
+    for (var i = 0; i < mods.length; i++) {
+      var m = byId(mods[i]);
+      if (m) setHidden(m, !listed[mods[i]]);
+    }
+    /* 1b) 兜底：带 data-only 的额外模块按学段显隐 */
+    var onlys = ptop.querySelectorAll ? ptop.querySelectorAll('[data-only]') : [];
+    for (var k = 0; k < onlys.length; k++) {
+      var el = onlys[k];
+      setHidden(el, el.getAttribute('data-only') !== cur);
+    }
+    /* 2) 顺序：按布局表依次追加，未列出的模块（学段标识条）保持原位 */
+    for (var j = 0; j < order.length; j++) {
+      var node = byId(order[j]);
+      if (node && node.parentNode === ptop && ptop.appendChild) ptop.appendChild(node);
+    }
+    /* 3) 被隐藏的模块统一沉到末尾，保证可见区顺序稳定 */
+    for (var n = 0; n < mods.length; n++) {
+      if (listed[mods[n]]) continue;
+      var hid = byId(mods[n]);
+      if (hid && hid.parentNode === ptop && ptop.appendChild) ptop.appendChild(hid);
+    }
+    /* 4) 标识条：说明当前首页是哪套布局 */
+    var meta = Stage.layoutMeta(cur);
+    var chip = byId('hsChip'), text = byId('hsText');
+    if (chip) chip.textContent = meta.chip;
+    if (text) text.textContent = meta.text;
+  }
+
+  /* 「我的」页学习阶段选择：三张卡，当前阶段高亮 */
+  function renderStagePickers() {
+    var box = byId('stageCards');
+    if (!box || typeof Stage === 'undefined') return;
+    var cur = Stage.current();
+    var list = (typeof Stage.allStages === 'function') ? Stage.allStages() : Stage.options();
+    box.innerHTML = list.map(function (s) {
+      var p = Stage.profile(s.id) || {};
+      var avail = s.available !== false;
+      var n = p.totalWords || 0;
+      var desc = s.id === 'primary' ? ('外研版 ' + n + ' 词 · 按册推进')
+        : s.id === 'junior' ? ('词库 ' + n + ' 词 · 单元同步')
+        : ('词库 ' + n + ' 词 · 倒计时冲刺');
+      return '<button class="stage-card' + (s.id === cur ? ' on' : '') + '" data-stage="' + escHtml(s.id) + '"' +
+        (avail ? ' onclick="Stage.switchTo(\'' + s.id + '\')"' : ' disabled') + '>' +
+        '<span class="dot">' + escHtml(String(s.short || s.label || '').charAt(0)) + '</span>' +
+        '<span class="tx"><b>' + escHtml(s.label || s.id) + '</b><span>' + escHtml(desc) + '</span></span>' +
+        (s.id === cur ? '<span class="tag">当前</span>'
+          : (avail ? '<span class="tag">切换</span>' : '<span class="tag">筹备中</span>')) +
+        '</button>';
+    }).join('');
+    var hint = byId('stagePickHint');
+    if (hint) {
+      var p0 = Stage.profile(cur) || {};
+      hint.textContent = '当前 · ' + (p0.shortLabel || p0.label || cur);
+    }
+  }
+
+  function stateSafe() {
+    try { return (typeof Store !== 'undefined' && Store.load) ? Store.load() : {}; } catch (e) { return {}; }
+  }
+  function learnedMap() {
+    var la = stateSafe().learnedAt || {}, m = {};
+    for (var k in la) if (la[k]) m[String(k).toLowerCase()] = 1;
+    return m;
+  }
+  function wordKey(w) { return String((w && (w.headword || w.w)) || '').toLowerCase(); }
+  function packWords() {
+    try {
+      return (typeof CTX_BOOK !== 'undefined' && CTX_BOOK && CTX_BOOK.words) || [];
+    } catch (e) { return []; }
+  }
+
+  /* 小学：星星卡 + 按册课本进度 */
+  function renderPrimaryHome(learn) {
+    var today = 0, streak = 0, goal = 20;
+    try { today = Store.newWordsToday(); streak = Store.streak(); goal = Store.DAILY_TOTAL || 20; } catch (e) { }
+    var ratio = goal ? Math.min(1, today / goal) : 0;
+    var stars = byId('hkStars');
+    if (stars) {
+      var lit = Math.round(ratio * 10), html = '';
+      for (var i = 0; i < 10; i++) html += '<span class="' + (i < lit ? 'on' : '') + '">★</span>';
+      stars.innerHTML = html;
+    }
+    var set = function (id, v) { var el = byId(id); if (el) el.textContent = v; };
+    set('hkDone', today);
+    set('hkGoal', goal);
+    var title = today === 0 ? '今天还没开始，先认 3 个词热热身'
+      : today >= goal ? '今天的目标达成啦，星星全亮！'
+      : '已经认了 ' + today + ' 个，再点亮 ' + Math.max(0, goal - today) + ' 个就到目标';
+    set('hkTitle', title);
+    set('hkSub', '连续打卡 ' + streak + ' 天 · 已认 ' + Object.keys(learn).length + ' 词');
+
+    /* 课本进度：按 firstBook 统计已学/总数（三年级起点八册） */
+    var order = ['三上', '三下', '四上', '四下', '五上', '五下', '六上', '六下'];
+    var stat = {}, tot = 0, got = 0;
+    order.forEach(function (b) { stat[b] = { t: 0, l: 0 }; });
+    packWords().forEach(function (w) {
+      /* 只统计三起教材的词：了解层（仅一起）的 firstBook 可能与三起同册名重合，
+       * 混在一起会让「课本进度」的分母虚高、进度失真。 */
+      var eds = w.editions || [];
+      if (eds.indexOf('3q') < 0) return;
+      var b = w.firstBook || (w.books && w.books[0]);
+      if (!b || !stat[b]) return;
+      stat[b].t++; tot++;
+      if (learn[wordKey(w)]) { stat[b].l++; got++; }
+    });
+    var box = byId('bpList');
+    if (box) {
+      box.innerHTML = order.map(function (b) {
+        var s = stat[b], pct = s.t ? Math.round(s.l / s.t * 100) : 0;
+        return '<div class="bp-row"><span class="bk">' + b + '</span>' +
+          '<span class="tr"><i style="width:' + pct + '%"></i></span>' +
+          '<span class="vv">' + s.l + '/' + s.t + '</span></div>';
+      }).join('');
+    }
+    var sum = byId('bpTotal');
+    if (sum) sum.textContent = '三起 8 册 · 已学 ' + got + ' / ' + tot + ' 词';
+  }
+
+  /* 初中：课本单元同步卡 */
+  function renderJuniorHome(learn) {
+    var units = [];
+    try { units = (CTX_PLAN && CTX_PLAN.units) || []; } catch (e) { units = []; }
+    var cur = null, idx = 0, total = packWords().length, got = 0;
+    packWords().forEach(function (w) { if (learn[wordKey(w)]) got++; });
+    for (var i = 0; i < units.length; i++) {
+      var ws = units[i].words || [];
+      var un = ws.filter(function (x) { return !learn[String(x).toLowerCase()]; }).length;
+      if (un > 0) { cur = units[i]; idx = i; break; }
+    }
+    if (!cur && units.length) { cur = units[units.length - 1]; idx = units.length - 1; }
+    var set = function (id, v) { var el = byId(id); if (el) el.textContent = v; };
+    if (cur) {
+      var ws = cur.words || [];
+      var doneN = ws.filter(function (x) { return learn[String(x).toLowerCase()]; }).length;
+      var pct = ws.length ? Math.round(doneN / ws.length * 100) : 0;
+      set('hjUnit', 'Unit ' + (cur.day || (idx + 1)) + ' · ' + (cur.theme || cur.title || '词汇同步'));
+      var bar = byId('hjBar'); if (bar) bar.style.width = pct + '%';
+      set('hjLearned', doneN + ' / ' + ws.length + ' 词');
+      var nxt = units[idx + 1];
+      set('hjNext', nxt ? ('下一单元 · Unit ' + (nxt.day || 0)) : '已是最后一个单元');
+    } else {
+      set('hjUnit', '初中词库 · 共 ' + total + ' 词');
+      var bar2 = byId('hjBar'); if (bar2) bar2.style.width = (total ? Math.round(got / total * 100) : 0) + '%';
+      set('hjLearned', got + ' / ' + total + ' 词');
+      set('hjNext', '按单元顺序推进');
+    }
+  }
+
+  function renderStageHome() {
+    if (typeof Stage === 'undefined') return;
+    var cur = Stage.current();
+    if (cur !== 'primary' && cur !== 'junior') return;
+    try {
+      var learn = learnedMap();
+      if (cur === 'primary') renderPrimaryHome(learn);
+      else renderJuniorHome(learn);
+    } catch (e) { /* 数据异常不阻塞首页渲染 */ }
+  }
+
   function start() {
     /* 多学段：先按当前学段重绑定 CTX_*、渲染切换条与静态文案，再走原有启动流程 */
     if (typeof Stage !== 'undefined') {
       Stage.init();
+      Stage.chrome();
       renderStageSwitch();
+      renderStagePickers();
       applyStageCopy();
+      applyHomeLayout();
+      renderStageHome();
     }
     wire();
     /* 学段切换后重载，恢复原先所在页面（从资料页切换仍回到资料页） */

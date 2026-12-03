@@ -18,6 +18,33 @@
   --shadow-l:0 18px 44px -10px rgba(16,24,20,.22);
   --r-s:10px; --r-m:14px; --r-l:20px; --r-xl:26px;
 }
+/* ============================================================
+ * 学段主题 · 一套结构三套配色
+ * ------------------------------------------------------------
+ * stage.js 把当前学段写到 <html data-stage="gaokao|junior|primary">，
+ * 这里只换令牌，组件样式不动，避免逐页改色导致漏改。
+ *   高考 = 靛蓝（紧迫、冲刺）
+ *   初中 = 青绿（同步、成长）
+ *   小学 = 暖橙（轻松、鼓励）
+ * ============================================================ */
+html[data-stage="gaokao"]{
+  --canvas:#f4f6f5; --ink:#111c18; --ink-2:#42514c; --ink-3:#78857f;
+  --line:#e4e8e3; --line-2:#eef1ed;
+  --accent:#10b981; --accent-deep:#047857; --accent-tint:#ecfdf5;
+  --stage-hero-1:#16211c; --stage-hero-2:#0b120f;
+}
+html[data-stage="junior"]{
+  --canvas:#f1f7f6; --ink:#0c1f1d; --ink-2:#3a514e; --ink-3:#748a86;
+  --line:#dfeae8; --line-2:#edf5f3;
+  --accent:#14b8a6; --accent-deep:#0f766e; --accent-tint:#effcfa;
+  --stage-hero-1:#0d3b38; --stage-hero-2:#061e1c;
+}
+html[data-stage="primary"]{
+  --canvas:#fdf8f2; --ink:#241a10; --ink-2:#5b4634; --ink-3:#96816c;
+  --line:#f2e6d8; --line-2:#f9f1e7;
+  --accent:#f97316; --accent-deep:#c2410c; --accent-tint:#fff6ec;
+  --stage-hero-1:#3b2415; --stage-hero-2:#211209;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{
@@ -224,7 +251,7 @@ svg{display:block}
 .stage-switch .ss-btn.on{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff;font-weight:600}
 .stage-switch .ss-btn.off{opacity:.52;border-style:dashed;cursor:not-allowed;white-space:nowrap}
 .stage-switch .ss-btn.off:hover{border-color:var(--line);color:var(--ink-3)}
-.countdown{display:block;background:linear-gradient(135deg,#16211c 0%,var(--ink) 55%,#0b120f 100%);color:#fff;border-radius:var(--r-l);padding:14px 16px 13px;margin-bottom:16px;box-shadow:var(--shadow-m);position:relative;overflow:hidden}
+.countdown{display:block;background:linear-gradient(135deg,var(--stage-hero-1,#16211c) 0%,var(--ink) 55%,var(--stage-hero-2,#0b120f) 100%);color:#fff;border-radius:var(--r-l);padding:14px 16px 13px;margin-bottom:16px;box-shadow:var(--shadow-m);position:relative;overflow:hidden}
 .countdown::before{content:"";position:absolute;right:-30px;top:-50px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(244,63,94,.16),rgba(244,63,94,0) 68%)}
 .cd-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
 .countdown .lbl{font-size:11.5px;opacity:.66}
@@ -885,7 +912,7 @@ svg{display:block}
 
 /* ===== 学习成长看板（首页 · 获得感 + 激励） ===== */
 .growth{margin-top:12px}
-.gc-top{background:linear-gradient(135deg,#0f9b73 0%,#047857 60%,#065f46 100%);border-radius:var(--r-l);padding:16px 17px 15px;color:#fff;position:relative;overflow:hidden;box-shadow:0 12px 26px -14px rgba(4,120,87,.7)}
+.gc-top{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-deep) 60%,var(--stage-hero-1,#065f46) 100%);border-radius:var(--r-l);padding:16px 17px 15px;color:#fff;position:relative;overflow:hidden;box-shadow:0 12px 26px -14px rgba(4,120,87,.7)}
 .gc-top::before{content:"";position:absolute;right:-26px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 68%)}
 .gc-top::after{content:"";position:absolute;left:-30px;bottom:-46px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(167,243,208,.18),rgba(255,255,255,0) 70%)}
 .gc-kicker{display:flex;align-items:center;gap:6px;font-size:11px;opacity:.85;font-weight:500;position:relative;z-index:1}
@@ -1158,3 +1185,82 @@ svg{display:block}
 .ar-row span{color:var(--ink-2)}
 .ar-row em{grid-column:1/-1;font-style:normal;font-size:11px;color:var(--ink-3)}
 @media (min-width:520px){.ar-opts{grid-template-columns:1fr 1fr}}
+
+/* ============================================================
+ * 学段首页组件
+ * ------------------------------------------------------------
+ * 首页模块由 boot.js 按 Stage 的布局表重排，这里只提供三套外观：
+ *   .home-stage-line  当前学段标识（解释这套布局是哪一阶段）
+ *   .hero-kid         小学首屏：星星进度 + 鼓励语，不出现倒计时
+ *   .hero-jun         初中首屏：课本单元同步进度
+ *   .book-prog        小学专有：按册课本进度
+ * ============================================================ */
+.home-stage-line{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.hs-chip{font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#fff;background:var(--accent-deep);padding:4px 9px;border-radius:999px}
+.hs-text{font-size:11.5px;color:var(--ink-3)}
+
+/* 小学：星星卡 */
+.hero-kid{background:linear-gradient(150deg,#fff8f0 0%,#ffecd6 100%);border:1px solid #f7dcc0;border-radius:var(--r-l);padding:15px 16px 14px;margin-bottom:14px;box-shadow:0 10px 26px -18px rgba(194,65,12,.55)}
+.hk-top{display:flex;align-items:center;justify-content:space-between}
+.hk-stars{display:flex;gap:4px}
+.hk-stars span{font-size:16px;line-height:1;color:#eadbc9;transition:color .2s,transform .2s}
+.hk-stars span.on{color:#f97316;text-shadow:0 2px 7px rgba(249,115,22,.45);transform:scale(1.06)}
+.hk-count{font-family:'Outfit',sans-serif;color:#9a3412}
+.hk-count b{font-size:23px;font-weight:700}
+.hk-count small{font-size:11.5px;opacity:.75;margin-left:2px}
+.hk-title{font-size:14px;font-weight:700;color:#3b2415;margin-top:10px;line-height:1.4}
+.hk-sub{font-size:11.5px;color:#9a7355;margin-top:4px}
+.hk-btn{display:inline-flex;align-items:center;gap:5px;margin-top:11px;background:#f97316;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 8px 18px -10px rgba(249,115,22,.9);transition:transform .16s}
+.hk-btn:active{transform:scale(.97)}
+
+/* 初中：课本同步卡 */
+.hero-jun{background:linear-gradient(150deg,#eafaf7 0%,#d3f2ed 100%);border:1px solid #b9e6df;border-radius:var(--r-l);padding:15px 16px 14px;margin-bottom:14px;box-shadow:0 10px 26px -18px rgba(15,118,110,.5)}
+.hj-k{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#0f766e}
+.hj-unit{font-size:16px;font-weight:700;color:#0b2e2b;margin:6px 0 2px;letter-spacing:-.01em}
+.hj-track{height:8px;background:rgba(15,118,110,.14);border-radius:99px;overflow:hidden;margin:9px 0 7px}
+.hj-track i{display:block;height:100%;background:linear-gradient(90deg,#2dd4bf,#0f766e);border-radius:99px;transition:width .7s cubic-bezier(.4,0,.2,1)}
+.hj-row{display:flex;justify-content:space-between;font-size:11px;color:#4a6d69}
+.hj-btn{margin-top:11px;width:100%;background:#0f766e;color:#fff;border:0;border-radius:12px;padding:11px;font-size:13px;font-weight:700;cursor:pointer;transition:transform .16s}
+.hj-btn:active{transform:scale(.98)}
+
+/* 小学：按册课本进度 */
+.book-prog{padding:15px 16px 14px;margin-top:14px}
+.bp-hd{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.bp-hd h4{font-size:13.5px;font-weight:700}
+.bp-hd span{font-size:11px;color:var(--ink-3)}
+.bp-list{display:flex;flex-direction:column;gap:8px}
+.bp-row{display:grid;grid-template-columns:42px 1fr 52px;gap:9px;align-items:center;font-size:11.5px}
+.bp-row .bk{color:var(--ink-2);font-weight:600}
+.bp-row .tr{height:6px;background:var(--line-2);border-radius:99px;overflow:hidden}
+.bp-row .tr i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#fbbf24,#f97316)}
+.bp-row .vv{text-align:right;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+/* 「我的」页：学习阶段选择 */
+.stage-cards{display:grid;gap:8px}
+.stage-card{display:flex;align-items:center;gap:11px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;text-align:left;width:100%;transition:.15s}
+.stage-card:hover{border-color:var(--accent)}
+.stage-card.on{border-color:var(--accent-deep);background:var(--accent-tint)}
+.stage-card .dot{width:27px;height:27px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex:0 0 auto}
+.stage-card[data-stage="gaokao"] .dot{background:linear-gradient(140deg,#6366f1,#4338ca)}
+.stage-card[data-stage="junior"] .dot{background:linear-gradient(140deg,#2dd4bf,#0f766e)}
+.stage-card[data-stage="primary"] .dot{background:linear-gradient(140deg,#fbbf24,#f97316)}
+.stage-card .tx{flex:1;min-width:0}
+.stage-card .tx b{display:block;font-size:13.5px;font-weight:700}
+.stage-card .tx span{font-size:11px;color:var(--ink-3)}
+.stage-card .tag{font-size:10.5px;font-weight:600;color:var(--accent-deep);border:1px solid var(--accent);border-radius:999px;padding:3px 8px;flex:0 0 auto}
+.stage-tip{font-size:11px;color:var(--ink-3);line-height:1.55;margin:8px 2px 4px}
+
+/* 小学：整体更圆、更暖，弱化「考核」感 */
+html[data-stage="primary"] .card{border-radius:18px}
+html[data-stage="primary"] .today-card .ring-in b{color:var(--accent-deep)}
+html[data-stage="primary"] .hero-entry{box-shadow:0 10px 24px -14px rgba(194,65,12,.6)}
+html[data-stage="primary"] .sec-head .more{color:var(--accent-deep)}
+/* 初中：倒计时降为次位，弱化压迫感 */
+html[data-stage="junior"] .countdown{background:linear-gradient(135deg,#12433f 0%,#0b2b28 60%,#061e1c 100%)}
+
+/* 桌面原型的外壳颜色也随学段变化（移动端全屏时外壳不可见，故限定宽度） */
+@media(min-width:641px){
+  html[data-stage="gaokao"] .phone{background:#0d1512}
+  html[data-stage="junior"] .phone{background:#08211f}
+  html[data-stage="primary"] .phone{background:#2a1c11}
+}

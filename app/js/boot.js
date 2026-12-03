@@ -51,7 +51,13 @@
   /* 供回归测试读取问候逻辑（只读，不改变渲染行为） */
   window.__greet = { word: greetWord, mask: maskPhone, render: renderGreeting };
   /* 供回归测试读取学段切换与文案（只读，不改变渲染行为） */
-  window.__stage = { render: renderStageSwitch, copy: applyStageCopy };
+  window.__stage = {
+    render: renderStageSwitch, copy: applyStageCopy,
+    pickers: renderStagePickers, layout: applyHomeLayout, home: renderStageHome
+  };
+  /* 首页模块随学习记录变化刷新（app.js 的 syncStats 会调用） */
+  window.renderStageHome = renderStageHome;
+  window.applyHomeLayout = applyHomeLayout;
 
   /* 时段问候：凌晨/早上/下午/晚上自动切换 */
   function greetWord() {
@@ -367,12 +373,205 @@
     set('homeQuizTitle', copy.quizTitle);
   }
 
+  /* ============================================================
+   * 学段首页：一套结构、三套布局与配色
+   * ------------------------------------------------------------
+   * 学段来源只有一个（Stage.current()），这里只做三件事：
+   *   1) 给 <html> 打 data-stage，CSS 换整套配色令牌
+   *   2) 按学段布局表重排首页模块，并显隐学段专属卡片
+   *   3) 填充阶段专属首屏（小学星星卡 / 初中单元卡 / 小学课本进度）
+   * 切换入口在「我的 → 学习阶段」，首页只展示当前阶段。
+   * ============================================================ */
+  function applyHomeLayout() {
+    if (typeof Stage === 'undefined' || !document.querySelector) return;
+    var cur = Stage.current();
+    /* 配色与布局同源：每次都按当前学段重打 data-stage，避免两处状态不一致 */
+    if (Stage.chrome) Stage.chrome(cur);
+    var ptop = document.querySelector('#s-home .ptop');
+    if (!ptop) return;
+    var order = Stage.homeOrder(cur);
+    var listed = {};
+    order.forEach(function (id) { listed[id] = 1; });
+
+    /* 1) 显隐：布局表未列出的模块一律隐藏（小学因此没有倒计时卡）
+     * 注意：今日任务卡的 display:block 是行内样式、且是布局前提（CSS 里是 flex），
+     * 所以显隐必须「记住原始行内值再还原」，不能简单置空。 */
+    var setHidden = function (el, hide) {
+      if (!el || !el.style) return;
+      /* 原始值存在元素自身上，避免依赖 DOM 属性 API（测试环境是精简桩） */
+      if (el.__odisp === undefined) el.__odisp = el.style.display || '';
+      el.style.display = hide ? 'none' : el.__odisp;
+    };
+    var mods = Stage.HOME_MODULES || [];
+    for (var i = 0; i < mods.length; i++) {
+      var m = byId(mods[i]);
+      if (m) setHidden(m, !listed[mods[i]]);
+    }
+    /* 1b) 兜底：带 data-only 的额外模块按学段显隐 */
+    var onlys = ptop.querySelectorAll ? ptop.querySelectorAll('[data-only]') : [];
+    for (var k = 0; k < onlys.length; k++) {
+      var el = onlys[k];
+      setHidden(el, el.getAttribute('data-only') !== cur);
+    }
+    /* 2) 顺序：按布局表依次追加，未列出的模块（学段标识条）保持原位 */
+    for (var j = 0; j < order.length; j++) {
+      var node = byId(order[j]);
+      if (node && node.parentNode === ptop && ptop.appendChild) ptop.appendChild(node);
+    }
+    /* 3) 被隐藏的模块统一沉到末尾，保证可见区顺序稳定 */
+    for (var n = 0; n < mods.length; n++) {
+      if (listed[mods[n]]) continue;
+      var hid = byId(mods[n]);
+      if (hid && hid.parentNode === ptop && ptop.appendChild) ptop.appendChild(hid);
+    }
+    /* 4) 标识条：说明当前首页是哪套布局 */
+    var meta = Stage.layoutMeta(cur);
+    var chip = byId('hsChip'), text = byId('hsText');
+    if (chip) chip.textContent = meta.chip;
+    if (text) text.textContent = meta.text;
+  }
+
+  /* 「我的」页学习阶段选择：三张卡，当前阶段高亮 */
+  function renderStagePickers() {
+    var box = byId('stageCards');
+    if (!box || typeof Stage === 'undefined') return;
+    var cur = Stage.current();
+    var list = (typeof Stage.allStages === 'function') ? Stage.allStages() : Stage.options();
+    box.innerHTML = list.map(function (s) {
+      var p = Stage.profile(s.id) || {};
+      var avail = s.available !== false;
+      var n = p.totalWords || 0;
+      var desc = s.id === 'primary' ? ('外研版 ' + n + ' 词 · 按册推进')
+        : s.id === 'junior' ? ('词库 ' + n + ' 词 · 单元同步')
+        : ('词库 ' + n + ' 词 · 倒计时冲刺');
+      return '<button class="stage-card' + (s.id === cur ? ' on' : '') + '" data-stage="' + escHtml(s.id) + '"' +
+        (avail ? ' onclick="Stage.switchTo(\'' + s.id + '\')"' : ' disabled') + '>' +
+        '<span class="dot">' + escHtml(String(s.short || s.label || '').charAt(0)) + '</span>' +
+        '<span class="tx"><b>' + escHtml(s.label || s.id) + '</b><span>' + escHtml(desc) + '</span></span>' +
+        (s.id === cur ? '<span class="tag">当前</span>'
+          : (avail ? '<span class="tag">切换</span>' : '<span class="tag">筹备中</span>')) +
+        '</button>';
+    }).join('');
+    var hint = byId('stagePickHint');
+    if (hint) {
+      var p0 = Stage.profile(cur) || {};
+      hint.textContent = '当前 · ' + (p0.shortLabel || p0.label || cur);
+    }
+  }
+
+  function stateSafe() {
+    try { return (typeof Store !== 'undefined' && Store.load) ? Store.load() : {}; } catch (e) { return {}; }
+  }
+  function learnedMap() {
+    var la = stateSafe().learnedAt || {}, m = {};
+    for (var k in la) if (la[k]) m[String(k).toLowerCase()] = 1;
+    return m;
+  }
+  function wordKey(w) { return String((w && (w.headword || w.w)) || '').toLowerCase(); }
+  function packWords() {
+    try {
+      return (typeof CTX_BOOK !== 'undefined' && CTX_BOOK && CTX_BOOK.words) || [];
+    } catch (e) { return []; }
+  }
+
+  /* 小学：星星卡 + 按册课本进度 */
+  function renderPrimaryHome(learn) {
+    var today = 0, streak = 0, goal = 20;
+    try { today = Store.newWordsToday(); streak = Store.streak(); goal = Store.DAILY_TOTAL || 20; } catch (e) { }
+    var ratio = goal ? Math.min(1, today / goal) : 0;
+    var stars = byId('hkStars');
+    if (stars) {
+      var lit = Math.round(ratio * 10), html = '';
+      for (var i = 0; i < 10; i++) html += '<span class="' + (i < lit ? 'on' : '') + '">★</span>';
+      stars.innerHTML = html;
+    }
+    var set = function (id, v) { var el = byId(id); if (el) el.textContent = v; };
+    set('hkDone', today);
+    set('hkGoal', goal);
+    var title = today === 0 ? '今天还没开始，先认 3 个词热热身'
+      : today >= goal ? '今天的目标达成啦，星星全亮！'
+      : '已经认了 ' + today + ' 个，再点亮 ' + Math.max(0, goal - today) + ' 个就到目标';
+    set('hkTitle', title);
+    set('hkSub', '连续打卡 ' + streak + ' 天 · 已认 ' + Object.keys(learn).length + ' 词');
+
+    /* 课本进度：按 firstBook 统计已学/总数（三年级起点八册） */
+    var order = ['三上', '三下', '四上', '四下', '五上', '五下', '六上', '六下'];
+    var stat = {}, tot = 0, got = 0;
+    order.forEach(function (b) { stat[b] = { t: 0, l: 0 }; });
+    packWords().forEach(function (w) {
+      /* 只统计三起教材的词：了解层（仅一起）的 firstBook 可能与三起同册名重合，
+       * 混在一起会让「课本进度」的分母虚高、进度失真。 */
+      var eds = w.editions || [];
+      if (eds.indexOf('3q') < 0) return;
+      var b = w.firstBook || (w.books && w.books[0]);
+      if (!b || !stat[b]) return;
+      stat[b].t++; tot++;
+      if (learn[wordKey(w)]) { stat[b].l++; got++; }
+    });
+    var box = byId('bpList');
+    if (box) {
+      box.innerHTML = order.map(function (b) {
+        var s = stat[b], pct = s.t ? Math.round(s.l / s.t * 100) : 0;
+        return '<div class="bp-row"><span class="bk">' + b + '</span>' +
+          '<span class="tr"><i style="width:' + pct + '%"></i></span>' +
+          '<span class="vv">' + s.l + '/' + s.t + '</span></div>';
+      }).join('');
+    }
+    var sum = byId('bpTotal');
+    if (sum) sum.textContent = '三起 8 册 · 已学 ' + got + ' / ' + tot + ' 词';
+  }
+
+  /* 初中：课本单元同步卡 */
+  function renderJuniorHome(learn) {
+    var units = [];
+    try { units = (CTX_PLAN && CTX_PLAN.units) || []; } catch (e) { units = []; }
+    var cur = null, idx = 0, total = packWords().length, got = 0;
+    packWords().forEach(function (w) { if (learn[wordKey(w)]) got++; });
+    for (var i = 0; i < units.length; i++) {
+      var ws = units[i].words || [];
+      var un = ws.filter(function (x) { return !learn[String(x).toLowerCase()]; }).length;
+      if (un > 0) { cur = units[i]; idx = i; break; }
+    }
+    if (!cur && units.length) { cur = units[units.length - 1]; idx = units.length - 1; }
+    var set = function (id, v) { var el = byId(id); if (el) el.textContent = v; };
+    if (cur) {
+      var ws = cur.words || [];
+      var doneN = ws.filter(function (x) { return learn[String(x).toLowerCase()]; }).length;
+      var pct = ws.length ? Math.round(doneN / ws.length * 100) : 0;
+      set('hjUnit', 'Unit ' + (cur.day || (idx + 1)) + ' · ' + (cur.theme || cur.title || '词汇同步'));
+      var bar = byId('hjBar'); if (bar) bar.style.width = pct + '%';
+      set('hjLearned', doneN + ' / ' + ws.length + ' 词');
+      var nxt = units[idx + 1];
+      set('hjNext', nxt ? ('下一单元 · Unit ' + (nxt.day || 0)) : '已是最后一个单元');
+    } else {
+      set('hjUnit', '初中词库 · 共 ' + total + ' 词');
+      var bar2 = byId('hjBar'); if (bar2) bar2.style.width = (total ? Math.round(got / total * 100) : 0) + '%';
+      set('hjLearned', got + ' / ' + total + ' 词');
+      set('hjNext', '按单元顺序推进');
+    }
+  }
+
+  function renderStageHome() {
+    if (typeof Stage === 'undefined') return;
+    var cur = Stage.current();
+    if (cur !== 'primary' && cur !== 'junior') return;
+    try {
+      var learn = learnedMap();
+      if (cur === 'primary') renderPrimaryHome(learn);
+      else renderJuniorHome(learn);
+    } catch (e) { /* 数据异常不阻塞首页渲染 */ }
+  }
+
   function start() {
     /* 多学段：先按当前学段重绑定 CTX_*、渲染切换条与静态文案，再走原有启动流程 */
     if (typeof Stage !== 'undefined') {
       Stage.init();
+      Stage.chrome();
       renderStageSwitch();
+      renderStagePickers();
       applyStageCopy();
+      applyHomeLayout();
+      renderStageHome();
     }
     wire();
     /* 学段切换后重载，恢复原先所在页面（从资料页切换仍回到资料页） */
