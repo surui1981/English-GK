@@ -1,0 +1,98 @@
+above|prep.|在……上方|The clock is above the door.|时钟在门上方。|方位与时间
+along|prep.|沿着|We walk along the river.|我们沿着河走。|方位与时间
+argue|v.|争吵|Don't argue with your sister.|不要和你妹妹争吵。|常用动词
+around|adv.|到处；周围|We look around the park.|我们环顾公园。|方位与时间
+arrive|v.|到达|We arrive at school at eight.|我们八点到校。|交通与出行
+bell|n.|铃声；钟|The bell rings at eight.|八点铃响了。|学校与文具
+better|adj.|更好的|Your picture is better than mine.|你的画比我的好。|形容词与描述
+blind|adj.|失明的|The blind man has a dog.|那位失明的男士有一只狗。|身体与健康
+bottle|n.|瓶子|There is a bottle of water.|有一瓶水。|家与房间
+british|adj.|英国的|This is a British flag.|这是英国国旗。|节日与文化
+catch|v.|接住；抓住|Catch the ball!|接住球！|运动与游戏
+coffee|n.|咖啡|My father drinks coffee.|我爸爸喝咖啡。|食物与饮料
+could not|短语|不能（过去式）|He could not find his key.|他找不到钥匙。|常用动词
+couldn't|缩写|could not 的缩写：不能|I couldn't sleep last night.|我昨晚睡不着。|常用动词
+crayon|n.|蜡笔|I draw with crayons.|我用蜡笔画画。|学校与文具
+deaf|adj.|耳聋的|The deaf girl can't hear you.|那个耳聋的女孩听不见你说话。|身体与健康
+different|adj.|不同的|We have different books.|我们的书不一样。|形容词与描述
+drop|v.|掉落|Don't drop the cup.|不要把杯子弄掉。|常用动词
+dropped|v.|掉落（drop 的过去式）|He dropped his pen.|他把笔掉了。|常用动词
+eighty|num.|八十|My grandpa is eighty.|我爷爷八十岁。|数字与计数
+fan|n.|风扇；爱好者|The fan is on.|风扇开着。|家与房间
+farm|n.|农场|We visit a farm today.|我们今天参观农场。|自然与地点
+fire|n.|火|Don't play with fire.|不要玩火。|自然与地点
+firefighter|n.|消防员|The firefighter is brave.|消防员很勇敢。|职业
+give out|短语|分发|The teacher gives out the books.|老师分发书。|学校与文具
+go to bed|短语|上床睡觉|I go to bed at nine.|我九点上床睡觉。|日常作息
+goalkeeper|n.|守门员|He is a good goalkeeper.|他是个好守门员。|运动与游戏
+got|v.|得到（get 的过去式）|I got a new bike.|我得到了一辆新自行车。|常用动词
+ground|n.|地面；操场|The children play on the ground.|孩子们在操场上玩。|自然与地点
+half|n.|一半|I eat half of the apple.|我吃了半个苹果。|数字与计数
+happily|adv.|开心地|They play happily.|他们开心地玩。|感受与情绪
+heavy|adj.|重的|My schoolbag is heavy.|我的书包很重。|形容词与描述
+hey|int.|嘿|Hey, look at me!|嘿，看我！|问候与交际
+hide|v.|躲藏|Let's hide behind the tree.|我们躲在树后面吧。|运动与游戏
+hide-and-seek|短语|捉迷藏|We play hide-and-seek.|我们玩捉迷藏。|运动与游戏
+hot dog|短语|热狗|I want a hot dog.|我想要一个热狗。|食物与饮料
+hour|n.|小时|I read for one hour.|我读一小时书。|方位与时间
+how|adv.|怎样|How do you go to school?|你怎样去上学？|疑问与连接
+hurry|v.|赶快|Hurry, or we will be late.|快点，否则我们要迟到了。|常用动词
+hurry up|短语|赶快|Hurry up! The bus is coming.|快点！公交车来了。|常用动词
+ice cream|短语|冰淇淋|I like ice cream in summer.|夏天我喜欢冰淇淋。|食物与饮料
+ill|adj.|生病的|He is ill today.|他今天生病了。|身体与健康
+inside|adv.|在里面|It is warm inside the house.|房子里很暖和。|方位与时间
+join|v.|参加|Come and join us!|来加入我们吧！|运动与游戏
+kilo|n.|公斤|I buy a kilo of apples.|我买一公斤苹果。|数字与计数
+kind|adj.|友善的|Our teacher is kind.|我们的老师很友善。|形容词与描述
+kitchen|n.|厨房|Mum is in the kitchen.|妈妈在厨房里。|家与房间
+late|adj.|迟的|I am late for school.|我上学迟到了。|方位与时间
+list|n.|清单|Please make a shopping list.|请列一张购物清单。|学校与文具
+living room|短语|客厅|We watch TV in the living room.|我们在客厅看电视。|家与房间
+lose|v.|丢失；输|Don't lose your key.|不要丢了钥匙。|常用动词
+many|adj.|许多|There are many books here.|这里有许多书。|数字与计数
+met|v.|遇见（meet 的过去式）|I met my teacher yesterday.|我昨天遇到了老师。|常用动词
+need|v.|需要|I need your help.|我需要你的帮助。|常用动词
+night|n.|夜晚|Good night!|晚安！|方位与时间
+ninety|num.|九十|My grandma is ninety.|我奶奶九十岁。|数字与计数
+nothing|pron.|没什么|There is nothing in the box.|盒子里什么也没有。|代词与限定词
+often|adv.|经常|I often play football.|我经常踢足球。|方位与时间
+over there|短语|在那边|The shop is over there.|商店在那边。|方位与时间
+pair|n.|一双；一对|I have a pair of shoes.|我有一双鞋。|服装
+past|prep.|过（几点）|It is half past seven.|现在七点半。|方位与时间
+place|n.|地方|This is a good place for a picnic.|这是个野餐的好地方。|自然与地点
+playground|n.|操场|The children are on the playground.|孩子们在操场上。|学校与文具
+presenter|n.|主持人|The presenter is on TV.|主持人在电视上。|职业
+rang|v.|响（ring 的过去式）|The phone rang at six.|电话六点响了。|常用动词
+ring|v.|响铃|The bell will ring soon.|铃很快就响。|学校与文具
+room|n.|房间|This is my room.|这是我的房间。|家与房间
+rule|n.|规则|We must follow the school rules.|我们必须遵守校规。|学校与文具
+ruler|n.|尺子|Can I use your ruler?|我能用一下你的尺子吗？|学校与文具
+sad|adj.|难过的|Don't be sad.|不要难过。|感受与情绪
+sausage|n.|香肠|I have a sausage for breakfast.|我早餐吃一根香肠。|食物与饮料
+seventy|num.|七十|There are seventy books.|有七十本书。|数字与计数
+shorts|n.|短裤|He wears blue shorts.|他穿蓝色短裤。|服装
+should|v.|应该|You should go to bed early.|你应该早点睡觉。|常用动词
+show|v.|展示；给……看|Show me your picture.|给我看看你的画。|常用动词
+sixty|num.|六十|An hour has sixty minutes.|一小时有六十分钟。|数字与计数
+skipping rope|短语|跳绳|I have a new skipping rope.|我有一根新跳绳。|运动与游戏
+smell|v.|闻；发出气味|The flowers smell good.|花闻起来很香。|常用动词
+sofa|n.|沙发|Dad sits on the sofa.|爸爸坐在沙发上。|家与房间
+sometimes|adv.|有时|Sometimes I walk to school.|有时我步行上学。|方位与时间
+sports|n.|体育运动|I like sports very much.|我非常喜欢体育运动。|运动与游戏
+start|v.|开始|The class starts at eight.|八点开始上课。|常用动词
+still|adv.|仍然|He is still at school.|他还在学校。|方位与时间
+study|v.|学习|We study English together.|我们一起学英语。|课程与活动
+swam|v.|游泳（swim 的过去式）|He swam in the lake.|他在湖里游泳。|运动与游戏
+team|n.|队伍|Our team is the best.|我们队是最棒的。|运动与游戏
+that's ok|短语|没关系|That's OK. Don't worry.|没关系，别担心。|问候与交际
+think|v.|想；认为|I think you are right.|我认为你是对的。|常用动词
+those|pron.|那些|Those are my shoes.|那些是我的鞋。|代词与限定词
+tired|adj.|累的|I am tired after running.|跑步后我很累。|感受与情绪
+told|v.|告诉（tell 的过去式）|He told me a story.|他给我讲了个故事。|常用动词
+us|pron.|我们（宾格）|Come with us, please.|请和我们一起来。|代词与限定词
+useful|adj.|有用的|This book is very useful.|这本书很有用。|形容词与描述
+wall|n.|墙|The picture is on the wall.|画在墙上。|家与房间
+wear|v.|穿；戴|She wears a red coat.|她穿一件红外套。|服装
+weekend|n.|周末|We play on the weekend.|我们周末玩。|方位与时间
+what's the matter|短语|怎么了|What's the matter with you?|你怎么了？|疑问与连接
+worker|n.|工人|My uncle is a worker.|我叔叔是工人。|职业

@@ -1,0 +1,52 @@
+address|n.|地址|What's your address?|你的地址是什么？|问候与交际
+age|n.|年龄|What's your age?|你多大了？|疑问与连接
+ah|int.|啊|Ah, I see.|啊，我明白了。|问候与交际
+all around|短语|到处；四周|There are flowers all around.|到处都有花。|方位与时间
+bamboo|n.|竹子|The panda eats bamboo.|熊猫吃竹子。|自然与地点
+believe|v.|相信|I believe you.|我相信你。|常用动词
+body|n.|身体|Keep your body clean.|保持身体干净。|身体与健康
+camera|n.|照相机|He has a new camera.|他有一台新照相机。|玩具与娱乐
+candy|n.|糖果|Children like candy.|孩子们喜欢糖果。|食物与饮料
+chinatown|n.|唐人街|We visit Chinatown in London.|我们参观伦敦的唐人街。|自然与地点
+collect|v.|收集|I collect stamps.|我收集邮票。|玩具与娱乐
+come out of|短语|从……出来|The bird comes out of the tree.|鸟从树里出来。|常用动词
+cross|v.|穿过|Cross the road carefully.|小心过马路。|交通与出行
+dancing|n.|跳舞|She likes dancing.|她喜欢跳舞。|运动与游戏
+difficult|adj.|困难的|This question is difficult.|这道题很难。|形容词与描述
+flag|n.|旗帜|The flag is red.|这面旗是红色的。|节日与文化
+flag day|n.|国旗日|Flag Day is a special day in the US.|国旗日是美国的一个特别日子。|节日与文化
+french|adj.|法国的；法语|She speaks French.|她说法语。|课程与活动
+frightened|adj.|害怕的|The boy is frightened.|这个男孩很害怕。|感受与情绪
+hang|v.|悬挂；挂起|Hang the picture on the wall.|把画挂在墙上。|常用动词
+hobby|n.|爱好|My hobby is reading.|我的爱好是读书。|玩具与娱乐
+i'd love to|短语|我很愿意|I'd love to go with you.|我很愿意和你一起去。|问候与交际
+its|pron.|它的|The dog wags its tail.|狗摇它的尾巴。|代词与限定词
+japanese|adj.|日本的；日语|She learns Japanese.|她学日语。|课程与活动
+kilometre|n.|千米|The school is two kilometres away.|学校在两千米外。|数字与计数
+lantern|n.|灯笼|We have a red lantern.|我们有一个红灯笼。|节日与文化
+lucky|adj.|幸运的|You are very lucky.|你很幸运。|感受与情绪
+meal|n.|一餐|We have three meals a day.|我们一天吃三餐。|食物与饮料
+member state|短语|成员国|China is a member state of the UN.|中国是联合国成员国。|节日与文化
+million|num.|百万|There are millions of stars.|有数百万颗星星。|数字与计数
+moon cake|短语|月饼|We eat moon cakes at Mid-Autumn.|中秋节我们吃月饼。|食物与饮料
+more than|短语|超过|There are more than fifty pupils.|有超过五十名学生。|数字与计数
+never|adv.|从不|I never go to bed late.|我从不晚睡。|方位与时间
+no problem|短语|没问题|No problem, I can help.|没问题，我能帮忙。|问候与交际
+not really|短语|不完全是|Not really, it's easy.|不完全是，很容易。|问候与交际
+pen friend|短语|笔友|I have a pen friend in England.|我在英国有一个笔友。|家人与朋友
+pleased to meet you|短语|很高兴见到你|Pleased to meet you, Mr Li.|很高兴见到你，李老师。|问候与交际
+problem|n.|问题|This problem is easy.|这道题很容易。|疑问与连接
+snake|n.|蛇|The snake is long.|蛇很长。|动物
+something|pron.|某物|I want something to drink.|我想喝点东西。|代词与限定词
+sound|v.|听起来|That sounds good.|听起来不错。|常用动词
+spoke|v.|说（speak 的过去式）|He spoke to me in English.|他用英语和我说话。|常用动词
+stand in line|短语|排队|Please stand in line.|请排队。|学校与文具
+stop|v.|停止|Stop talking, please.|请停止说话。|常用动词
+story|n.|故事|Grandma tells me a story.|奶奶给我讲故事。|玩具与娱乐
+thanksgiving|n.|感恩节|Thanksgiving is in November.|感恩节在十一月。|节日与文化
+thanksgiving day|n.|感恩节（日）|They eat turkey on Thanksgiving Day.|他们在感恩节吃火鸡。|节日与文化
+the dragon boat festival|短语|端午节|We eat zongzi at the Dragon Boat Festival.|端午节我们吃粽子。|节日与文化
+the lantern festival|短语|元宵节|The Lantern Festival is in February.|元宵节在二月。|节日与文化
+the mid-autumn festival|短语|中秋节|The Mid-Autumn Festival is in autumn.|中秋节在秋天。|节日与文化
+together|adv.|一起|We play together.|我们一起玩。|疑问与连接
+world|n.|世界|China is in the east of the world.|中国在世界东方。|自然与地点

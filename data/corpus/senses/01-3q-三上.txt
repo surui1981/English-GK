@@ -1,0 +1,219 @@
+a|art.|一个；一件|I have a red apple.|我有一个红苹果。|代词与限定词
+afternoon|n.|下午|Good afternoon, Miss Li.|下午好，李老师。|问候与交际
+again|adv.|再一次|Please say it again.|请再说一遍。|常用动词
+airport|n.|机场|We go to the airport by taxi.|我们坐出租车去机场。|交通与出行
+am|v.|是（用于 I 后）|I am a pupil.|我是一名小学生。|代词与限定词
+an|art.|一个（用于元音音素前）|I eat an egg every day.|我每天吃一个鸡蛋。|代词与限定词
+and|conj.|和；那么|I like cats and dogs.|我喜欢猫和狗。|疑问与连接
+are|v.|是（用于 you、we、they 后）|You are my friend.|你是我的朋友。|代词与限定词
+arm|n.|手臂|My arm is strong.|我的手臂很有力。|身体与健康
+bag|n.|包；书包|My bag is on the desk.|我的包在书桌上。|学校与文具
+ball|n.|球|The ball is under the chair.|球在椅子下面。|运动与游戏
+begin|v.|开始|The class begins at eight.|八点开始上课。|课程与活动
+bird|n.|鸟|A bird is in the tree.|树上有一只鸟。|动物
+birthday|n.|生日|Happy birthday to you!|祝你生日快乐！|节日与文化
+black|adj.|黑色的|My cat is black.|我的猫是黑色的。|颜色
+blackboard|n.|黑板|Look at the blackboard, please.|请看黑板。|学校与文具
+blue|adj.|蓝色的|The sky is blue.|天空是蓝色的。|颜色
+boat|n.|小船|We go there by boat.|我们坐船去那里。|交通与出行
+book|n.|书|This is my English book.|这是我的英语书。|学校与文具
+boy|n.|男孩|The boy is my brother.|那个男孩是我哥哥。|家人与朋友
+bread|n.|面包|I have bread for breakfast.|我早餐吃面包。|食物与饮料
+bring|v.|带来|Bring your book to school.|把你的书带到学校来。|常用动词
+broken|adj.|坏了的|My kite is broken.|我的风筝坏了。|形容词与描述
+brother|n.|哥哥；弟弟|My brother is six.|我弟弟六岁。|家人与朋友
+bye-bye|int.|再见|Bye-bye, Mum!|再见，妈妈！|问候与交际
+cake|n.|蛋糕|I have a birthday cake.|我有一个生日蛋糕。|食物与饮料
+can't|缩写|cannot 的缩写：不能|I can't swim.|我不会游泳。|常用动词
+cannot|v.|不能|You cannot run here.|你不能在这里跑。|常用动词
+cap|n.|帽子（有帽舌）|His cap is red.|他的帽子是红色的。|服装
+careful|adj.|小心的|Be careful on the road.|在路上要小心。|形容词与描述
+cat|n.|猫|The cat is sleeping.|猫在睡觉。|动物
+chair|n.|椅子|Sit on the chair, please.|请坐在椅子上。|学校与文具
+chameleon|n.|变色龙|The chameleon can change colour.|变色龙会变色。|动物
+chopsticks|n.|筷子|I can use chopsticks.|我会用筷子。|食物与饮料
+class|n.|班级；课|Our class is big.|我们班很大。|学校与文具
+classroom|n.|教室|My classroom is clean.|我的教室很干净。|学校与文具
+clever|adj.|聪明的|The monkey is clever.|猴子很聪明。|形容词与描述
+climb|v.|爬|Let's climb the hill.|我们爬小山吧。|常用动词
+cold|adj.|冷的|It is cold today.|今天很冷。|天气与季节
+cry|v.|哭|The baby is crying.|宝宝在哭。|常用动词
+dad|n.|爸爸|Dad reads a book.|爸爸在看书。|家人与朋友
+desk|n.|书桌|My pen is on the desk.|我的钢笔在书桌上。|学校与文具
+do not|短语|不要；不|Do not run in the classroom.|不要在教室里跑。|常用动词
+doctor|n.|医生|My mother is a doctor.|我妈妈是医生。|职业
+dog|n.|狗|The dog can run fast.|这只狗跑得很快。|动物
+don't|缩写|do not 的缩写：不要|Don't touch the fire.|不要碰火。|常用动词
+door|n.|门|Please close the door.|请关门。|家与房间
+down|adv.|向下|Sit down, please.|请坐下。|方位与时间
+dragon boat|短语|龙舟|We watch the dragon boat race.|我们看龙舟比赛。|节日与文化
+drink|v.|喝|Drink some water, please.|请喝点水。|常用动词
+driver|n.|司机|The bus driver is kind.|公交车司机很和蔼。|职业
+ear|n.|耳朵|Touch your ear.|摸摸你的耳朵。|身体与健康
+easy|adj.|容易的|This question is easy.|这道题很容易。|形容词与描述
+eight|num.|八|I have eight pencils.|我有八支铅笔。|数字与计数
+eleven|num.|十一|There are eleven boys.|有十一个男孩。|数字与计数
+english|n.|英语|I like English class.|我喜欢英语课。|课程与活动
+eye|n.|眼睛|She has big eyes.|她有一双大眼睛。|身体与健康
+far|adj.|远的|The school is far from my home.|学校离我家很远。|方位与时间
+farmer|n.|农民|The farmer works on the farm.|农民在农场干活。|职业
+fast|adj.|快的|The train is fast.|火车很快。|形容词与描述
+fast food|短语|快餐|Fast food is not healthy.|快餐不健康。|食物与饮料
+father|n.|父亲|My father is a teacher.|我爸爸是老师。|家人与朋友
+film|n.|电影|We watch a film on Sunday.|我们周日看电影。|玩具与娱乐
+fine|adj.|好的；健康的|I'm fine, thank you.|我很好，谢谢。|感受与情绪
+five|num.|五|Give me five pencils.|给我五支铅笔。|数字与计数
+fly|v.|飞|Birds can fly.|鸟会飞。|常用动词
+food|n.|食物|I like Chinese food.|我喜欢中餐。|食物与饮料
+foot|n.|脚|My foot hurts.|我的脚疼。|身体与健康
+fork|n.|叉子|I eat cake with a fork.|我用叉子吃蛋糕。|食物与饮料
+four|num.|四|My sister is four.|我妹妹四岁。|数字与计数
+friday|n.|星期五|We have music on Friday.|我们周五有音乐课。|方位与时间
+get|v.|得到；拿到|I get a present today.|我今天收到一份礼物。|常用动词
+girl|n.|女孩|The girl is my sister.|那个女孩是我妹妹。|家人与朋友
+good|adj.|好的|You are a good pupil.|你是个好学生。|形容词与描述
+goodbye|int.|再见|Goodbye, see you tomorrow.|再见，明天见。|问候与交际
+grandma|n.|奶奶；外婆|My grandma makes cakes.|我奶奶做蛋糕。|家人与朋友
+grandpa|n.|爷爷；外公|Grandpa tells me a story.|爷爷给我讲故事。|家人与朋友
+grass|n.|草|The grass is green.|草是绿色的。|自然与地点
+green|adj.|绿色的|The leaves are green.|树叶是绿色的。|颜色
+hamburger|n.|汉堡包|He likes hamburgers.|他喜欢汉堡包。|食物与饮料
+hand|n.|手|Wash your hands, please.|请洗手。|身体与健康
+happy|adj.|高兴的|I am happy today.|我今天很高兴。|感受与情绪
+hard|adj.|难的|Maths is hard for me.|数学对我来说很难。|形容词与描述
+has got|短语|有（用于 he、she、it）|She has got a new bag.|她有一个新包。|常用动词
+have got|短语|有|I have got two books.|我有两本书。|常用动词
+he|pron.|他|He is my brother.|他是我哥哥。|代词与限定词
+he is|短语|他是|He is a doctor.|他是医生。|代词与限定词
+he's|缩写|he is 的缩写：他是|He's my friend.|他是我的朋友。|代词与限定词
+head|n.|头|Touch your head.|摸摸你的头。|身体与健康
+headache|n.|头痛|I have a headache.|我头痛。|身体与健康
+hello|int.|你好|Hello, I'm Sam.|你好，我是萨姆。|问候与交际
+help|v.|帮助|Can you help me?|你能帮我吗？|常用动词
+her|pron.|她的；她（宾格）|This is her book.|这是她的书。|代词与限定词
+here|adv.|这里|Come here, please.|请到这里来。|方位与时间
+here is|短语|这是（给你）|Here is your pen.|这是你的钢笔。|问候与交际
+here's|缩写|here is 的缩写：这是|Here's a cake for you.|这是给你的蛋糕。|问候与交际
+hi|int.|嗨|Hi, I'm Lingling.|嗨，我是玲玲。|问候与交际
+high|adj.|高的|The wall is very high.|这面墙很高。|形容词与描述
+high jump|短语|跳高|He is good at the high jump.|他擅长跳高。|运动与游戏
+his|pron.|他的|His name is Daming.|他叫大明。|代词与限定词
+how are you|短语|你好吗|How are you? I'm fine.|你好吗？我很好。|问候与交际
+how many|短语|多少（问数量）|How many books are there?|有多少本书？|疑问与连接
+how old|短语|多大（问年龄）|How old are you?|你多大了？|疑问与连接
+hungry|adj.|饿的|I am hungry now.|我现在饿了。|身体与健康
+i|pron.|我|I am a pupil.|我是一名小学生。|代词与限定词
+i am|短语|我是|I am nine years old.|我九岁了。|代词与限定词
+i'm|缩写|I am 的缩写：我是|I'm from China.|我来自中国。|代词与限定词
+in|prep.|在……里面|The cat is in the box.|猫在盒子里。|方位与时间
+is|v.|是（用于 he、she、it）|She is my sister.|她是我妹妹。|代词与限定词
+is not|短语|不是|It is not my book.|这不是我的书。|代词与限定词
+isn't|缩写|is not 的缩写：不是|He isn't at home.|他不在家。|代词与限定词
+it|pron.|它|It is a panda.|它是一只熊猫。|代词与限定词
+it is|短语|它是|It is a red kite.|它是一只红风筝。|代词与限定词
+it's|缩写|it is 的缩写：它是|It's my school.|这是我的学校。|代词与限定词
+kite|n.|风筝|My kite is in the sky.|我的风筝在天上。|玩具与娱乐
+knife|n.|刀|Be careful with the knife.|小心刀。|食物与饮料
+know|v.|知道|I know the answer.|我知道答案。|常用动词
+lake|n.|湖|There is a lake in the park.|公园里有一个湖。|自然与地点
+leg|n.|腿|The bird has two legs.|鸟有两条腿。|身体与健康
+library|n.|图书馆|We read books in the library.|我们在图书馆看书。|学校与文具
+long jump|短语|跳远|She can do the long jump.|她会跳远。|运动与游戏
+look|v.|看|Look at the bird.|看那只鸟。|常用动词
+lovely|adj.|可爱的；美好的|What a lovely day!|多好的一天啊！|形容词与描述
+make|v.|制作|Let's make a cake.|我们做蛋糕吧。|常用动词
+me|pron.|我（宾格）|Give me the ball.|把球给我。|代词与限定词
+mess|n.|杂乱|Your room is a mess.|你的房间很乱。|家与房间
+monster|n.|怪物|The monster is green.|这个怪物是绿色的。|玩具与娱乐
+morning|n.|早晨|Good morning, Miss Li.|早上好，李老师。|方位与时间
+mother|n.|母亲|My mother is a nurse.|我妈妈是护士。|家人与朋友
+mouth|n.|嘴|Open your mouth, please.|请张开嘴。|身体与健康
+mr|n.|先生|Mr Li is our teacher.|李老师是我们的老师。|问候与交际
+ms|n.|女士|Ms Wang is a doctor.|王女士是一位医生。|问候与交际
+mum|n.|妈妈|Mum is in the kitchen.|妈妈在厨房里。|家人与朋友
+my|pron.|我的|My name is Sam.|我叫萨姆。|代词与限定词
+name|n.|名字|What is your name?|你叫什么名字？|问候与交际
+naughty|adj.|淘气的|The cat is naughty.|这只猫很淘气。|形容词与描述
+new|adj.|新的|I have a new bag.|我有一个新书包。|形容词与描述
+nine|num.|九|I go to bed at nine.|我九点睡觉。|数字与计数
+no|adv.|不；不是|No, it isn't.|不，它不是。|疑问与连接
+nose|n.|鼻子|The dog has a black nose.|这只狗有黑鼻子。|身体与健康
+not|adv.|不|I am not a teacher.|我不是老师。|疑问与连接
+now|adv.|现在|Let's go now.|我们现在走吧。|方位与时间
+nurse|n.|护士|The nurse is kind.|这位护士很和蔼。|职业
+oh|int.|哦|Oh, it's so big!|哦，它真大！|问候与交际
+old|adj.|年老的；旧的|My grandpa is old.|我爷爷年纪大了。|形容词与描述
+on|prep.|在……上面|The book is on the desk.|书在书桌上。|方位与时间
+one|num.|一|I have one red apple.|我有一个红苹果。|数字与计数
+or|conj.|或者|Is it a cat or a dog?|它是猫还是狗？|疑问与连接
+panda|n.|熊猫|The panda is black and white.|熊猫是黑白相间的。|动物
+paper|n.|纸|I write on the paper.|我在纸上写字。|学校与文具
+pear|n.|梨|This pear is sweet.|这个梨很甜。|食物与饮料
+pen|n.|钢笔|This is my pen.|这是我的钢笔。|学校与文具
+pencil|n.|铅笔|I have a long pencil.|我有一支长铅笔。|学校与文具
+people|n.|人；人们|Many people are in the park.|公园里有很多人。|家人与朋友
+please|adv.|请|Sit down, please.|请坐。|问候与交际
+point|v.|指|Point to the door.|指向门。|常用动词
+policeman|n.|警察|The policeman helps people.|警察帮助人们。|职业
+present|n.|礼物|This present is for you.|这份礼物是给你的。|节日与文化
+pupil|n.|小学生|I am a pupil.|我是一名小学生。|学校与文具
+quiet|adj.|安静的|Please be quiet.|请安静。|形容词与描述
+race|n.|比赛；赛跑|He is in the race.|他参加了赛跑。|运动与游戏
+red|adj.|红色的|The cap is red.|这顶帽子是红色的。|颜色
+row|v.|划（船）|We row a boat on the lake.|我们在湖上划船。|运动与游戏
+saturday|n.|星期六|We play football on Saturday.|我们周六踢足球。|方位与时间
+say|v.|说|Say hello to your teacher.|向老师问好。|常用动词
+school|n.|学校|I go to school by bus.|我坐公交车上学。|学校与文具
+schoolbag|n.|书包|My schoolbag is heavy.|我的书包很重。|学校与文具
+sea|n.|海|The sea is blue.|大海是蓝色的。|自然与地点
+seven|num.|七|There are seven days in a week.|一周有七天。|数字与计数
+she|pron.|她|She is my sister.|她是我妹妹。|代词与限定词
+she is|短语|她是|She is a pupil.|她是一名小学生。|代词与限定词
+she's|缩写|she is 的缩写：她是|She's my friend.|她是我的朋友。|代词与限定词
+shop|n.|商店|The shop is near my home.|商店离我家很近。|自然与地点
+sister|n.|姐姐；妹妹|My sister likes music.|我妹妹喜欢音乐。|家人与朋友
+sit|v.|坐|Sit down, please.|请坐下。|常用动词
+six|num.|六|We have six classes today.|我们今天有六节课。|数字与计数
+slow|adj.|慢的|The turtle is slow.|乌龟很慢。|形容词与描述
+sports day|短语|运动日|We have a race on Sports Day.|运动日我们比赛跑步。|运动与游戏
+stand|v.|站|Stand up, please.|请起立。|常用动词
+star|n.|星星；明星|I can see many stars.|我能看见很多星星。|自然与地点
+stomach ache|短语|肚子痛|I have a stomach ache.|我肚子痛。|身体与健康
+teacher|n.|老师|Our teacher is kind.|我们的老师很和蔼。|职业
+ten|num.|十|I can count to ten.|我能数到十。|数字与计数
+thank|v.|感谢|Thank you for your help.|谢谢你的帮助。|问候与交际
+thanks|n.|谢谢|Thanks a lot!|非常感谢！|问候与交际
+that|pron.|那个|That is my school.|那是我的学校。|代词与限定词
+that is|短语|那是|That is a big panda.|那是一只大熊猫。|代词与限定词
+that's|缩写|that is 的缩写：那是|That's my bag.|那是我的包。|代词与限定词
+the|art.|这（那）个；这（那）些|The cat is on the bed.|猫在床上。|代词与限定词
+this|pron.|这个|This is my pencil.|这是我的铅笔。|代词与限定词
+three|num.|三|I can see three birds.|我能看见三只鸟。|数字与计数
+to|prep.|向；到|Point to the window.|指向窗户。|方位与时间
+too|adv.|也|I like apples, too.|我也喜欢苹果。|疑问与连接
+twelve|num.|十二|A year has twelve months.|一年有十二个月。|数字与计数
+two|num.|二|There are two books.|有两本书。|数字与计数
+umbrella|n.|雨伞|Take your umbrella today.|今天带上你的雨伞。|服装
+uncle|n.|叔叔；舅舅|My uncle lives in Beijing.|我叔叔住在北京。|家人与朋友
+up|adv.|向上|Stand up, please.|请起立。|方位与时间
+use|v.|使用|I use a pen to write.|我用钢笔写字。|常用动词
+visit|v.|参观；拜访|We visit the zoo today.|我们今天参观动物园。|常用动词
+want|v.|想要|I want some water.|我想要一些水。|常用动词
+wash|v.|洗|Wash your face, please.|请洗脸。|常用动词
+water|n.|水|Drink more water.|多喝水。|食物与饮料
+what|pron.|什么|What is this?|这是什么？|疑问与连接
+what is|短语|是什么|What is your name?|你叫什么名字？|疑问与连接
+what's|缩写|what is 的缩写：是什么|What's this in English?|这个用英语怎么说？|疑问与连接
+where|adv.|在哪里|Where is my bag?|我的包在哪里？|疑问与连接
+where is|短语|在哪里|Where is the library?|图书馆在哪里？|疑问与连接
+where's|缩写|where is 的缩写：在哪里|Where's my pen?|我的钢笔在哪里？|疑问与连接
+window|n.|窗户|Open the window, please.|请打开窗户。|家与房间
+winner|n.|获胜者|He is the winner.|他是获胜者。|运动与游戏
+worry|v.|担心|Don't worry, I can help.|别担心，我能帮忙。|感受与情绪
+wow|int.|哇|Wow, what a big cake!|哇，好大的蛋糕！|感受与情绪
+yellow|adj.|黄色的|The banana is yellow.|香蕉是黄色的。|颜色
+yes|adv.|是的|Yes, I am.|是的，我是。|疑问与连接
+you|pron.|你；你们|You are my friend.|你是我的朋友。|代词与限定词
+you are|短语|你是|You are a good boy.|你是个好男孩。|代词与限定词
+you're|缩写|you are 的缩写：你是|You're my good friend.|你是我的好朋友。|代词与限定词
+your|pron.|你的；你们的|What is your name?|你叫什么名字？|代词与限定词

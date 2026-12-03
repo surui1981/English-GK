@@ -1,0 +1,95 @@
+answer|v.|回答|Please answer my question.|请回答我的问题。|常用动词
+aunt|n.|阿姨；姑姑|My aunt lives in Shanghai.|我阿姨住在上海。|家人与朋友
+beautifully|adv.|美妙地|She sang beautifully.|她唱得很动听。|形容词与描述
+because|conj.|因为|I like spring because it is warm.|我喜欢春天，因为很暖和。|疑问与连接
+best|adj.|最好的|This is the best book.|这是最好的书。|形容词与描述
+bored|adj.|无聊的|The boy is bored.|这个男孩很无聊。|感受与情绪
+busy|adj.|忙的|My father is busy today.|我爸爸今天很忙。|形容词与描述
+call|v.|打电话|I call my grandma every week.|我每周给奶奶打电话。|常用动词
+carry|v.|搬；携带|Can you carry this box?|你能搬这个箱子吗？|常用动词
+cheese|n.|奶酪|I like cheese on bread.|我喜欢面包夹奶酪。|食物与饮料
+chocolate|n.|巧克力|Don't eat too much chocolate.|不要吃太多巧克力。|食物与饮料
+city|n.|城市|Beijing is a big city.|北京是一座大城市。|自然与地点
+close|v.|关上|Close the window, please.|请关上窗户。|常用动词
+cloudy|adj.|多云的|It is cloudy today.|今天多云。|天气与季节
+concert|n.|音乐会|We go to a concert tonight.|我们今晚去听音乐会。|玩具与娱乐
+cook|v.|做饭|My mother cooks dinner.|我妈妈做晚饭。|常用动词
+country|n.|国家；乡村|China is a big country.|中国是一个大国。|自然与地点
+cousin|n.|堂（表）兄弟姐妹|My cousin is my good friend.|我的表弟是我的好朋友。|家人与朋友
+cute|adj.|可爱的|The baby is cute.|这个宝宝很可爱。|形容词与描述
+dangerous|adj.|危险的|It is dangerous to play on the road.|在马路上玩很危险。|形容词与描述
+delicious|adj.|美味的|The noodles are delicious.|面条很美味。|食物与饮料
+did|v.|做（do 的过去式）|What did you do yesterday?|你昨天做了什么？|常用动词
+drank|v.|喝（drink 的过去式）|He drank a glass of milk.|他喝了一杯牛奶。|常用动词
+earth|n.|地球|We live on the earth.|我们住在地球上。|自然与地点
+east|n.|东方|The sun rises in the east.|太阳从东方升起。|方位与时间
+email|n.|电子邮件|I send an email to my friend.|我给朋友发一封电子邮件。|学校与文具
+end|n.|结尾；结束|The story has a happy end.|这个故事有圆满的结局。|方位与时间
+everyone|pron.|每个人|Everyone is here today.|今天每个人都到了。|代词与限定词
+everything|pron.|每件事；所有东西|Everything is ready.|一切都准备好了。|代词与限定词
+fall|v.|落下；摔倒|Leaves fall in autumn.|秋天树叶落下。|常用动词
+fall down|短语|跌倒|He fell down on the ice.|他在冰上跌倒了。|常用动词
+famous|adj.|著名的|He is a famous singer.|他是一位著名歌手。|形容词与描述
+fantastic|adj.|极好的|Your picture is fantastic!|你的画太棒了！|形容词与描述
+fever|n.|发烧|She has a fever today.|她今天发烧了。|身体与健康
+game|n.|游戏；比赛|The game is fun.|这个游戏很好玩。|运动与游戏
+great|adj.|极好的|That's a great idea!|那是个好主意！|形容词与描述
+hair|n.|头发|Her hair is long.|她的头发很长。|身体与健康
+have a rest|短语|休息一下|Let's have a rest.|我们休息一下吧。|日常作息
+hear|v.|听见|I can hear a bird.|我能听见鸟叫。|常用动词
+holiday|n.|假日|We go to Hainan on holiday.|我们假期去海南。|交通与出行
+homework|n.|家庭作业|I do my homework after school.|放学后我做作业。|学校与文具
+hospital|n.|医院|My mother works in a hospital.|我妈妈在医院工作。|自然与地点
+housework|n.|家务|I help Mum with the housework.|我帮妈妈做家务。|家与房间
+into|prep.|进入|He walked into the room.|他走进了房间。|方位与时间
+language|n.|语言|English is a useful language.|英语是一门有用的语言。|课程与活动
+laugh|v.|笑|Don't laugh at him.|不要嘲笑他。|感受与情绪
+learn|v.|学习|I learn English at school.|我在学校学英语。|课程与活动
+learnt|v.|学会（learn 的过去式）|I learnt a new song.|我学会了一首新歌。|课程与活动
+lesson|n.|课|The lesson is interesting.|这节课很有趣。|课程与活动
+little|adj.|小的；年幼的|The little girl is my sister.|这个小女孩是我妹妹。|形容词与描述
+long|adj.|长的|The river is long.|这条河很长。|形容词与描述
+made|v.|制作（make 的过去式）|She made a cake for me.|她为我做了一个蛋糕。|常用动词
+map|n.|地图|Look at the map of China.|看中国地图。|自然与地点
+meet|v.|遇见；见面|Nice to meet you.|很高兴见到你。|问候与交际
+message|n.|消息；留言|I have a message for you.|我有一条消息给你。|学校与文具
+miss|v.|想念；错过|I miss my grandma.|我想念我奶奶。|感受与情绪
+mrs|n.|夫人；太太|Mrs Green is our English teacher.|格林夫人是我们的英语老师。|问候与交际
+museum|n.|博物馆|We visit the museum today.|我们今天参观博物馆。|自然与地点
+nervous|adj.|紧张的|I am nervous before the test.|考试前我很紧张。|感受与情绪
+north|n.|北方|It is cold in the north.|北方很冷。|方位与时间
+on holiday|短语|在度假|We are on holiday in Sanya.|我们在三亚度假。|交通与出行
+one day|短语|有一天|One day, I will go to London.|有一天，我要去伦敦。|方位与时间
+our|pron.|我们的|This is our classroom.|这是我们的教室。|代词与限定词
+out|adv.|在外面；出去|Let's go out and play.|我们出去玩吧。|方位与时间
+picnic|n.|野餐|We have a picnic in the park.|我们在公园野餐。|玩具与娱乐
+plan|n.|计划|What's your plan for the weekend?|你周末有什么计划？|日常作息
+pop|n.|流行音乐|She likes pop music.|她喜欢流行音乐。|课程与活动
+postcard|n.|明信片|I send a postcard to my friend.|我给朋友寄一张明信片。|学校与文具
+poster|n.|海报|We make a poster about animals.|我们做一张关于动物的海报。|学校与文具
+proud|adj.|自豪的|I am proud of you.|我为你感到自豪。|感受与情绪
+put|v.|放|Put the book on the desk.|把书放在书桌上。|常用动词
+queen|n.|女王|The queen lives in a big palace.|女王住在一座大宫殿里。|节日与文化
+ran|v.|跑（run 的过去式）|He ran to the school.|他跑到学校。|运动与游戏
+really|adv.|真的|Is it really your book?|这真的是你的书吗？|疑问与连接
+rest|n.|休息|Let's take a rest.|我们休息一下吧。|日常作息
+restaurant|n.|餐馆|We have dinner in a restaurant.|我们在餐馆吃晚饭。|食物与饮料
+robot|n.|机器人|The robot can walk.|这个机器人会走路。|玩具与娱乐
+sang|v.|唱（sing 的过去式）|She sang a song for us.|她为我们唱了一首歌。|课程与活动
+send|v.|发送；寄|I send a letter to my aunt.|我给我阿姨寄一封信。|常用动词
+ship|n.|轮船|The ship is on the sea.|轮船在海上。|交通与出行
+shout|v.|喊叫|Don't shout in the library.|不要在图书馆喊叫。|常用动词
+south|n.|南方|It is warm in the south.|南方很暖和。|方位与时间
+special|adj.|特别的|Today is a special day.|今天是特别的一天。|形容词与描述
+stick|n.|棍子|He plays with a stick.|他拿着一根棍子玩。|玩具与娱乐
+sun|n.|太阳|The sun is bright.|太阳很明亮。|自然与地点
+time|n.|时间|What time is it now?|现在几点了？|方位与时间
+town|n.|城镇|My town is small and quiet.|我的小镇又小又安静。|自然与地点
+travel|v.|旅行|We travel by train.|我们坐火车旅行。|交通与出行
+village|n.|村庄|The village is near the river.|村庄在河边。|自然与地点
+wait|v.|等待|Please wait for me.|请等等我。|常用动词
+weather|n.|天气|How is the weather today?|今天天气怎么样？|天气与季节
+welcome|v.|欢迎|Welcome to our school!|欢迎来我们学校！|问候与交际
+west|n.|西方|The sun sets in the west.|太阳在西方落下。|方位与时间
+what about|短语|……怎么样|What about you?|你呢？|疑问与连接
+whose|pron.|谁的|Whose book is this?|这是谁的书？|疑问与连接

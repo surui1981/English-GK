@@ -17,6 +17,9 @@ venv/
 # 临时分析目录（保留本机，不入库）
 research/
 
+# 外研版教材词表源文件（第三方 xlsx，不入库；仅提交归一化后的 data/corpus/fltrp_primary.json）
+data/corpus/_raw_fltrp/
+
 # WorkBuddy 本地工作记忆 / 临时截图 / 应用卡片标记（不入库）
 .workbuddy/
 *.genie

@@ -27,7 +27,7 @@
 | 学习激励 | 等级、里程碑、连续打卡、高考倒计时仪表盘、学习成效趋势 |
 | 账号与云端 | 手机号 OTP / 微信登录；学习状态、权益云端同步；游客可免费体验全部学习功能，进度本地暂存、登录后自动上云合并 |
 | 商业化 | 兑换码 = 学号，一码一号终身绑定，分全包 ¥9.9 / 资料包 ¥2.9 两档；服务端 `redeem_code()` 按档位权威发放（前端支付按钮不再本地发权益）；管理员后台走邮箱+密码登录（短信未接入的临时方案，密码不落前端），支持批次生成/作废/筛选/CSV 导出/统计 |
-| 多学段资料包 | 资料按学段解耦为可插拔包（`data/packs/<stage>/`）：高考为默认包（4110 词），初中为 20 词样例包，小学为 329 词基础包（掌握 272 / 了解 57）；**资料商店页**「学段资料：高考 / 初中 / 小学」三个学段均可切换，切换后仍停留资料页，词表与题型数据整体重绑定，学习进度按学段隔离，权益仍为账号级共享 |
+| 多学段资料包 | 资料按学段解耦为可插拔包（`data/packs/<stage>/`）：高考为默认包（4110 词），初中为 20 词样例包，小学为**外研版教材词包 1226 词**（三年级起点 1011 掌握 / 一年级起点独有 215 了解，覆盖 20 册教材、123 天计划）；**资料商店页**「学段资料：高考 / 初中 / 小学」三个学段均可切换，切换后仍停留资料页，词表与题型数据整体重绑定，学习进度按学段隔离，权益仍为账号级共享 |
 | 发布状态 | **已上线**，线上主应用 / 后台 / 静态资源均 200 |
 
 ---
@@ -39,8 +39,9 @@
 | `app/` | **唯一可维护源**。`index.html` + `styles.css` + `js/`（config / cloud / fsrs / notices / lex / data / stage / app / article / boot）+ `admin/`（兑换码后台，含「产品说明 · 使用场景」折叠面板）。用户端打开即应用本体：桌面居中预览，手机端全屏铺满；产品方案与变现位介绍只在后台可见 |
 | `prototype/` | 构建产物。`src/fsrs.js`、`src/lex.js` 是源文件副本；`index.html` 由 `tools/build_prototype.py` 内联生成，供轻量测试与离线预览 |
 | `data/product/` | 商品级数据源：`word_coverage.json`（4110 词）、`ai_paraphrase.json`（443 词自研释义）、`context_book.json`（4110 词全量补全版）、`context_examples_extra.txt`（224 词新增仿真例句源文件）、`context_ipa_autofill.json`（1000 词规则音标）、`colloc_book.json`（443 词 / 2302 搭配）、`quiz_book.json`（100 题）、`highfreq688.json`（688 高频词 / 考频排序）、`trap_variants.json`（1007 词 / 6991 条变体提示，三层：100 精修 + 564 高频688新词 + 343 必考）、`plan_book.json` |
-| `data/packs/` | 多学段资料包：`manifest.json` 声明学段与启用状态；每包含 `profile.json`（考试日期/词数/分层/文案/数据文件表）与统一 `w` 主键的 words / traps / collocations / quizzes / highfreq / coverage / paraphrases / plans；当前 `gaokao` 正式、`junior` 样例、`primary` 小学基础包（含 lex，按课标主题分掌握 / 了解） |
-| `tools/` | 构建与校验流水线：`build_*.py` 生成数据/产物；`migrate_to_pack.py` 迁移旧数据、`validate_pack.js` 校验新包、`build_junior_pack.py` 生成初中样例、`build_primary_pack.py` 生成小学基础包；`build_prototype.py` 内联多文件为单文件；`test_progress.js` / `test_cloud.js` / `test_daily.js` / `test_alpha.js` / `test_answerflow.js` / `test_pricing.js` / `test_orders.js` / `test_sticky.js` / `test_context.js` / `test_nav.js` / `test_daily_rounds.js` / `test_books.js` / `test_review.js` / `test_trap_access.js` / `test_weekly_export.js` / `test_pricing_v2.js` / `test_notices.js` / `test_highfreq_book.js` / `test_downloads.js` / `test_article_study.js` / `test_article_slot.js` / `test_article_rotation.js` / `test_article_offline.js` / `test_admin_auth.js` / `test_greeting.js` / `test_stage_pack.js` 为回归测试（共 26 组 1049 项） |
+| `data/packs/` | 多学段资料包：`manifest.json` 声明学段与启用状态；每包含 `profile.json`（考试日期/词数/分层/文案/数据文件表）与统一 `w` 主键的 words / traps / collocations / quizzes / highfreq / coverage / paraphrases / plans；当前 `gaokao` 正式、`junior` 样例、`primary` 外研版教材词包（含 lex，按教材册次分掌握 / 了解） |
+| `data/corpus/` | 小学词料与教研源：`fltrp_primary.json`（外研版 20 册归一化词料：拼写 / 音标 / 版本 / 册次）、`senses/*.txt`（教研自研释义与例句，`单词\|词性\|义项\|例句\|例句中文\|主题`）；`_raw_fltrp/` 为源 xlsx，不入库 |
+| `tools/` | 构建与校验流水线：`build_*.py` 生成数据/产物；`extract_fltrp_corpus.py` 抽取外研版词料、`migrate_to_pack.py` 迁移旧数据、`validate_pack.js` 校验新包、`build_junior_pack.py` 生成初中样例、`build_primary_pack.py` 生成小学外研版词包；`build_prototype.py` 内联多文件为单文件；`test_progress.js` / `test_cloud.js` / `test_daily.js` / `test_alpha.js` / `test_answerflow.js` / `test_pricing.js` / `test_orders.js` / `test_sticky.js` / `test_context.js` / `test_nav.js` / `test_daily_rounds.js` / `test_books.js` / `test_review.js` / `test_trap_access.js` / `test_weekly_export.js` / `test_pricing_v2.js` / `test_notices.js` / `test_highfreq_book.js` / `test_downloads.js` / `test_article_study.js` / `test_article_slot.js` / `test_article_rotation.js` / `test_article_offline.js` / `test_admin_auth.js` / `test_greeting.js` / `test_stage_pack.js` 为回归测试（共 26 组 1050 项） |
 | `docs/` | 教研与商品化方案文档 |
 | `output/` | 成品 PDF：训练册与体验样张 |
 | `data/`（根目录） | 素材库与教材原件（内部使用，见「版权与合规红线」） |
@@ -59,6 +60,11 @@ python tools/build_context_formal.py
 python tools/migrate_to_pack.py
 node tools/validate_pack.js
 python tools/build_junior_pack.py
+
+# 小学外研版词包：先抽词料，再按教研内容生成资料包
+# 前置：把外研版 20 册词表 xlsx 放进 data/corpus/_raw_fltrp/（不入库）
+python tools/extract_fltrp_corpus.py   # → data/corpus/fltrp_primary.json
+python tools/build_primary_pack.py     # → data/packs/primary/*.json
 
 # 重建单文件原型（把 app/ 内联进 prototype/index.html）
 python tools/build_prototype.py
@@ -89,7 +95,7 @@ node tools/test_article_rotation.js # 选词轮转/近期词避开/每篇换新�
 node tools/test_article_offline.js # 离线语境包四结构/多例句/b0引导句空位：78 项
 node tools/test_admin_auth.js    # 后台邮箱+密码登录/两档兑换码/P0服务端权威发放：26 项
 node tools/test_greeting.js      # 首页时段问候/手机号脱敏/游客与登录态：24 项
-node tools/test_stage_pack.js    # 多学段资料包：清单/profile/w主键/切换/文案/LEX重绑定/进度隔离/资料页入口/小学包：90 项
+node tools/test_stage_pack.js    # 多学段资料包：清单/profile/w主键/切换/文案/LEX重绑定/进度隔离/资料页入口/小学包：91 项
 node tools/validate_pack.js      # 资料包结构校验（主键统一、文件齐备，含小学）：92 项
 ```
 
@@ -110,7 +116,7 @@ node tools/validate_pack.js      # 资料包结构校验（主键统一、文件
 | 核心变体库 | 1007 词 / 6991 条变体提示，每词至少 6 条；三层门禁：免费 100 精修陷阱词（100 题）→ ¥2.9 资料包解锁 564 高频688新词（累计 664）→ 全包解锁全部 1007 词 |
 | 688 高频词资料页 | 资料商店「附赠词表」入口 + 独立词表详情页（`s-book5`）：按真题考频排序展示 688 词、音标、义项拆分与变体词卡；免费试读前 20 词，¥2.9 资料包解锁全表并可跳变体词卡练习 |
 | 30 天计划表 | 30 天 / 100 词 / 4 轮递进；按天展开词表、勾选打卡（随云同步）、A4 打印打卡表 |
-| 多学段词包 | 高考 4110 词（默认）/ 初中 20 词样例 / 小学 329 词基础包（掌握 272 + 了解 57，19 个主题，120 道词义题）；每包含独立 LEX 精修词条与 FSRS 进度隔离 |
+| 多学段词包 | 高考 4110 词（默认）/ 初中 20 词样例 / 小学外研版 1226 词（三起 8 册 1011 掌握 + 一起独有 215 了解，覆盖 20 册教材，200 道词义题，123 天计划，全量带音标）；每包含独立 LEX 精修词条与 FSRS 进度隔离 |
 
 ---
 

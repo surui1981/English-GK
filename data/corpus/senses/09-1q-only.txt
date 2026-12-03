@@ -1,0 +1,215 @@
+bye|int.|再见|Bye, see you tomorrow.|再见，明天见。|问候与交际
+count|v.|数数|Let's count the apples.|我们数一数苹果吧。|数字与计数
+daddy|n.|爸爸（口语）|Daddy, read me a story.|爸爸，给我读个故事。|家人与朋友
+eraser|n.|橡皮|My eraser is small.|我的橡皮很小。|学校与文具
+nice to meet you|短语|很高兴见到你|Nice to meet you, Miss Wang.|很高兴见到你，王老师。|问候与交际
+pencil case|短语|铅笔盒|My pencil case is blue.|我的铅笔盒是蓝色的。|学校与文具
+pink|adj.|粉色的|She has a pink bag.|她有一个粉色的包。|颜色
+see you|短语|再见|See you tomorrow!|明天见！|问候与交际
+a pair of|短语|一双；一对|I buy a pair of shoes.|我买了一双鞋。|服装
+are not|短语|不是|They are not my books.|它们不是我的书。|代词与限定词
+aren't|缩写|are not 的缩写：不是|We aren't late.|我们没迟到。|代词与限定词
+feet|n.|脚（foot 的复数）|My feet are cold.|我的脚很凉。|身体与健康
+giraffe|n.|长颈鹿|The giraffe has a long neck.|长颈鹿有长脖子。|动物
+guess|v.|猜|Guess what is in the box.|猜猜盒子里是什么。|常用动词
+meatball|n.|肉丸|I like meatballs in soup.|我喜欢汤里的肉丸。|食物与饮料
+other|adj.|其他的|Where are the other books?|其他的书在哪里？|代词与限定词
+ping-pong|n.|乒乓球|We play ping-pong after school.|我们放学后打乒乓球。|运动与游戏
+table|n.|桌子|We eat at the table.|我们在桌边吃饭。|家与房间
+touch|v.|触摸|Touch your nose, please.|请摸摸你的鼻子。|常用动词
+drum|n.|鼓|He can play the drum.|他会打鼓。|课程与活动
+firecracker|n.|鞭炮|We set off firecrackers at Spring Festival.|春节我们放鞭炮。|节日与文化
+ginger|n.|姜|Ginger is hot.|姜是辣的。|食物与饮料
+glove|n.|手套|I wear gloves in winter.|冬天我戴手套。|服装
+go home|短语|回家|We go home at four.|我们四点回家。|日常作息
+goal|n.|进球；目标|He scores a goal!|他进了一球！|运动与游戏
+happy new year|短语|新年快乐|Happy New Year to you!|祝你新年快乐！|节日与文化
+have lunch|短语|吃午饭|We have lunch at twelve.|我们十二点吃午饭。|食物与饮料
+jacket|n.|夹克|The jacket is blue.|这件夹克是蓝色的。|服装
+milkshake|n.|奶昔|I want a banana milkshake.|我想要一杯香蕉奶昔。|食物与饮料
+onion|n.|洋葱|The onion makes me cry.|洋葱让我流泪。|食物与饮料
+piano|n.|钢琴|She plays the piano well.|她钢琴弹得很好。|课程与活动
+sunglasses|n.|太阳镜|He wears sunglasses.|他戴着太阳镜。|服装
+their|pron.|他们的|Their house is big.|他们的房子很大。|代词与限定词
+watches|n.|手表（watch 的复数）|My father has two watches.|我爸爸有两块手表。|玩具与娱乐
+beach|n.|海滩|We play on the beach.|我们在海滩上玩。|自然与地点
+children's day|n.|儿童节|Children's Day is on 1st June.|儿童节是六月一日。|节日与文化
+clap|v.|拍手|Clap your hands, please.|请拍拍手。|运动与游戏
+clapping game|短语|拍手游戏|We play a clapping game.|我们玩拍手游戏。|运动与游戏
+dragon dance|短语|舞龙|We watch the dragon dance.|我们看舞龙。|节日与文化
+five-stones|n.|抓子游戏|Girls play five-stones.|女孩们玩抓子游戏。|运动与游戏
+front|n.|前面|Sit at the front, please.|请坐在前面。|方位与时间
+in front of|短语|在……前面|The tree is in front of the house.|树在房子前面。|方位与时间
+newspaper|n.|报纸|Grandpa reads a newspaper.|爷爷看报纸。|学校与文具
+noise|n.|噪音|Don't make a noise in class.|上课时不要吵闹。|疑问与连接
+poem|n.|诗|We read a poem about spring.|我们读一首关于春天的诗。|课程与活动
+road|n.|道路|The road is busy.|这条路很繁忙。|交通与出行
+secret|n.|秘密|Can you keep a secret?|你能保守秘密吗？|感受与情绪
+seek|v.|寻找|Let's play hide-and-seek.|我们玩捉迷藏吧。|运动与游戏
+ski|v.|滑雪|We ski in winter.|我们冬天滑雪。|运动与游戏
+stone|n.|石头|The stone is heavy.|这块石头很重。|自然与地点
+tidy|v.|整理|Tidy your room, please.|请整理你的房间。|家与房间
+turn around|短语|转身|Turn around and look at me.|转身看我。|常用动词
+turn back|短语|往回走|We have to turn back.|我们得往回走。|交通与出行
+usually|adv.|通常|I usually get up at six.|我通常六点起床。|方位与时间
+a knife and fork|短语|一副刀叉|I eat with a knife and fork.|我用刀叉吃饭。|食物与饮料
+chips|n.|薯条|I like fish and chips.|我喜欢炸鱼薯条。|食物与饮料
+cough|v.|咳嗽|He coughs a lot at night.|他夜里咳得厉害。|身体与健康
+feed|v.|喂养|I feed my rabbit every day.|我每天喂兔子。|常用动词
+get out|短语|出去|Get out of the room, please.|请离开房间。|常用动词
+go out|短语|外出|We go out for a walk.|我们出去散步。|日常作息
+koala|n.|考拉|The koala lives in Australia.|考拉生活在澳大利亚。|动物
+make friends|短语|交朋友|I make friends at school.|我在学校交朋友。|家人与朋友
+peach|n.|桃子|The peach is sweet.|这个桃子很甜。|食物与饮料
+run a race|短语|赛跑|We run a race on Sports Day.|运动日我们赛跑。|运动与游戏
+test|n.|测试|We have an English test today.|我们今天有英语测试。|学校与文具
+which|pron.|哪一个|Which book do you like?|你喜欢哪本书？|疑问与连接
+bridge|n.|桥|There is a bridge over the river.|河上有一座桥。|自然与地点
+countryside|n.|乡下|My grandma lives in the countryside.|我奶奶住在乡下。|自然与地点
+e-card|n.|电子贺卡|I send an e-card to my friend.|我给朋友发一张电子贺卡。|学校与文具
+have breakfast|短语|吃早餐|I have breakfast at seven.|我七点吃早餐。|食物与饮料
+helpful|adj.|有帮助的|You are very helpful.|你帮了大忙。|形容词与描述
+lazy|adj.|懒的|The cat is lazy.|这只猫很懒。|形容词与描述
+mother's day|n.|母亲节|I give Mum a card on Mother's Day.|母亲节我给妈妈一张卡片。|节日与文化
+parents' day|n.|家长日|Our parents come to school on Parents' Day.|家长日我们的父母来学校。|节日与文化
+parrot|n.|鹦鹉|The parrot can talk.|鹦鹉会说话。|动物
+pick|v.|摘；挑选|We pick apples in autumn.|我们秋天摘苹果。|常用动词
+plus|prep.|加|Two plus three is five.|二加三等于五。|数字与计数
+quite|adv.|相当|It is quite cold today.|今天相当冷。|形容词与描述
+report|n.|报告|I write a report about pandas.|我写一份关于熊猫的报告。|学校与文具
+round|adj.|圆的|The moon is round tonight.|今晚月亮是圆的。|形容词与描述
+second|num.|第二|He is the second in the race.|他在比赛中得了第二。|数字与计数
+shall|v.|将；要（用于提议）|Shall we go now?|我们现在走好吗？|常用动词
+tea party|短语|茶会|We have a tea party at home.|我们在家开茶会。|节日与文化
+tower|n.|塔|The tower is very tall.|这座塔很高。|自然与地点
+wide|adj.|宽的|The river is wide.|这条河很宽。|形容词与描述
+worried|adj.|担心的|Mum is worried about me.|妈妈担心我。|感受与情绪
+you'll|缩写|you will 的缩写：你将|You'll like this book.|你会喜欢这本书。|常用动词
+able|adj.|能够的|He is able to swim.|他会游泳。|形容词与描述
+at first|短语|起初|At first I was afraid.|起初我很害怕。|方位与时间
+away|adv.|离开；远离|The bird flew away.|鸟飞走了。|方位与时间
+be able to|短语|能够|She is able to sing well.|她能唱得很好。|常用动词
+bike ride|短语|骑自行车|We go for a bike ride.|我们去骑自行车。|运动与游戏
+boring|adj.|无聊的|The film is boring.|这部电影很无聊。|形容词与描述
+candies|n.|糖果（candy 的复数）|The candies are sweet.|这些糖果很甜。|食物与饮料
+competition|n.|比赛|He wins the singing competition.|他赢了歌唱比赛。|运动与游戏
+computer game|短语|电脑游戏|Don't play computer games too long.|不要玩太久电脑游戏。|玩具与娱乐
+during|prep.|在……期间|We read during the holiday.|假期里我们读书。|方位与时间
+fall over|短语|摔倒|Be careful, don't fall over.|小心，别摔倒。|常用动词
+finger|n.|手指|I hurt my finger.|我伤了手指。|身体与健康
+go on a trip|短语|去旅行|We go on a trip to Beijing.|我们去北京旅行。|交通与出行
+gold|n.|黄金|The ring is made of gold.|这枚戒指是黄金做的。|自然与地点
+hurt|v.|受伤；疼痛|My leg hurts.|我的腿疼。|身体与健康
+important|adj.|重要的|English is important.|英语很重要。|形容词与描述
+invent|v.|发明|Who invented the telephone?|谁发明了电话？|常用动词
+key|n.|钥匙|I can't find my key.|我找不到钥匙。|家与房间
+knee|n.|膝盖|He hurts his knee.|他伤了膝盖。|身体与健康
+leaves|n.|树叶（leaf 的复数）|The leaves turn yellow.|树叶变黄了。|自然与地点
+look for|短语|寻找|I am looking for my pen.|我在找我的钢笔。|常用动词
+magic|adj.|有魔力的|She has a magic paintbrush.|她有一支神笔。|玩具与娱乐
+medicine|n.|药|Take the medicine, please.|请吃药。|身体与健康
+mouse|n.|老鼠|The mouse is afraid of the cat.|老鼠怕猫。|动物
+national day|n.|国庆节|National Day is on 1st October.|国庆节是十月一日。|节日与文化
+paintbrush|n.|画笔|He paints with a paintbrush.|他用画笔画画。|学校与文具
+painting|n.|绘画；画作|This painting is beautiful.|这幅画很美。|玩具与娱乐
+print|v.|印刷|We print the picture.|我们印刷图片。|常用动词
+printing|n.|印刷术|Printing is a great invention.|印刷术是一项伟大发明。|课程与活动
+real|adj.|真的|Is it a real flower?|这是真花吗？|形容词与描述
+skate|v.|滑冰|I can skate on the ice.|我会在冰上滑冰。|运动与游戏
+top|n.|顶部|The book is on the top shelf.|书在最上面一层架子上。|方位与时间
+australian|adj.|澳大利亚的|The koala is an Australian animal.|考拉是澳大利亚的动物。|节日与文化
+capital|n.|首都|Beijing is the capital of China.|北京是中国的首都。|自然与地点
+cartoon|n.|动画片|Children like cartoons.|孩子们喜欢动画片。|玩具与娱乐
+cheap|adj.|便宜的|This pen is cheap.|这支钢笔很便宜。|形容词与描述
+cost|v.|花费|How much does it cost?|它多少钱？|数字与计数
+crisp|n.|薯片|He eats a bag of crisps.|他吃一袋薯片。|食物与饮料
+each|pron.|每个|Each child has a book.|每个孩子有一本书。|代词与限定词
+expensive|adj.|昂贵的|The watch is expensive.|这块手表很贵。|形容词与描述
+father's day|n.|父亲节|I make a card on Father's Day.|父亲节我做一张卡片。|节日与文化
+guitar|n.|吉他|He plays the guitar.|他弹吉他。|课程与活动
+kangaroo|n.|袋鼠|The kangaroo can jump high.|袋鼠能跳得很高。|动物
+lie|v.|躺；撒谎|Don't lie on the bed with shoes.|不要穿着鞋躺在床上。|常用动词
+look after|短语|照顾|I look after my little sister.|我照顾我的小妹妹。|家人与朋友
+machine|n.|机器|The machine can wash clothes.|这台机器能洗衣服。|家与房间
+maybe|adv.|也许|Maybe he is at home.|也许他在家。|疑问与连接
+much|adv.|非常（修饰比较级）|It is much colder today.|今天冷得多。|形容词与描述
+once upon a time|短语|从前|Once upon a time, there was a fox.|从前有一只狐狸。|方位与时间
+pm|n.|下午（post meridiem）|The class ends at 4 pm.|课在下午四点结束。|方位与时间
+run away|短语|逃跑|The wolf ran away.|狼逃走了。|常用动词
+scared|adj.|害怕的|The little girl is scared.|小女孩很害怕。|感受与情绪
+sir|n.|先生|Good morning, sir.|早上好，先生。|问候与交际
+surprise|n.|惊喜|We have a surprise for you.|我们有一个惊喜给你。|感受与情绪
+violin|n.|小提琴|She plays the violin.|她拉小提琴。|课程与活动
+wolf|n.|狼|The wolf is in the forest.|狼在森林里。|动物
+wouldn't|缩写|would not 的缩写：不会|He wouldn't go with us.|他不愿和我们一起去。|常用动词
+bench|n.|长椅|We sit on the bench.|我们坐在长椅上。|自然与地点
+both|pron.|两者都|Both of them are my friends.|他们两个都是我的朋友。|代词与限定词
+break|v.|打破；折断|Don't break the window.|不要打破窗户。|常用动词
+chick|n.|小鸡|The chick is yellow.|小鸡是黄色的。|动物
+could|v.|能（can 的过去式）|I could swim at five.|我五岁就会游泳。|常用动词
+easter|n.|复活节|Easter is in spring.|复活节在春天。|节日与文化
+have fun|短语|玩得开心|Have fun at the party!|在聚会上玩得开心！|感受与情绪
+hers|pron.|她的（东西）|This book is hers.|这本书是她的。|代词与限定词
+invitation|n.|邀请|I get an invitation to the party.|我收到聚会的邀请。|节日与文化
+let|v.|让|Let me help you.|让我帮你。|常用动词
+mask|n.|面具|He wears a mask at Halloween.|万圣节他戴面具。|玩具与娱乐
+mine|pron.|我的（东西）|That book is mine.|那本书是我的。|代词与限定词
+neighbour|n.|邻居|Our neighbour is very kind.|我们的邻居很和善。|家人与朋友
+november|n.|十一月|Thanksgiving is in November.|感恩节在十一月。|方位与时间
+reply|v.|回复|Please reply to my email.|请回复我的邮件。|常用动词
+scary|adj.|可怕的|The story is scary.|这个故事很可怕。|形容词与描述
+sell|v.|卖|They sell fruit in the shop.|他们在商店卖水果。|常用动词
+should not|短语|不应该|You should not run here.|你不应该在这里跑。|常用动词
+shouldn't|缩写|should not 的缩写：不应该|You shouldn't be late.|你不应该迟到。|常用动词
+stories|n.|故事（story 的复数）|Grandma tells us stories.|奶奶给我们讲故事。|玩具与娱乐
+take away|短语|拿走|Please take away the cup.|请把杯子拿走。|常用动词
+take down|短语|取下；放下|Take down the picture, please.|请把画取下来。|常用动词
+tidy up|短语|收拾干净|Tidy up your desk.|收拾干净你的书桌。|家与房间
+true|adj.|真的|Is the story true?|这个故事是真的吗？|形容词与描述
+wet|adj.|湿的|My shoes are wet.|我的鞋湿了。|天气与季节
+yours|pron.|你的（东西）|This pen is yours.|这支钢笔是你的。|代词与限定词
+amazing|adj.|令人惊叹的|The show is amazing.|这场演出令人惊叹。|形容词与描述
+august|n.|八月|It is hot in August.|八月很热。|方位与时间
+build|v.|建造|They build a new school.|他们建一所新学校。|常用动词
+circle|n.|圆圈|Draw a circle, please.|请画一个圆圈。|学校与文具
+drive|v.|驾驶|My father drives a car.|我爸爸开汽车。|交通与出行
+drove|v.|驾驶（drive 的过去式）|He drove to the airport.|他开车去了机场。|交通与出行
+helicopter|n.|直升机|The helicopter flies over the city.|直升机飞过城市上空。|交通与出行
+office|n.|办公室|My mother works in an office.|我妈妈在办公室工作。|职业
+over|prep.|在……上方|There is a bridge over the river.|河上有一座桥。|方位与时间
+painted|v.|画（paint 的过去式）|She painted a picture.|她画了一幅画。|常用动词
+player|n.|运动员；选手|He is a good football player.|他是个好足球运动员。|运动与游戏
+pound|n.|英镑|The book costs five pounds.|这本书五英镑。|数字与计数
+scissors|n.|剪刀|Be careful with the scissors.|小心剪刀。|学校与文具
+shoulder|n.|肩膀|My shoulder hurts.|我的肩膀疼。|身体与健康
+almost|adv.|几乎|It is almost six o'clock.|快六点了。|方位与时间
+at night|短语|在夜里|We sleep at night.|我们夜里睡觉。|方位与时间
+coconut|n.|椰子|The coconut is big.|这个椰子很大。|食物与饮料
+coin|n.|硬币|I have a one-yuan coin.|我有一枚一元硬币。|数字与计数
+december|n.|十二月|Christmas is in December.|圣诞节在十二月。|方位与时间
+ever|adv.|曾经|Have you ever been to Beijing?|你去过北京吗？|方位与时间
+everywhere|adv.|到处|There are flowers everywhere.|到处都有花。|方位与时间
+forgot|v.|忘记（forget 的过去式）|I forgot my homework.|我忘了带作业。|常用动词
+fox|n.|狐狸|The fox is clever.|狐狸很聪明。|动物
+how long|短语|多长（时间）|How long is the film?|这部电影多长？|疑问与连接
+island|n.|岛|There is an island in the sea.|海里有一座岛。|自然与地点
+lion dance|短语|舞狮|We watch the lion dance.|我们看舞狮。|节日与文化
+make peace|短语|和解|They make peace with each other.|他们彼此和解。|家人与朋友
+messy|adj.|凌乱的|Your room is messy.|你的房间很乱。|形容词与描述
+nearly|adv.|几乎|It is nearly seven.|快七点了。|方位与时间
+office building|短语|办公楼|The office building is tall.|这栋办公楼很高。|自然与地点
+peace|n.|和平|We want peace in the world.|我们希望世界和平。|感受与情绪
+pleased|adj.|高兴的|I am pleased to see you.|见到你我很高兴。|感受与情绪
+pretty|adj.|漂亮的|The flower is pretty.|这朵花很漂亮。|形容词与描述
+roar|v.|吼叫|The lion roars loudly.|狮子大声吼叫。|动物
+sure|adj.|确信的|I am sure he will come.|我确信他会来。|感受与情绪
+tomb|n.|坟墓|We visit the tomb on Tomb-Sweeping Day.|清明我们去扫墓。|节日与文化
+all over the world|短语|全世界|People all over the world love peace.|全世界的人都热爱和平。|自然与地点
+be interested in|短语|对……感兴趣|I am interested in space.|我对太空感兴趣。|感受与情绪
+grab|v.|抓住|Grab my hand, please.|请抓住我的手。|常用动词
+hardly|adv.|几乎不|I can hardly hear you.|我几乎听不见你说话。|疑问与连接
+illness|n.|疾病|He is away because of illness.|他因病缺席。|身体与健康
+oh dear|短语|天哪|Oh dear, I lost my key.|天哪，我把钥匙丢了。|问候与交际
+quickly|adv.|快速地|He runs quickly.|他跑得很快。|形容词与描述
+surprised|adj.|惊讶的|I am surprised to see you here.|在这里见到你我很惊讶。|感受与情绪
+tunnel|n.|隧道|The train goes through a tunnel.|火车穿过隧道。|交通与出行

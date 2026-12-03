@@ -3,19 +3,27 @@
   "label": "小学英语",
   "shortLabel": "小学",
   "examDate": "2027-06-30",
-  "totalWords": 329,
+  "totalWords": 1226,
   "tiers": {
     "free": 60,
-    "materials": 272,
-    "all": 329
+    "materials": 1011,
+    "all": 1226
   },
   "themePrefix": "T-",
   "copy": {
     "countdown": "距小学毕业",
     "progressLabel": "小学词库掌握进度",
     "homeTitle": "首页 · 今日任务",
-    "progressLine": "红=新词 · 绿=已学完 · 掌握 272 / 了解 57",
+    "progressLine": "红=新词 · 绿=已学完 · 掌握 1011 / 了解 215",
     "quizTitle": "小学词义辨析"
+  },
+  "source": {
+    "textbook": "外研版（新标准）",
+    "editions": {
+      "3q": "三年级起点",
+      "1q": "一年级起点"
+    },
+    "books": 12
   },
   "dataFiles": {
     "lex": "lex.json",

@@ -1,0 +1,82 @@
+actor|n.|演员|He is a famous actor.|他是一位著名演员。|职业
+american|adj.|美国的|She is an American girl.|她是个美国女孩。|节日与文化
+as well|短语|也；还|I like tea, and coffee as well.|我喜欢茶，也喜欢咖啡。|疑问与连接
+at all|短语|根本（用于否定）|I don't like it at all.|我一点也不喜欢它。|疑问与连接
+borrow|v.|借入|Can I borrow your ruler?|我能借你的尺子吗？|常用动词
+building|n.|建筑物|This building is very tall.|这座建筑很高。|自然与地点
+card|n.|卡片|I make a birthday card.|我做一张生日卡片。|学校与文具
+cd|n.|光盘|I listen to a CD.|我听一张光盘。|玩具与娱乐
+change|v.|改变；换|Let's change the plan.|我们改变计划吧。|常用动词
+classmate|n.|同班同学|My classmate is very kind.|我的同学很友善。|学校与文具
+dancer|n.|舞蹈演员|She is a good dancer.|她是个好舞蹈演员。|职业
+department store|短语|百货商店|We buy clothes in the department store.|我们在百货商店买衣服。|自然与地点
+dictionary|n.|词典|Look it up in the dictionary.|在词典里查一下。|学校与文具
+dish|n.|菜肴；盘子|This dish is delicious.|这道菜很美味。|食物与饮料
+drew|v.|画（draw 的过去式）|He drew a picture of a cat.|他画了一只猫。|常用动词
+dvd|n.|数字影碟|We watch a DVD at home.|我们在家看影碟。|玩具与娱乐
+e-book|n.|电子书|I read an e-book on the phone.|我在手机上看电子书。|学校与文具
+enough|adj.|足够的|We have enough food.|我们有足够的食物。|数字与计数
+evening|n.|傍晚；晚上|We have dinner in the evening.|我们晚上吃晚饭。|方位与时间
+factory|n.|工厂|My father works in a factory.|我爸爸在工厂工作。|职业
+field|n.|田野；场地|The children run in the field.|孩子们在田野里跑。|自然与地点
+find out|短语|查明；发现|Let's find out the answer.|我们找出答案吧。|常用动词
+fish and chips|短语|炸鱼薯条|Fish and chips is a British food.|炸鱼薯条是英国食物。|食物与饮料
+foreign|adj.|外国的|She learns a foreign language.|她学一门外语。|课程与活动
+forget|v.|忘记|Don't forget your homework.|别忘了你的作业。|常用动词
+gave|v.|给（give 的过去式）|He gave me a book.|他给了我一本书。|常用动词
+grandchild|n.|孙辈|She has two grandchildren.|她有两个孙辈。|家人与朋友
+grandchildren|n.|孙辈（复数）|My grandparents have five grandchildren.|我祖父母有五个孙辈。|家人与朋友
+guide|n.|导游；指南|The guide shows us the city.|导游带我们参观城市。|职业
+history|n.|历史|I like history class.|我喜欢历史课。|课程与活动
+hope|v.|希望|I hope you are well.|希望你一切安好。|感受与情绪
+idea|n.|主意|That's a good idea!|那是个好主意！|感受与情绪
+information|n.|信息|I need some information.|我需要一些信息。|学校与文具
+interviewer|n.|采访者|The interviewer asks many questions.|采访者问了很多问题。|职业
+joke|n.|笑话|He tells a funny joke.|他讲了一个有趣的笑话。|玩具与娱乐
+july|n.|七月|We have a holiday in July.|我们七月放假。|方位与时间
+june|n.|六月|Children's Day is in June.|儿童节在六月。|方位与时间
+lady|n.|女士|The lady is my aunt.|那位女士是我阿姨。|家人与朋友
+leave|v.|离开|We leave school at four.|我们四点离开学校。|常用动词
+letter|n.|信；字母|I write a letter to my friend.|我给朋友写一封信。|学校与文具
+librarian|n.|图书管理员|The librarian helps us find books.|图书管理员帮我们找书。|职业
+library card|短语|借书证|I have a library card.|我有一张借书证。|学校与文具
+life|n.|生活|My school life is happy.|我的学校生活很快乐。|日常作息
+lunch|n.|午餐|We have lunch at school.|我们在学校吃午饭。|食物与饮料
+moon|n.|月亮|The moon is bright tonight.|今晚月亮很亮。|自然与地点
+passport|n.|护照|Take your passport, please.|请带上你的护照。|交通与出行
+pet|n.|宠物|My pet is a cat.|我的宠物是一只猫。|动物
+piece|n.|一块；一片|I eat a piece of cake.|我吃一块蛋糕。|食物与饮料
+pocket|n.|口袋|The key is in my pocket.|钥匙在我口袋里。|服装
+programme|n.|节目|This TV programme is fun.|这个电视节目很有趣。|玩具与娱乐
+project|n.|项目；课题|We do a project about animals.|我们做一个关于动物的课题。|学校与文具
+quarter|n.|四分之一；一刻钟|It is a quarter past six.|现在六点一刻。|方位与时间
+radio|n.|收音机|Grandpa listens to the radio.|爷爷听收音机。|家与房间
+ready|adj.|准备好的|Are you ready? Let's go.|你准备好了吗？我们走吧。|形容词与描述
+rode|v.|骑（ride 的过去式）|He rode a horse.|他骑了马。|常用动词
+safe|adj.|安全的|It is safe to cross here.|在这里过马路是安全的。|形容词与描述
+sales assistant|短语|售货员|The sales assistant is helpful.|这位售货员很热心。|职业
+sandwich|n.|三明治|I make a sandwich for lunch.|我做一个三明治当午饭。|食物与饮料
+sent|v.|发送（send 的过去式）|She sent me a postcard.|她给我寄了一张明信片。|常用动词
+shelf|n.|架子|The books are on the shelf.|书在架子上。|家与房间
+string|n.|细绳|Tie it with a string.|用绳子把它系起来。|玩具与娱乐
+student|n.|学生|I am a student.|我是一名学生。|学校与文具
+studied|v.|学习（study 的过去式）|She studied English last year.|她去年学了英语。|课程与活动
+taught|v.|教（teach 的过去式）|He taught me to swim.|他教我游泳。|课程与活动
+taxi|n.|出租车|Let's take a taxi.|我们打车吧。|交通与出行
+teach|v.|教|She teaches us English.|她教我们英语。|课程与活动
+telephone|n.|电话|Answer the telephone, please.|请接电话。|家与房间
+television|n.|电视|We watch television after dinner.|我们晚饭后看电视。|玩具与娱乐
+theatre|n.|剧院|We see a play at the theatre.|我们在剧院看戏。|玩具与娱乐
+thousand|num.|一千|The book has a thousand words.|这本书有一千个词。|数字与计数
+ticket|n.|票|I have a train ticket.|我有一张火车票。|交通与出行
+tied|v.|系；绑（tie 的过去式）|He tied the box with string.|他用绳子把箱子绑好。|常用动词
+tonight|adv.|今晚|We will go out tonight.|我们今晚要出去。|方位与时间
+topic|n.|话题|Today's topic is animals.|今天的话题是动物。|课程与活动
+traditional|adj.|传统的|Dumplings are a traditional food.|饺子是传统食物。|节日与文化
+very much|短语|非常|I like it very much.|我非常喜欢它。|形容词与描述
+way|n.|方式；路|This is the way to the park.|这是去公园的路。|方位与时间
+women|n.|女人（woman 的复数）|The women are talking.|那些女人在谈话。|家人与朋友
+word|n.|单词|I learn ten new words today.|我今天学了十个新单词。|课程与活动
+write|v.|写|I write my name here.|我在这里写我的名字。|常用动词
+wrong|adj.|错误的|This answer is wrong.|这个答案是错的。|形容词与描述
+wrote|v.|写（write 的过去式）|He wrote a letter to me.|他给我写了一封信。|常用动词
