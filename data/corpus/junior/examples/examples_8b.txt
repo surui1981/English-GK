@@ -1,0 +1,140 @@
+# 初中例句补丁 · 八年级下（只补例句，不改义项）
+# 格式：word|例句|译文
+regulation|Every school has its own rules and regulations.|每个学校都有自己的规章制度。
+permission|You need permission to leave the classroom.|离开教室需要得到允许。
+strict|Our teacher is strict with our homework.|我们老师对作业要求很严格。
+freedom|Children need freedom to play and think.|孩子需要玩耍和思考的自由。
+pressure|Many students feel pressure before exams.|很多学生在考前感到压力。
+deadline|The deadline for the report is Friday.|报告的截止日期是周五。
+absent|Two students were absent from class today.|今天有两个学生缺课。
+mature|She is mature for her age.|她比同龄人成熟。
+adult|Adults should set a good example for children.|成年人应为孩子树立好榜样。
+teenager|As a teenager, he loves basketball.|作为一个青少年，他热爱篮球。
+childhood|I spent my childhood in a small village.|我在一个小村庄度过童年。
+youth|She worked hard in her youth.|她年轻时很努力。
+independent|He became independent after leaving home.|离家后他变得独立。
+confident|Be confident when you answer questions.|回答问题时要有自信。
+gradually|The weather is gradually getting warmer.|天气逐渐变暖。
+argument|They had an argument about the plan.|他们为这个计划争论了一番。
+solution|We found a solution to the problem.|我们找到了解决问题的办法。
+misunderstand|I think you misunderstand my words.|我想你误解了我的话。
+patience|Learning a language needs patience.|学一门语言需要耐心。
+negotiate|The two teams negotiated for a whole day.|两队谈了一整天。
+protein|Eggs and fish are rich in protein.|鸡蛋和鱼富含蛋白质。
+vitamin|Oranges have a lot of vitamin C.|橙子含大量维生素 C。
+calorie|Walking burns more calories than sitting.|走路比坐着消耗更多热量。
+fibre|Vegetables give us fibre.|蔬菜给我们提供纤维。
+mineral|Water contains different minerals.|水里含有不同的矿物质。
+organic|This shop sells organic vegetables.|这家店卖有机蔬菜。
+emergency|Call 120 in an emergency.|紧急情况打急救电话。
+ambulance|The ambulance arrived in five minutes.|救护车五分钟就到了。
+bandage|The nurse put a bandage on my arm.|护士在我手臂上缠了绷带。
+wound|Clean the wound with water first.|先用水清洗伤口。
+bleed|His nose began to bleed.|他的鼻子开始流血。
+faint|She felt faint in the hot sun.|在烈日下她感到要晕倒。
+rescue|The team rescued two children from the river.|救援队从河里救出两个孩子。
+helmet|Wear a helmet when you ride a bike.|骑自行车时要戴头盔。
+flood|The flood destroyed many houses.|洪水毁坏了很多房屋。
+drought|The drought lasted for three months.|这场旱灾持续了三个月。
+earthquake|The earthquake shook the whole city.|地震震动了整座城市。
+typhoon|The typhoon is coming from the east.|台风正从东边过来。
+disaster|The storm was a real disaster for the village.|这场暴风雨对村庄是真正的灾难。
+destroy|The fire destroyed the old library.|大火烧毁了那座旧图书馆。
+shelter|We took shelter from the rain under a tree.|我们在树下躲雨。
+victim|The victims were taken to hospital.|受害者被送往医院。
+warning|The weather station gave a storm warning.|气象站发布了风暴警报。
+convenient|The new bus line is very convenient.|新的公交线路很方便。
+efficient|This way is more efficient than that one.|这种方法比那种更高效。
+distract|Noise can distract you from your work.|噪音会分散你的注意力。
+privacy|Everyone should respect other people's privacy.|每个人都应尊重别人的隐私。
+automatic|The door of the supermarket is automatic.|超市的门是自动的。
+private|This is a private room.|这是一间私人房间。
+virus|A virus made half the class ill.|一种病毒让半个班生病了。
+risk|There is a risk of rain tomorrow.|明天有下雨的可能。
+delete|Delete the old files from the computer.|把旧文件从电脑上删掉。
+media|The story was reported by the media.|这件事被媒体报道了。
+headline|The news made the front-page headline.|这条新闻成了头版标题。
+broadcast|The match will be broadcast live.|这场比赛将现场直播。
+advertisement|I saw an advertisement for the new phone.|我看到了新手机的广告。
+influence|Parents have a great influence on children.|父母对孩子影响很大。
+opinion|In my opinion, we should start earlier.|我认为我们应该早点出发。
+source|The river is the source of our water.|这条河是我们的水源。
+disagree|I disagree with your idea.|我不同意你的想法。
+express|Try to express yourself clearly.|尽量清楚地表达自己。
+persuade|He persuaded me to join the club.|他说服我加入了社团。
+debate|We had a debate about homework.|我们就作业问题进行了辩论。
+conclusion|At last we came to a conclusion.|最后我们得出了结论。
+insist|She insisted on paying for the meal.|她坚持付饭钱。
+anxiety|Exams often cause anxiety.|考试常引起焦虑。
+strategy|Good study strategies save time.|好的学习策略能省时间。
+target|My target is to read ten books this year.|我的目标是今年读十本书。
+task|This task must be finished today.|这个任务今天必须完成。
+detail|Please tell me the details of the plan.|请告诉我计划的细节。
+exhibition|There is a photo exhibition at school.|学校有一个摄影展。
+sculpture|The sculpture is made of stone.|这座雕塑是石头做的。
+ancient|The ancient bridge is still in use.|那座古桥还在使用。
+monument|They built a monument for the hero.|他们为英雄建了一座纪念碑。
+heritage|The old town is part of our heritage.|这座古镇是我们遗产的一部分。
+opera|My grandmother loves Peking opera.|我奶奶喜欢京剧。
+calligraphy|He practises calligraphy every morning.|他每天早上练书法。
+costume|The actors wore beautiful costumes.|演员们穿着漂亮的戏服。
+folk|Folk music is popular in the countryside.|民间音乐在农村很流行。
+perform|They will perform at the school show.|他们将在学校演出上表演。
+craft|Paper cutting is a traditional craft.|剪纸是一门传统手艺。
+tournament|Our school won the football tournament.|我们学校赢了足球锦标赛。
+opponent|He shook hands with his opponent.|他和对手握了手。
+victory|The team celebrated their victory.|全队庆祝胜利。
+stadium|The new stadium holds 20,000 people.|新体育场能容纳两万人。
+athlete|The athlete trains six hours a day.|这位运动员每天训练六小时。
+marathon|She finished her first marathon.|她跑完了第一个马拉松。
+relay|We won the relay race.|我们赢了接力赛。
+compete|Ten classes will compete in the singing contest.|十个班将参加歌唱比赛。
+scenery|The scenery along the river is beautiful.|沿河的风景很美。
+sight|We visited many sights in Beijing.|我们在北京参观了许多景点。
+attraction|The lake is a famous tourist attraction.|这个湖是著名的旅游景点。
+route|This route is shorter but steeper.|这条路线更短但更陡。
+destination|Our destination is a small island.|我们的目的地是一个小岛。
+transport|Public transport in this city is cheap.|这座城市的公共交通很便宜。
+schedule|The train is running on schedule.|火车正点运行。
+arrival|His arrival made everyone happy.|他的到来让大家很高兴。
+departure|The departure time is eight o'clock.|出发时间是八点。
+urban|More people are moving to urban areas.|越来越多的人搬到城市地区。
+facility|The school has good sports facilities.|学校有很好的体育设施。
+district|She lives in the business district.|她住在商业区。
+neighbourhood|Our neighbourhood is quiet and clean.|我们社区安静又干净。
+resident|The residents planted trees together.|居民们一起种树。
+construction|A new road is under construction.|一条新路正在修建。
+rent|They rent a flat near the school.|他们在学校附近租了一套房。
+rural|Life in rural areas is slower.|农村地区的生活节奏更慢。
+peaceful|The village is peaceful at night.|夜里村庄很宁静。
+cattle|The farmer keeps cattle in the field.|农民在田里养牛。
+nest|The bird built a nest in the tree.|鸟在树上筑了巢。
+jungle|Many animals live in the jungle.|很多动物生活在丛林里。
+reptile|A snake is a reptile.|蛇是爬行动物。
+root|The roots of the tree are deep.|这棵树的根很深。
+soil|Plants grow well in rich soil.|植物在肥沃的土壤里长得好。
+weed|He pulled the weeds out of the garden.|他把园子里的杂草拔掉了。
+recipe|My mother gave me her dumpling recipe.|妈妈把她的饺子做法教给了我。
+ingredient|Flour is the main ingredient of bread.|面粉是面包的主要原料。
+slice|Cut the cake into eight slices.|把蛋糕切成八块。
+pour|Pour the milk into the cup.|把牛奶倒进杯子里。
+refrigerator|Put the fish in the refrigerator.|把鱼放进冰箱。
+microwave|Heat the soup in the microwave.|用微波炉把汤热一下。
+kettle|The kettle is boiling.|水壶里的水开了。
+budget|We have a small budget for the trip.|我们这次旅行预算不多。
+refund|You can ask for a refund within a week.|一周内可以要求退款。
+bargain|She bargained with the seller.|她和卖家讨价还价。
+deliver|The shop delivers food to your home.|这家店送餐到家。
+receipt|Keep the receipt in case you return it.|留好收据以备退货。
+colleague|My father and his colleagues work late.|我爸爸和同事们工作到很晚。
+employee|The company has fifty employees.|这家公司有五十名员工。
+resign|He resigned from his job last month.|他上个月辞职了。
+apply|I want to apply for the summer camp.|我想申请夏令营。
+loan|They took a loan to buy the house.|他们贷款买了房子。
+debt|He is trying to pay off his debt.|他正在努力还债。
+upset|She was upset about the bad news.|她为这个坏消息心烦。
+disappointed|I was disappointed with my score.|我对自己的分数感到失望。
+grateful|I am grateful for your help.|我很感激你的帮助。
+anxious|He felt anxious before the interview.|面试前他感到焦虑。
+ashamed|Don't be ashamed of asking questions.|不要为提问感到羞愧。
+sensitive|She is sensitive to cold weather.|她对寒冷的天气很敏感。

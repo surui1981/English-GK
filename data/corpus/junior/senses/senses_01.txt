@@ -1,0 +1,72 @@
+# 初中自研释义与例句 · 第 1 批
+# 格式：word|ipa|pos|释义|例句|译文
+notebook|/ˈnəʊtbʊk/|n.|笔记本|I write new words in my notebook.|我把生词写在笔记本上。
+gate|/ɡeɪt/|n.|大门|The school gate opens at seven.|校门七点开。
+hall|/hɔːl/|n.|大厅；礼堂|The meeting is in the school hall.|会议在学校礼堂举行。
+date|/deɪt/|n.|日期|What is the date today?|今天几号？
+grandfather|/ˈɡrænfɑːðə/|n.|祖父；外祖父|My grandfather tells me old stories.|我爷爷给我讲老故事。
+grandmother|/ˈɡrænmʌðə/|n.|祖母；外祖母|My grandmother cooks very well.|我奶奶做饭很好吃。
+son|/sʌn/|n.|儿子|Their son is in Grade Eight.|他们的儿子上八年级。
+daughter|/ˈdɔːtə/|n.|女儿|She has one daughter and two sons.|她有一个女儿和两个儿子。
+husband|/ˈhʌzbənd/|n.|丈夫|Her husband works in a hospital.|她丈夫在医院工作。
+wife|/waɪf/|n.|妻子|His wife teaches Chinese.|他妻子教语文。
+sweet|/swiːt/|adj.|甜的|This cake is too sweet for me.|这蛋糕对我来说太甜了。
+exam|/ɪɡˈzæm/|n.|考试|We have a maths exam on Friday.|我们周五有数学考试。
+lab|/læb/|n.|实验室|We do experiments in the lab.|我们在实验室做实验。
+garden|/ˈɡɑːdn/|n.|花园|There are many flowers in the garden.|花园里有很多花。
+corner|/ˈkɔːnə/|n.|角落；拐角|The shop is on the corner of the street.|商店在街角。
+seat|/siːt/|n.|座位|Please take your seat before the bell rings.|铃响前请就座。
+outside|/ˌaʊtˈsaɪd/|adv.|在外面|The children are playing outside.|孩子们在外面玩。
+rainy|/ˈreɪni/|adj.|下雨的|It is a rainy day, so take your umbrella.|今天下雨，带上伞。
+size|/saɪz/|n.|尺码；大小|What size of shoes do you wear?|你穿多大码的鞋？
+price|/praɪs/|n.|价格|The price of the ticket is twenty yuan.|票价是二十元。
+money|/ˈmʌni/|n.|钱|He saves his money for books.|他攒钱买书。
+once|/wʌns/|adv.|一次|I go swimming once a week.|我每周游一次泳。
+twice|/twaɪs/|adv.|两次|She reads English twice a day.|她每天读两次英语。
+January|/ˈdʒænjuəri/|n.|一月|January is the first month of the year.|一月是一年的第一个月。
+February|/ˈfebruəri/|n.|二月|The Spring Festival often comes in February.|春节常在二月。
+April|/ˈeɪprəl/|n.|四月|Our sports meeting is in April.|我们的运动会在四月。
+May|/meɪ/|n.|五月|May is warm in most parts of China.|五月中国大部分地区很暖和。
+vacation|/vəˈkeɪʃn/|n.|假期|We visited Beijing during the summer vacation.|暑假我们去了北京。
+fourth|/fɔːθ/|num.|第四|He is the fourth student in the line.|他是队伍里第四个学生。
+fifth|/fɪfθ/|num.|第五|May is the fifth month of the year.|五月是一年中的第五个月。
+sixth|/sɪksθ/|num.|第六|Our classroom is on the sixth floor.|我们教室在六楼。
+seventh|/ˈsevnθ/|num.|第七|July is the seventh month of the year.|七月是一年中的第七个月。
+eighth|/eɪtθ/|num.|第八|She is the eighth player on the list.|她是名单上第八个选手。
+ninth|/naɪnθ/|num.|第九|September is the ninth month of the year.|九月是一年中的第九个月。
+tenth|/tenθ/|num.|第十|Today is his tenth birthday.|今天是他的十岁生日。
+zero|/ˈzɪərəʊ/|n.|零|The temperature fell below zero last night.|昨晚气温降到零下。
+whole|/həʊl/|adj.|整个的|He spent the whole morning reading.|他整个上午都在读书。
+couple|/ˈkʌpl/|n.|一对；几个|I bought a couple of pens.|我买了几支笔。
+wake|/weɪk/|v.|醒来|I wake up at six every morning.|我每天早上六点醒。
+dream|/driːm/|n.|梦；梦想|Her dream is to be a doctor.|她的梦想是当医生。
+noon|/nuːn/|n.|中午|We have lunch at noon.|我们中午吃午饭。
+traffic|/ˈtræfɪk/|n.|交通|The traffic is heavy in the morning.|早上交通拥挤。
+hotel|/həʊˈtel/|n.|旅馆|We stayed in a small hotel by the sea.|我们住在海边一家小旅馆。
+across|/əˈkrɒs/|prep.|穿过|Walk across the bridge and turn left.|穿过桥然后左转。
+area|/ˈeəriə/|n.|地区；面积|This area is famous for its tea.|这个地区以茶闻名。
+ability|/əˈbɪləti/|n.|能力|Reading improves your ability to think.|阅读能提高你的思考能力。
+possible|/ˈpɒsəbl/|adj.|可能的|It is possible to finish the work today.|今天完成这项工作是可能的。
+careless|/ˈkeələs/|adj.|粗心的|He made a careless mistake in the exam.|他在考试中犯了个粗心的错误。
+allow|/əˈlaʊ/|v.|允许|My parents allow me to play for an hour.|父母允许我玩一小时。
+danger|/ˈdeɪndʒə/|n.|危险|The children were in danger near the river.|孩子们在河边很危险。
+warn|/wɔːn/|v.|警告|The teacher warned us not to be late.|老师警告我们不要迟到。
+share|/ʃeə/|v.|分享；共用|I share my umbrella with my sister.|我和妹妹共用一把伞。
+club|/klʌb/|n.|俱乐部；社团|She joined the reading club.|她加入了读书社。
+activity|/ækˈtɪvəti/|n.|活动|We have many activities after class.|我们课后有很多活动。
+meeting|/ˈmiːtɪŋ/|n.|会议|The class meeting starts at four.|班会四点开始。
+group|/ɡruːp/|n.|小组；群|Please discuss the question in groups.|请分组讨论这个问题。
+member|/ˈmembə/|n.|成员|He is a member of the school team.|他是校队成员。
+leader|/ˈliːdə/|n.|领导者；组长|She is the leader of our group.|她是我们组的组长。
+glad|/ɡlæd/|adj.|高兴的|I am glad to see you again.|很高兴再次见到你。
+health|/helθ/|n.|健康|Walking is good for your health.|走路对健康有益。
+sick|/sɪk/|adj.|生病的|He was sick and stayed at home.|他病了，待在家里。
+toothache|/ˈtuːθeɪk/|n.|牙痛|I have a toothache and cannot eat.|我牙痛，吃不了东西。
+stomach|/ˈstʌmək/|n.|胃；腹部|My stomach hurts after lunch.|午饭后我胃疼。
+check|/tʃek/|v.|检查|Check your answers before you hand in.|交卷前检查答案。
+salad|/ˈsæləd/|n.|沙拉|She made a fruit salad for us.|她给我们做了水果沙拉。
+noodle|/ˈnuːdl/|n.|面条|I would like a bowl of noodles.|我想要一碗面。
+salt|/sɔːlt/|n.|盐|Please add some salt to the soup.|请往汤里加点盐。
+sugar|/ˈʃʊɡə/|n.|糖|He takes no sugar in his tea.|他喝茶不放糖。
+oil|/ɔɪl/|n.|油|Heat the oil before you fry the eggs.|煎蛋前先把油加热。
+grape|/ɡreɪp/|n.|葡萄|These grapes are sweet and fresh.|这些葡萄又甜又新鲜。

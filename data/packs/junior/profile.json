@@ -3,19 +3,23 @@
   "label": "初中英语",
   "shortLabel": "初中",
   "examDate": "2027-06-20",
-  "totalWords": 20,
+  "totalWords": 1410,
   "tiers": {
-    "free": 8,
-    "materials": 14,
-    "all": 20
+    "free": 200,
+    "materials": 1112,
+    "all": 1410
   },
   "themePrefix": "T-",
   "copy": {
     "countdown": "距 2027 中考",
     "progressLabel": "初中词库掌握进度",
     "homeTitle": "首页 · 今日任务",
-    "progressLine": "红=新词 · 绿=已学完 · 20 词样例包",
-    "quizTitle": "词义辨析专项"
+    "progressLine": "红=新词 · 绿=已学完 · 1410 词 / 142 单元",
+    "quizTitle": "词义辨析专项",
+    "planTitle": "初中词汇分册计划",
+    "planSubtitle": "按册次推进 · 一单元一天 · 每单元十词",
+    "planEyebrow": "分册同步 · 单元计划",
+    "planTotalTail": "天 · 1410 词 · 5 册"
   },
   "dataFiles": {
     "lex": "lex.json",

@@ -1,0 +1,54 @@
+# 初中自研释义与例句 · 第 5 批
+# 格式：word|ipa|pos|释义|例句|译文
+hero|/ˈhɪərəʊ/|n.|英雄|The firefighter is a hero in our town.|那位消防员是我们镇的英雄。
+century|/ˈsentʃəri/|n.|世纪|The bridge was built in the 19th century.|这座桥建于十九世纪。
+period|/ˈpɪəriəd/|n.|时期；一节课|We have four periods in the morning.|我们上午有四节课。
+latitude|/ˈlætɪtjuːd/|n.|纬度|The city lies at a high latitude.|这座城市位于高纬度地区。
+hemisphere|/ˈhemɪsfɪə/|n.|半球|Summer comes in December in the southern hemisphere.|南半球十二月入夏。
+cargo|/ˈkɑːɡəʊ/|n.|货物|The ship carries cargo to Japan.|这艘船运货去日本。
+delivery|/dɪˈlɪvəri/|n.|投递；递送|The delivery arrived this morning.|快递今天早上到了。
+warehouse|/ˈweəhaʊs/|n.|仓库|The goods are kept in a warehouse.|货物存放在仓库里。
+railway|/ˈreɪlweɪ/|n.|铁路|The railway runs along the river.|铁路沿着河边延伸。
+freight|/freɪt/|n.|货运|The train carries freight at night.|这列火车夜间运货。
+self-esteem|/ˌself ɪˈstiːm/|n.|自尊|Praise helps children build self-esteem.|表扬有助于孩子建立自尊。
+peer|/pɪə/|n.|同龄人|Teenagers care about what their peers think.|青少年在意同龄人的看法。
+grammar|/ˈɡræmə/|n.|语法|Grammar rules are not hard if you practise.|多练习的话语法规则并不难。
+pause|/pɔːz/|v.|停顿|He paused before answering the question.|他回答问题前停顿了一下。
+guidebook|/ˈɡaɪdbʊk/|n.|旅游指南|I bought a guidebook before the trip.|旅行前我买了一本旅游指南。
+landmark|/ˈlændmɑːk/|n.|地标|The tower is a landmark of the city.|这座塔是这座城市的地标。
+resort|/rɪˈzɔːt/|n.|度假胜地|We spent a week at a seaside resort.|我们在一个海滨度假地待了一周。
+ritual|/ˈrɪtʃuəl/|n.|仪式；惯例|Making dumplings is a family ritual.|包饺子是家里的惯例。
+teamwork|/ˈtiːmwɜːk/|n.|团队合作|Teamwork made the project a success.|团队合作让这个项目成功了。
+trophy|/ˈtrəʊfi/|n.|奖杯|The team lifted the trophy.|全队举起了奖杯。
+persistence|/pəˈsɪstəns/|n.|坚持|Persistence is the key to learning a language.|坚持是学好一门语言的关键。
+rival|/ˈraɪvl/|n.|对手|Our rival team is very strong.|我们的对手队很强。
+litter|/ˈlɪtə/|v.|乱扔垃圾|Don't litter in the park.|不要在公园里乱扔垃圾。
+awareness|/əˈweənəs/|n.|意识|The campaign raised awareness of saving water.|这项活动提高了节水意识。
+action|/ˈækʃn/|n.|行动|We must take action to protect the river.|我们必须采取行动保护这条河。
+reuse|/ˌriːˈjuːz/|v.|再利用|We reuse old bottles to grow plants.|我们把旧瓶子再利用来种花。
+chance|/tʃɑːns/|n.|机会|Give me a chance to try.|给我一次尝试的机会。
+situation|/ˌsɪtʃuˈeɪʃn/|n.|情况|The situation is getting better.|情况正在好转。
+trouble|/ˈtrʌbl/|n.|麻烦|He is in trouble with his teacher.|他被老师批评了，有麻烦。
+example|/ɪɡˈzɑːmpl/|n.|例子|Give me an example of a healthy meal.|给我举一个健康饮食的例子。
+necessary|/ˈnesəsəri/|adj.|必要的|It is necessary to wear a helmet when you ride.|骑车时戴头盔是必要的。
+terrible|/ˈterəbl/|adj.|糟糕的；可怕的|The traffic was terrible this morning.|今天早上交通糟透了。
+excellent|/ˈeksələnt/|adj.|优秀的|She did an excellent job in the show.|她在演出中表现得非常出色。
+common|/ˈkɒmən/|adj.|常见的|Colds are common in winter.|感冒在冬天很常见。
+appear|/əˈpɪə/|v.|出现|A rainbow appeared after the rain.|雨后出现了一道彩虹。
+consider|/kənˈsɪdə/|v.|考虑|We are considering a trip to the mountains.|我们正在考虑去山里旅行。
+include|/ɪnˈkluːd/|v.|包括|The price includes breakfast.|价格包含早餐。
+increase|/ɪnˈkriːs/|v.|增加|The number of readers increased last year.|去年读者人数增加了。
+avoid|/əˈvɔɪd/|v.|避免|Avoid eating too much sugar.|避免吃太多糖。
+wonder|/ˈwʌndə/|v.|想知道|I wonder why he is late.|我想知道他为什么迟到。
+realize|/ˈriːəlaɪz/|v.|意识到|I realized my mistake at once.|我立刻意识到了自己的错误。
+weekday|/ˈwiːkdeɪ/|n.|工作日|I get up early on weekdays.|我在工作日早起。
+daily|/ˈdeɪli/|adj.|每日的|Reading is part of my daily life.|阅读是我日常生活的一部分。
+recent|/ˈriːsnt/|adj.|最近的|In recent years, the town has changed a lot.|近年来这个小镇变化很大。
+square|/skweə/|n.|广场；正方形|We met at the square in front of the museum.|我们在博物馆前的广场见面。
+store|/stɔː/|n.|商店|The store sells school things.|这家商店卖学习用品。
+biscuit|/ˈbɪskɪt/|n.|饼干|She had a biscuit with her tea.|她就着茶吃了一块饼干。
+neck|/nek/|n.|脖子|He wears a scarf around his neck.|他脖子上围着一条围巾。
+tooth|/tuːθ/|n.|牙齿|Brush your teeth twice a day.|每天刷两次牙。
+brain|/breɪn/|n.|大脑|Reading is good for the brain.|阅读对大脑有益。
+disappoint|/ˌdɪsəˈpɔɪnt/|v.|使失望|I don't want to disappoint my parents.|我不想让父母失望。
+satisfy|/ˈsætɪsfaɪ/|v.|使满意|The answer did not satisfy the teacher.|这个回答没让老师满意。

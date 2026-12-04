@@ -1,0 +1,35 @@
+# 初中自研释义与例句 · 第 7 批（补齐最后 30 个释义卡：纠正高中义项 + 补例句）
+# 这一批原本继承自高中覆盖层，只带一个偏窄或偏冷僻的首义（如 device 取「方法」、character 取「文字」、
+# explore 取「搜索」、territory 写成「领上」），既不是初中该学的义项，也没有例句。
+# 这里按初中语境重写首义并补一句自研例句，使全包例句覆盖达到 1410/1410。
+# 格式：word|ipa|pos|释义|例句|译文
+device|/dɪˈvaɪs/|n.|装置；设备|This small device can measure the temperature of water.|这个小装置能测量水温。
+diet|/ˈdaɪət/|n.|日常饮食|A healthy diet includes fruit and vegetables.|健康的饮食包括水果和蔬菜。
+roast|/rəʊst/|v.|烤|My mother will roast a chicken for dinner.|妈妈晚饭要烤一只鸡。
+ambition|/æmˈbɪʃn/|n.|志向；抱负|Her ambition is to become a doctor.|她的志向是当一名医生。
+determine|/dɪˈtɜːmɪn/|v.|决定；下决心|He determined to practise English every day.|他下决心每天练英语。
+iron|/ˈaɪən/|n.|铁|The gate is made of iron.|这扇大门是铁做的。
+fold|/fəʊld/|v.|折叠|Please fold the paper in half.|请把纸对折。
+dust|/dʌst/|n.|灰尘|There is dust on the old books.|旧书上落了灰。
+technology|/tekˈnɒlədʒi/|n.|技术；科技|New technology makes our life easier.|新技术让我们的生活更方便。
+virtual|/ˈvɜːtʃuəl/|adj.|虚拟的|We took a virtual tour of the museum online.|我们在网上做了一次虚拟的博物馆参观。
+channel|/ˈtʃænl/|n.|频道|This TV channel shows English cartoons.|这个电视频道播放英语动画片。
+revision|/rɪˈvɪʒn/|n.|复习|I have a lot of revision before the exam.|考试前我有很多内容要复习。
+stream|/striːm/|n.|小溪|A small stream runs behind our school.|我们学校后面有一条小溪。
+remote|/rɪˈməʊt/|adj.|遥远的；偏远的|They live in a remote village in the mountains.|他们住在山里一个偏远的村庄。
+stir|/stɜː/|v.|搅拌|Stir the soup for two minutes.|把汤搅拌两分钟。
+advertise|/ˈædvətaɪz/|v.|做广告|The shop advertises its new toys on TV.|这家商店在电视上为它的新玩具做广告。
+atmosphere|/ˈætməsfɪə/|n.|气氛；大气|The atmosphere at the party was warm and happy.|聚会的气氛温暖而愉快。
+tuition|/tjuˈɪʃn/|n.|（小班）辅导|She gives maths tuition to primary school children.|她给小学生上数学辅导课。
+tutor|/ˈtjuːtə/|n.|辅导老师|My tutor helps me with my English writing.|我的辅导老师帮我练英语写作。
+reference|/ˈrefrəns/|n.|参考；查阅|You can use this dictionary for reference.|你可以把这本词典当作参考。
+character|/ˈkærəktə/|n.|角色；性格|The main character in the story is a brave girl.|故事的主角是个勇敢的女孩。
+poetry|/ˈpəʊətri/|n.|诗歌|He likes reading Chinese poetry.|他喜欢读中国诗歌。
+compose|/kəmˈpəʊz/|v.|作曲；创作|She composed a song for her mother.|她为妈妈创作了一首歌。
+album|/ˈælbəm/|n.|相册；专辑|Let's put these photos in the album.|我们把照片收进相册吧。
+explore|/ɪkˈsplɔː/|v.|探索；探险|We explored the forest on Sunday.|我们周日去森林里探险了。
+territory|/ˈterətri/|n.|领地；领域|The bird sings to mark its territory.|这只鸟鸣叫以标记自己的领地。
+conclude|/kənˈkluːd/|v.|得出结论；结束|We concluded that the plan would work.|我们得出结论：这个方案可行。
+belong|/bɪˈlɒŋ/|v.|属于|This bike belongs to my brother.|这辆自行车是我哥哥的。
+produce|/prəˈdjuːs/|v.|生产；制造|The factory produces cars for many countries.|这家工厂为许多国家生产汽车。
+monthly|/ˈmʌnθli/|adj.|每月的|Our class has a monthly meeting.|我们班每月开一次会。

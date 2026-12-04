@@ -1,0 +1,184 @@
+# 初中自研例句 · 第 9 批（八九年级例句升级）
+# 这批词原本继承小学包（外研版教材语境）或高中包的例句，多数是「The tree is green.」这类
+# 小学低段句子，或与初中义项不对齐（receive 释义「收到」却配了就医的句子、measure 释义「测量」
+# 却讲「采取措施」）。这里全部按初中义项与册次重写，句子长度控制在 8–14 词，
+# 尽量贴近该单元的教材主题（校园、旅行、健康、环保、文化等）。
+# 只补例句不改义项；义项本身也要改的 11 个词见 senses_08.txt。
+# 格式：word|例句|译文
+method|This method helps me remember new words faster.|这个方法帮我更快记住生词。
+mistake|I made two spelling mistakes in the test.|我在测验里犯了两个拼写错误。
+practise|She practises the piano for half an hour every evening.|她每天晚上练半小时钢琴。
+pass|Could you pass me the salt, please?|请把盐递给我好吗？
+fail|He failed to finish his homework on time.|他没能按时完成作业。
+shy|She is too shy to speak in front of the class.|她太害羞，不敢在全班面前发言。
+clever|It was clever of you to save the file twice.|你存了两份文件，真聪明。
+thin|He looks thin because he hardly eats breakfast.|他几乎不吃早饭，看起来很瘦。
+strong|You need strong arms to row a boat.|划船需要有力的手臂。
+pretty|The garden looks pretty with all these flowers.|有这些花，花园看起来很漂亮。
+trust|It takes years to build trust and one lie to lose it.|建立信任要几年，失去它只要一句谎话。
+respect|We should respect the old and care for the young.|我们应该尊老爱幼。
+argue|They argued about whose turn it was to clean the room.|他们为该谁打扫房间争吵起来。
+borrow|May I borrow your dictionary for a minute?|我可以借你的词典用一下吗？
+environment|Everyone can do something to protect the environment.|每个人都能为保护环境做点事。
+pollute|The factory must stop polluting the river.|那家工厂必须停止污染这条河。
+waste|Don't waste water when you wash your hands.|洗手时别浪费水。
+earth|The earth goes around the sun once a year.|地球一年绕太阳一圈。
+nature|We should learn to live in harmony with nature.|我们应学会与自然和谐相处。
+umbrella|Take an umbrella with you; it may rain this afternoon.|带把伞，今天下午可能下雨。
+raincoat|He wore a yellow raincoat on his way to school.|他上学路上穿着黄色雨衣。
+dry|Hang the clothes outside; the air is dry today.|把衣服晾外面，今天空气干燥。
+wet|My shoes got wet in the rain.|我的鞋被雨淋湿了。
+travel|They plan to travel around the country by train.|他们打算坐火车周游全国。
+guide|The guide told us the history of the old bridge.|导游给我们讲了那座古桥的历史。
+visit|We will visit the science museum next Friday.|下周五我们去参观科学博物馆。
+camera|He took photos of the birds with his new camera.|他用新相机拍鸟。
+photo|Look at this photo of our class trip.|看这张我们班春游的照片。
+driver|The bus driver waited until everyone got on.|公交司机等到所有人都上了车。
+exercise|Twenty minutes of exercise a day keeps you healthy.|每天锻炼二十分钟有益健康。
+race|She came second in the 800-metre race.|她在八百米赛跑中得了第二。
+cinema|We watched a new film at the cinema last night.|昨晚我们在电影院看了一部新片。
+actor|The actor learned all his lines in three days.|那位演员三天背下了所有台词。
+funny|His funny story made the whole class laugh.|他那个有趣的故事让全班都笑了。
+boring|The meeting was so boring that I nearly fell asleep.|会议太无聊，我差点睡着。
+concert|The school concert starts at seven in the hall.|学校音乐会七点在礼堂开始。
+piano|She has played the piano since she was six.|她六岁起就弹钢琴。
+guitar|He taught himself to play the guitar last summer.|去年夏天他自学了吉他。
+violin|The violin sounds soft and warm.|小提琴的声音柔和温暖。
+drum|He beat the drum to keep the rowers in time.|他敲鼓让桨手们保持节奏。
+paint|She painted the wall light blue.|她把墙刷成了浅蓝色。
+draw|He drew a map of the park for us.|他给我们画了一张公园地图。
+newspaper|My grandfather reads the newspaper after breakfast.|我爷爷早饭后看报纸。
+cover|Snow covered the whole playground last night.|昨晚雪覆盖了整个操场。
+print|The school printed a new timetable for each class.|学校给每个班印了新课程表。
+message|I left a message on his desk.|我在他桌上留了张纸条。
+email|Please send me an email before Friday.|请在周五前给我发封邮件。
+phone|My phone is dead, so I can't call you now.|我手机没电了，现在不能给你打电话。
+ring|The bell rings at eight and the first class begins.|铃在八点响，第一节课开始。
+invent|Who invented the bicycle?|谁发明了自行车？
+machine|This machine can cut paper into thin strips.|这台机器能把纸切成细条。
+robot|The robot can clean the floor by itself.|这个机器人能自己打扫地板。
+model|He built a model of the Great Wall out of paper.|他用纸做了一个长城模型。
+mountain|We climbed the mountain before sunrise.|我们在日出前爬上了山。
+island|Few people live on that small island.|那座小岛上住的人很少。
+serve|The waiter served us hot soup first.|服务员先给我们上了热汤。
+stress|Too much stress can make it hard to sleep.|压力太大会让人难以入睡。
+lifestyle|A healthy lifestyle means eating well and sleeping enough.|健康的生活方式意味着吃好睡足。
+confidence|Practice gave her the confidence to speak in public.|练习让她有勇气当众讲话。
+hope|I hope you can join us on Saturday.|我希望你周六能来。
+wish|I wish you success in the competition.|祝你在比赛中成功。
+proud|My parents were proud of my progress.|父母为我的进步感到自豪。
+competition|She won first prize in the writing competition.|她在写作比赛中获得一等奖。
+stage|The singers walked onto the stage one by one.|歌手们一个接一个走上舞台。
+poster|We put up a poster about saving water.|我们张贴了一张节约用水的海报。
+service|The hotel is famous for its good service.|这家酒店以服务好出名。
+helpful|Your advice was really helpful.|你的建议真的很有帮助。
+benefit|Regular exercise has many benefits for teenagers.|经常锻炼对青少年有很多好处。
+future|She wants to be an engineer in the future.|她将来想当工程师。
+goal|He scored the winning goal in the last minute.|他在最后一分钟攻入制胜球。
+decide|We decided to walk instead of taking the bus.|我们决定走路而不是坐公交。
+challenge|Learning to swim was a big challenge for me.|学游泳对我来说是个大挑战。
+opportunity|The trip is a good opportunity to practise English.|这次旅行是练英语的好机会。
+culture|Food is an important part of Chinese culture.|饮食是中国文化的重要部分。
+language|English is a language spoken in many countries.|英语是许多国家使用的语言。
+foreign|She is learning two foreign languages.|她在学两门外语。
+exchange|Our class had an exchange with a school in Canada.|我们班和加拿大一所学校进行了交流。
+receive|I received a letter from my pen friend yesterday.|昨天我收到笔友的一封信。
+praise|The teacher praised her for helping a new classmate.|老师表扬她帮助新同学。
+thank|I thanked him for carrying my bags.|我感谢他帮我提包。
+invitation|Thank you for your invitation to the party.|谢谢你邀请我参加聚会。
+resource|The library is a good resource for research.|图书馆是做研究的好资源。
+record|The teacher recorded our scores in a notebook.|老师把我们的分数记在笔记本上。
+discipline|Good discipline in class helps everyone learn.|课堂上守纪律有助于每个人学习。
+fair|It isn't fair to blame him for something he didn't do.|为他没做的事责怪他是不公平的。
+conflict|They solved the conflict by talking calmly.|他们通过平静交谈解决了冲突。
+compromise|After a long talk, both sides reached a compromise.|长谈之后双方达成了妥协。
+tolerate|I can't tolerate people who waste food.|我无法容忍浪费食物的人。
+meal|We had a simple meal of rice and vegetables.|我们吃了一顿简单的米饭蔬菜。
+damage|The storm did great damage to the crops.|暴风雨对庄稼造成很大损害。
+replace|We need to replace the old bulbs with LED ones.|我们需要把旧灯泡换成 LED 的。
+network|The school has a network of computers in every classroom.|学校每个教室都有联网的电脑。
+account|I keep my pocket money in a bank account.|我把零花钱存在银行账户里。
+secure|She secured a place on the school team.|她争取到了校队的一个名额。
+statement|Please write a short statement about what you saw.|请就你看到的写一份简短陈述。
+comment|The teacher made a comment on my essay.|老师对我的作文作了评论。
+evidence|There is no evidence that he took the book.|没有证据表明他拿了那本书。
+focus|The focus of the lesson was on listening skills.|这节课的重点是听力技巧。
+painting|This painting won a prize in the art show.|这幅画在美术展上获奖。
+collect|He collects bus tickets from different cities.|他收集不同城市的公交票。
+display|Our works are on display in the school hall.|我们的作品在学校礼堂展出。
+lantern|Children carry lanterns during the festival.|节日里孩子们提着灯笼。
+defeat|Our team defeated theirs by two goals.|我们队以两球战胜他们队。
+landscape|The landscape here changes with the seasons.|这里的风景随季节变化。
+countryside|Life in the countryside is quiet and slow.|乡下的生活安静而缓慢。
+hill|There is a small hill behind the village.|村后有一座小山。
+flower|She planted flowers along the garden path.|她沿花园小路种了花。
+grass|The children sat on the grass to read.|孩子们坐在草地上看书。
+tree|They planted trees on Tree Planting Day.|他们在植树节种了树。
+branch|A bird is singing on the branch.|一只鸟在树枝上唱歌。
+bloom|The roses bloom in May.|玫瑰在五月开花。
+purchase|He purchased a new bike with his savings.|他用积蓄买了一辆新自行车。
+quality|The quality of these shoes is worth the price.|这鞋的质量值这个价。
+brand|She always buys the same brand of milk.|她总是买同一品牌的牛奶。
+shift|My mother works the night shift at the hospital.|我妈妈在医院上夜班。
+promote|The activity aims to promote reading among students.|这项活动旨在推广学生阅读。
+position|Please put the chairs back in their original position.|请把椅子放回原位。
+income|The family's income comes mainly from farming.|这家人的收入主要来自种地。
+expense|Travel expenses for the trip are covered by the school.|这次旅行的路费由学校承担。
+value|Nothing has more value than health.|没有什么比健康更有价值。
+peace|People all over the world hope for peace.|全世界的人都希望和平。
+welfare|The school cares about the welfare of every student.|学校关心每个学生的福利。
+measure|Use a ruler to measure the length of the box.|用尺子量一下盒子的长度。
+symbol|The dove is a symbol of peace.|鸽子是和平的象征。
+inspire|Her speech inspired many students to volunteer.|她的演讲激励许多学生去做志愿者。
+elegant|She wore an elegant black dress to the concert.|她穿了一条优雅的黑裙去听音乐会。
+voice|He spoke in a low voice so nobody heard him.|他低声说话，没人听见。
+sound|The idea sounds good to me.|这主意我觉得不错。
+space|There is not enough space for another desk.|没有足够空间再放一张桌子。
+issue|Bullying is a serious issue in many schools.|欺凌在许多学校是个严重问题。
+motivate|A clear goal can motivate you to keep going.|清晰的目标能激励你坚持下去。
+spirit|Team spirit helped them win the match.|团队精神帮他们赢得比赛。
+will|I will call you as soon as I arrive.|我一到就给你打电话。
+speech|He gave a short speech at the opening ceremony.|他在开幕式上作了简短演讲。
+emphasis|Our teacher puts great emphasis on handwriting.|我们老师非常强调书写。
+claim|He claims that he can run a kilometre in three minutes.|他声称三分钟能跑一公里。
+contrast|The report contrasts city life with country life.|报告把城市生活和乡村生活作了对比。
+reflect|The lake reflects the mountains and the sky.|湖面映出群山和天空。
+postcard|She sent me a postcard from Hainan.|她从海南给我寄了张明信片。
+sacrifice|He sacrificed his weekend to help a friend.|他牺牲周末去帮朋友。
+glory|The team came home in glory after the final.|决赛后球队载誉而归。
+reduce|Turning off the lights can reduce waste.|关灯能减少浪费。
+condition|The old bike is still in good condition.|那辆旧自行车状况仍然很好。
+matter|What's the matter with your leg?|你的腿怎么了？
+problem|We must solve the problem of too much homework.|我们必须解决作业过多的问题。
+point|He pointed at the map and showed us the way.|他指着地图告诉我们怎么走。
+idea|Whose idea was it to go camping?|去露营是谁的主意？
+important|Sleep is as important as food for teenagers.|对青少年来说睡眠和食物一样重要。
+useful|This dictionary is useful for checking spelling.|这本词典查拼写很有用。
+wonderful|We had a wonderful time at the beach.|我们在海边玩得很开心。
+great|It's a great idea to start a reading club.|办个读书会是个好主意。
+special|Today is special because it's our last class.|今天很特别，因为是我们的最后一节课。
+happen|What happened to your bike?|你的自行车怎么了？
+believe|I believe he is telling the truth.|我相信他说的是实话。
+enjoy|I enjoy listening to music while doing housework.|我喜欢边做家务边听音乐。
+forget|Don't forget to lock the door.|别忘了锁门。
+remember|Remember to bring your ticket tomorrow.|记住明天带票。
+return|Please return the books before Friday.|请在周五前还书。
+solve|We solved the problem by working together.|我们一起解决了这个问题。
+worry|Don't worry about the test; you have prepared well.|别担心考试，你准备得很好。
+weekend|We often go hiking at the weekend.|我们周末常去远足。
+past|It's half past six; let's hurry.|六点半了，我们快点。
+capital|Beijing is the capital of China.|北京是中国的首都。
+tunnel|The train went through a long tunnel.|火车穿过一条长隧道。
+theatre|We saw a play at the theatre last month.|上个月我们在剧院看了一出戏。
+factory|My uncle works in a car factory.|我叔叔在一家汽车厂工作。
+hamburger|He ate a hamburger and drank some juice.|他吃了个汉堡，喝了点果汁。
+sandwich|She made a sandwich with egg and lettuce.|她做了一个鸡蛋生菜三明治。
+cake|We shared a big cake at the birthday party.|我们在生日会上分吃了一个大蛋糕。
+candy|Too much candy is bad for your teeth.|吃太多糖对牙齿不好。
+cheese|He likes bread with cheese for breakfast.|他早饭喜欢吃面包夹奶酪。
+wolf|Wolves usually hunt in groups.|狼通常成群捕猎。
+bear|We saw a bear and two monkeys in the zoo.|我们在动物园看到一头熊和两只猴子。
+fox|The fox ran away into the woods.|狐狸跑进了树林。
+shoulder|He carried the heavy bag on one shoulder.|他把重包扛在一个肩上。
+finger|She cut her finger while cooking.|她做饭时切到了手指。
+knee|He hurt his knee when he fell off the bike.|他从自行车上摔下来伤了膝盖。

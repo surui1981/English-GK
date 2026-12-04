@@ -1,0 +1,16 @@
+# 初中自研释义与例句 · 第 8 批（八九年级义项校正：纠正取自高中词库的窄义 / 冷僻义）
+# 这批词原本继承高中包的义项，释义与初中常用义不符（fitness 取「适合」、nutrition 取「滋养」、
+# resilience 取「弹性」、case 取「病例」、develop 取「开发资源」、reserve 取「储备」），
+# 或词性标注与实际用法错位。这里按初中语境重写首义，并补一句自研例句。
+# 格式：word|ipa|pos|释义|例句|译文
+fitness|/ˈfɪtnəs/|n.|健康；健身|Swimming every week is good for your fitness.|每周游泳对健康有好处。
+develop|/dɪˈveləp/|v.|发展；培养|Reading widely helps develop your writing skills.|广泛阅读有助于培养写作能力。
+routine|/ruːˈtiːn/|n.|常规；日常|Exercise is part of my daily routine.|锻炼是我日常的一部分。
+outline|/ˈaʊtlaɪn/|n.|提纲；轮廓|Write an outline before you start your report.|写报告前先列提纲。
+reserve|/rɪˈzɜːv/|v.|预订；保留|I'd like to reserve a table for four.|我想订一张四人桌。
+nutrition|/njuˈtrɪʃn/|n.|营养|Good nutrition helps children grow strong.|良好的营养帮助孩子长得强壮。
+injury|/ˈɪndʒəri/|n.|伤；受伤|He missed two games because of a knee injury.|他因膝盖受伤错过了两场比赛。
+resilience|/rɪˈzɪliəns/|n.|韧性；恢复力|Her resilience helped her get back to training after the injury.|她的韧性帮她受伤后重新投入训练。
+mind|/maɪnd/|n / v|头脑；介意|Would you mind closing the door?|你介意关一下门吗？
+impact|/ˈɪmpækt/|n.|影响；冲击|Noise has a bad impact on your hearing.|噪音对听力有不良影响。
+case|/keɪs/|n.|情况；案件|In that case, we should leave earlier.|那样的话，我们该早点出发。

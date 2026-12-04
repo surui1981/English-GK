@@ -1,0 +1,72 @@
+# 初中自研释义与例句 · 第 3 批
+# 格式：word|ipa|pos|释义|例句|译文
+repair|/rɪˈpeə/|v.|修理|He repaired my bike yesterday.|他昨天修好了我的自行车。
+fix|/fɪks/|v.|修理；固定|Can you fix the broken chair?|你能修好这把坏椅子吗？
+lend|/lend/|v.|借出|Could you lend me your pen?|你能把笔借给我吗？
+depend|/dɪˈpend/|v.|依靠|Children depend on their parents.|孩子依靠父母。
+rubbish|/ˈrʌbɪʃ/|n.|垃圾|Please put the rubbish in the bin.|请把垃圾放进桶里。
+planet|/ˈplænɪt/|n.|行星|The earth is a planet.|地球是一颗行星。
+temperature|/ˈtemprətʃə/|n.|温度|The temperature is thirty degrees today.|今天气温三十度。
+degree|/dɪˈɡriː/|n.|度；程度|Water boils at 100 degrees.|水在一百度沸腾。
+tour|/tʊə/|n.|参观；旅行|We went on a tour of the city.|我们游览了这座城市。
+passenger|/ˈpæsɪndʒə/|n.|乘客|The bus has forty passengers.|这辆公交车有四十名乘客。
+speed|/spiːd/|n.|速度|The car runs at high speed.|汽车高速行驶。
+licence|/ˈlaɪsns/|n.|执照|He got his driving licence last month.|他上个月拿到了驾照。
+brake|/breɪk/|n.|刹车|He put on the brakes suddenly.|他突然踩了刹车。
+sudden|/ˈsʌdn/|adj.|突然的|There was a sudden noise outside.|外面突然有一声巨响。
+director|/dəˈrektə/|n.|导演|The director is famous in China.|这位导演在中国很有名。
+screen|/skriːn/|n.|屏幕|Don't look at the screen too long.|不要长时间看屏幕。
+popular|/ˈpɒpjələ/|adj.|受欢迎的|This song is popular with students.|这首歌在学生中很受欢迎。
+magazine|/ˌmæɡəˈziːn/|n.|杂志|She reads a science magazine every month.|她每月读一本科学杂志。
+article|/ˈɑːtɪkl/|n.|文章|I read an article about pandas.|我读了一篇关于熊猫的文章。
+internet|/ˈɪntənet/|n.|互联网|We can find information on the internet.|我们可以在网上找信息。
+website|/ˈwebsaɪt/|n.|网站|The school website has the timetable.|学校网站上有课程表。
+online|/ˌɒnˈlaɪn/|adj.|在线的|I bought the book online.|我在网上买了这本书。
+program|/ˈprəʊɡræm/|n.|节目；程序|This TV program is about animals.|这个电视节目讲的是动物。
+search|/sɜːtʃ/|v.|搜索|I searched for the answer on the internet.|我在网上搜索答案。
+text|/tekst/|n.|文本；课文|Read the text and answer the questions.|读课文并回答问题。
+connect|/kəˈnekt/|v.|连接|Connect the computer to the printer.|把电脑连到打印机上。
+invention|/ɪnˈvenʃn/|n.|发明|Paper is a great Chinese invention.|纸是中国的伟大发明。
+create|/kriˈeɪt/|v.|创造|The students created a poster for the show.|学生们为演出做了一张海报。
+discover|/dɪˈskʌvə/|v.|发现|Scientists discovered a new planet.|科学家发现了一颗新行星。
+coast|/kəʊst/|n.|海岸|We walked along the coast.|我们沿着海岸散步。
+cliff|/klɪf/|n.|悬崖|Don't go near the cliff.|不要靠近悬崖。
+endangered|/ɪnˈdeɪndʒəd/|adj.|濒危的|Pandas were once endangered animals.|熊猫曾是濒危动物。
+poacher|/ˈpəʊtʃə/|n.|偷猎者|Poachers hunt elephants for ivory.|偷猎者为象牙猎杀大象。
+menu|/ˈmenjuː/|n.|菜单|May I see the menu, please?|可以给我看一下菜单吗？
+bake|/beɪk/|v.|烘烤|My mother bakes bread on Sundays.|我妈妈周日烤面包。
+relax|/rɪˈlæks/|v.|放松|Music helps me relax.|音乐帮我放松。
+fear|/fɪə/|n.|恐惧|He has a fear of dark places.|他害怕黑暗的地方。
+lonely|/ˈləʊnli/|adj.|孤独的|She felt lonely in the new school.|她在新学校感到孤独。
+notice|/ˈnəʊtɪs/|v.|注意到|Did you notice the new sign?|你注意到新标牌了吗？
+rehearsal|/rɪˈhɜːsl/|n.|排练|We have a rehearsal after school.|我们放学后有一次排练。
+community|/kəˈmjuːnəti/|n.|社区|Our community has a small library.|我们社区有一个小图书馆。
+public|/ˈpʌblɪk/|adj.|公共的|Don't talk loudly in public places.|不要在公共场所大声说话。
+job|/dʒɒb/|n.|工作|She found a job in a bank.|她在银行找到一份工作。
+engineer|/ˌendʒɪˈnɪə/|n.|工程师|His father is an engineer.|他父亲是工程师。
+scientist|/ˈsaɪəntɪst/|n.|科学家|The scientist studies plants.|这位科学家研究植物。
+manager|/ˈmænɪdʒə/|n.|经理|The manager answered the phone.|经理接了电话。
+secretary|/ˈsekrətri/|n.|秘书|The secretary typed the letter.|秘书打了这封信。
+interview|/ˈɪntəvjuː/|n.|面试；采访|He has a job interview tomorrow.|他明天有一场工作面试。
+achieve|/əˈtʃiːv/|v.|实现；达到|She worked hard to achieve her goal.|她努力实现自己的目标。
+imagine|/ɪˈmædʒɪn/|v.|想象|Imagine you are on the moon.|想象你在月球上。
+expect|/ɪkˈspekt/|v.|期待；预料|We expect to win the match.|我们期待赢得比赛。
+abroad|/əˈbrɔːd/|adv.|在国外|He will study abroad next year.|他明年将出国留学。
+international|/ˌɪntəˈnæʃnəl/|adj.|国际的|It is an international school.|这是一所国际学校。
+communicate|/kəˈmjuːnɪkeɪt/|v.|交流|We communicate with friends by email.|我们用电子邮件和朋友交流。
+manners|/ˈmænəz/|n.|礼貌；规矩|Good manners are important.|良好的礼貌很重要。
+excuse|/ɪkˈskjuːz/|v.|原谅|Excuse me, where is the library?|打扰一下，图书馆在哪里？
+chore|/tʃɔː/|n.|家务；杂事|Washing dishes is my chore.|洗碗是我的家务。
+laundry|/ˈlɔːndri/|n.|要洗的衣物|She does the laundry on Saturday.|她周六洗衣服。
+vacuum|/ˈvækjuəm/|v.|用吸尘器打扫|I vacuum the floor every week.|我每周用吸尘器打扫地板。
+scrub|/skrʌb/|v.|用力擦洗|He scrubbed the table clean.|他把桌子擦干净了。
+housekeeper|/ˈhaʊskiːpə/|n.|管家；保姆|The housekeeper keeps the rooms tidy.|保姆把房间收拾得很整洁。
+textbook|/ˈtekstbʊk/|n.|教科书|Open your textbook to page ten.|把课本翻到第十页。
+punish|/ˈpʌnɪʃ/|v.|惩罚|The teacher punished him for cheating.|老师因他作弊惩罚了他。
+growth|/ɡrəʊθ/|n.|成长；增长|Sunlight helps the growth of plants.|阳光有助于植物生长。
+decision|/dɪˈsɪʒn/|n.|决定|It was a difficult decision for me.|这对我来说是个艰难的决定。
+insult|/ɪnˈsʌlt/|v.|侮辱|Do not insult your classmates.|不要侮辱你的同学。
+complaint|/kəmˈpleɪnt/|n.|抱怨；投诉|He made a complaint about the noise.|他投诉了噪音问题。
+overweight|/ˌəʊvəˈweɪt/|adj.|超重的|Eating too much sugar makes you overweight.|吃太多糖会让你超重。
+fresh|/freʃ/|adj.|新鲜的|We bought fresh vegetables this morning.|我们今天早上买了新鲜蔬菜。
+safety|/ˈseɪfti/|n.|安全|Traffic safety is important for children.|交通安全对孩子很重要。

@@ -1,0 +1,145 @@
+# 初中例句补丁 · 九年级（只补例句，不改义项）
+# 格式：word|例句|译文
+justice|Everyone hopes for justice and fairness.|每个人都希望公正公平。
+vote|We will vote for the class monitor tomorrow.|我们明天投票选班长。
+emission|Cars are a big source of emissions.|汽车是排放的一大来源。
+carbon|Trees take in carbon and give out oxygen.|树吸收碳并释放氧气。
+solar|Our school uses solar energy for hot water.|我们学校用太阳能加热水。
+renewable|Wind is a clean and renewable energy.|风是清洁的可再生能源。
+greenhouse|Too many greenhouse gases warm the earth.|过多温室气体使地球变暖。
+fuel|The car is running out of fuel.|车快没油了。
+innovation|This phone is a good example of innovation.|这款手机是创新的好例子。
+experiment|We did an experiment in the science class.|我们在科学课上做了实验。
+theory|His theory explains how plants grow.|他的理论解释了植物如何生长。
+analysis|The analysis of the data took two days.|数据分析花了两天。
+calculate|Calculate the total cost of the trip.|计算旅行的总费用。
+accurate|Please give an accurate answer.|请给出准确的答案。
+intelligence|Reading develops children's intelligence.|阅读开发孩子的智力。
+artificial|The park has an artificial lake.|这个公园有一个人工湖。
+disease|The disease spread quickly in winter.|这种病在冬天传播很快。
+treatment|He is receiving treatment in hospital.|他正在医院接受治疗。
+surgery|My father had surgery last week.|我爸爸上周做了手术。
+vaccine|The vaccine protects children from the disease.|疫苗保护孩子不得这种病。
+symptom|A fever is a symptom of many illnesses.|发烧是许多疾病的症状。
+prevent|Wash your hands to prevent colds.|洗手可以预防感冒。
+mental|Exercise is good for mental health.|运动对心理健康有益。
+physical|Physical exercise keeps you strong.|体育锻炼让你强壮。
+graduate|She will graduate from middle school in June.|她六月将从中学毕业。
+scholarship|He won a scholarship to study abroad.|他获得了出国留学的奖学金。
+semester|The new semester begins in September.|新学期九月开始。
+lecture|We listened to a lecture about the ocean.|我们听了一场关于海洋的讲座。
+campus|Our campus is green and quiet.|我们的校园绿意盎然又安静。
+educate|Parents and teachers educate children together.|家长和老师共同教育孩子。
+profession|Teaching is a respected profession.|教师是受尊重的职业。
+qualify|She qualified as a nurse last year.|她去年取得了护士资格。
+resume|Send your resume to the company by email.|把简历用邮件发给公司。
+recommend|I recommend this book to all students.|我把这本书推荐给所有学生。
+retire|My grandfather retired at sixty.|我爷爷六十岁退休了。
+employ|The factory employs 200 workers.|这家工厂雇了两百名工人。
+literature|She studies Chinese literature at university.|她在大学学中国文学。
+fiction|This fiction tells a story about the sea.|这部小说讲的是一个关于大海的故事。
+narrator|The narrator is a young boy in the story.|故事里的叙述者是一个小男孩。
+creative|Children are naturally creative.|孩子们天生有创造力。
+beauty|We enjoyed the beauty of the mountains.|我们欣赏群山之美。
+style|I like her style of writing.|我喜欢她的写作风格。
+gallery|There is a new art gallery in town.|城里有一家新的美术馆。
+appreciate|I appreciate your help very much.|我非常感激你的帮助。
+talent|She has a talent for music.|她有音乐天赋。
+original|The original plan was too expensive.|最初的计划太贵了。
+rhythm|The song has a strong rhythm.|这首歌节奏感很强。
+chorus|The whole class sang the chorus together.|全班一起唱了副歌。
+tune|He whistled a happy tune.|他吹着欢快的曲调。
+clone|Scientists cloned a sheep many years ago.|多年前科学家克隆了一只羊。
+intelligent|Dolphins are intelligent animals.|海豚是聪明的动物。
+satellite|The satellite sends pictures of the earth.|卫星发送地球的照片。
+rocket|The rocket carried three people into space.|火箭把三个人送入太空。
+discovery|The discovery changed people's lives.|这项发现改变了人们的生活。
+poverty|Education helps people out of poverty.|教育帮助人们摆脱贫困。
+cooperation|The project was a success thanks to cooperation.|由于合作，项目成功了。
+sustainable|We need sustainable ways to use water.|我们需要可持续的用水方式。
+aid|The team brought aid to the flooded village.|队伍给受灾村庄带去了援助。
+fund|They set up a fund for poor students.|他们为贫困学生设立了基金。
+overseas|Many students go overseas to study.|很多学生出国留学。
+worldwide|The song became popular worldwide.|这首歌在全世界流行起来。
+emperor|The emperor lived in a big palace.|皇帝住在一座大宫殿里。
+dynasty|The bridge was built in the Tang Dynasty.|这座桥建于唐朝。
+legend|The legend has been told for centuries.|这个传说流传了几百年。
+historical|We visited a historical museum.|我们参观了一家历史博物馆。
+empire|The empire lasted for hundreds of years.|这个帝国延续了几百年。
+revolution|The industrial revolution changed the world.|工业革命改变了世界。
+ancestor|Our ancestors lived by the river.|我们的祖先住在河边。
+continent|Africa is the second largest continent.|非洲是第二大洲。
+region|This region is famous for its fruit.|这个地区以水果闻名。
+tropical|Bananas grow in tropical countries.|香蕉生长在热带国家。
+polar|Polar bears live in the polar areas.|北极熊生活在极地地区。
+equator|The equator divides the earth into two halves.|赤道把地球分成两半。
+altitude|The plane is flying at a high altitude.|飞机在高空飞行。
+border|They crossed the border by train.|他们坐火车过了边境。
+import|China imports a lot of oil.|中国进口大量石油。
+export|The country exports tea to many places.|这个国家向许多地方出口茶叶。
+vehicle|No vehicles are allowed on this road.|这条路上不许车辆通行。
+highway|The highway connects the two cities.|高速公路连接着两座城市。
+flight|Our flight leaves at ten in the morning.|我们的航班上午十点起飞。
+attitude|A positive attitude helps you learn.|积极的态度有助于学习。
+behaviour|His behaviour in class was very good.|他在课堂上的表现很好。
+identity|Your ID card shows your identity.|身份证显示你的身份。
+pronounce|How do you pronounce this word?|这个词怎么读？
+pronunciation|Her pronunciation is clear and correct.|她的发音清晰准确。
+fluent|He is fluent in English.|他英语说得很流利。
+vocabulary|Reading builds your vocabulary.|阅读扩大你的词汇量。
+accent|She speaks English with a British accent.|她说英语带英国口音。
+infer|We can infer his meaning from the text.|我们可以从文中推断他的意思。
+summarize|Please summarize the story in three sentences.|请用三句话概括这个故事。
+analyse|Let's analyse the cause of the problem.|我们来分析问题的原因。
+evaluate|The teacher will evaluate our projects.|老师将评价我们的项目。
+assume|Don't assume that he is wrong.|不要想当然地认为他错了。
+interpret|How do you interpret this sentence?|你怎么理解这句话？
+context|You can guess the word from the context.|你可以从上下文猜出这个词的意思。
+tourism|Tourism brings money to the town.|旅游业给小镇带来收入。
+cultural|We joined a cultural exchange programme.|我们参加了一个文化交流项目。
+local|We bought fruit from a local farmer.|我们从当地农民那里买了水果。
+package|A package arrived for you this morning.|今天早上有你的一个包裹。
+carnival|The carnival filled the streets with music.|狂欢节让街上充满音乐。
+persevere|If you persevere, you will improve.|只要坚持，你就会进步。
+determination|Her determination helped her win.|她的决心帮她赢了。
+endurance|Running a marathon needs endurance.|跑马拉松需要耐力。
+perseverance|Perseverance is more important than talent.|毅力比天赋更重要。
+campaign|They started a campaign to save water.|他们发起了节水运动。
+environmental|Environmental problems need everyone's help.|环境问题需要每个人的努力。
+responsible|We are responsible for our own choices.|我们要为自己的选择负责。
+conservation|Wildlife conservation is important.|野生动物保护很重要。
+perfect|Nobody is perfect.|没有人是完美的。
+decrease|The number of birds decreased last year.|去年鸟的数量减少了。
+complete|Please complete the form in English.|请用英语填完这张表。
+repeat|Could you repeat the question, please?|你能重复一下这个问题吗？
+midnight|He finished his homework before midnight.|他在午夜前做完了作业。
+dawn|We got up at dawn to watch the sunrise.|我们黎明起床看日出。
+dusk|The birds return to the trees at dusk.|鸟儿黄昏时回到树上。
+weekly|We have a weekly class meeting.|我们每周有一次班会。
+harbour|Many boats are in the harbour.|港口里有很多船。
+port|The city is a busy port.|这座城市是繁忙的港口。
+company|My mother works in a computer company.|我妈妈在一家电脑公司工作。
+mall|We met at the shopping mall.|我们在购物中心见面。
+pancake|My grandmother makes pancakes for breakfast.|我奶奶做薄煎饼当早餐。
+porridge|I have porridge and eggs for breakfast.|我早餐吃粥和鸡蛋。
+butter|She spread butter on the bread.|她在面包上抹了黄油。
+honey|Honey is sweet and good for health.|蜂蜜甜且对健康有益。
+deer|A deer ran across the road.|一只鹿跑过马路。
+frog|The frog jumped into the pond.|青蛙跳进了池塘。
+turtle|The turtle moved slowly on the sand.|乌龟在沙滩上慢慢爬。
+dolphin|Dolphins are friendly to people.|海豚对人很友好。
+whale|The whale is the largest animal in the sea.|鲸是海里最大的动物。
+shark|Sharks live in warm and cold seas.|鲨鱼生活在温暖和寒冷的海里。
+eagle|An eagle flew over the mountain.|一只鹰飞过山巅。
+tongue|The doctor asked me to put out my tongue.|医生让我伸出舌头。
+skin|Sunlight is bad for your skin.|阳光对皮肤有害。
+blood|The nurse took some blood from my arm.|护士从我手臂抽了点血。
+bone|Milk is good for your bones.|牛奶对骨骼有好处。
+admire|I admire her courage.|我钦佩她的勇气。
+annoy|The noise annoyed the neighbours.|噪音让邻居们恼火。
+bore|Long speeches bore the students.|长篇讲话让学生们厌烦。
+confuse|The two words often confuse learners.|这两个词常让学习者混淆。
+delight|The children were full of delight.|孩子们满心欢喜。
+embarrass|Don't embarrass him in front of others.|不要当众让他难堪。
+frighten|The loud noise frightened the dog.|巨响把狗吓到了。
+amaze|The magic show amazed everyone.|魔术表演让大家惊叹。

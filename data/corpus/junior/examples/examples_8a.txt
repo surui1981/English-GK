@@ -1,0 +1,116 @@
+# 初中例句补丁 · 八年级上（只补例句，不改义项）
+# 格式：word|例句|译文
+memory|He has a good memory for new words.|他记生词记得很牢。
+improve|Reading every day will improve your English.|每天阅读会提高你的英语。
+concentrate|It is hard to concentrate in a noisy room.|在吵闹的房间里很难集中注意力。
+award|She won an award for her painting.|她因这幅画得了奖。
+succeed|If you keep trying, you will succeed.|只要坚持尝试，你就会成功。
+effort|He made a great effort to finish the work.|他付出了很大努力完成这项工作。
+personality|My sister has a cheerful personality.|我姐姐性格开朗。
+humorous|Our English teacher is humorous.|我们的英语老师很幽默。
+appearance|Don't judge a person by his appearance.|不要以貌取人。
+slim|She keeps slim by swimming.|她靠游泳保持苗条。
+relationship|They have a good relationship with their neighbours.|他们和邻居关系很好。
+relative|My relatives came to visit us at Spring Festival.|春节时亲戚们来看我们。
+forgive|Please forgive me for being late.|请原谅我迟到了。
+apologize|You should apologize to her at once.|你应该马上向她道歉。
+responsibility|It is my responsibility to feed the dog.|喂狗是我的责任。
+manage|She manages a small shop near the school.|她经营着学校附近的一家小店。
+arrange|We arranged a trip for the weekend.|我们安排了周末的旅行。
+recycle|We recycle paper and bottles at school.|我们在学校回收纸张和瓶子。
+energy|Solar energy is clean and useful.|太阳能清洁又有用。
+climate|The climate here is warm and wet.|这里气候温暖潮湿。
+forecast|The weather forecast says it will rain tomorrow.|天气预报说明天要下雨。
+thunder|The thunder woke the baby up.|雷声把宝宝吵醒了。
+lightning|Lightning lit up the whole sky.|闪电照亮了整个天空。
+mild|The winter here is mild.|这里的冬天很温和。
+journey|The journey to the mountain took three hours.|去山里的路程花了三个小时。
+souvenir|I bought a small souvenir for my friend.|我给朋友买了一个小纪念品。
+pack|Remember to pack your clothes before the trip.|旅行前记得收拾衣物。
+luggage|Please put your luggage under the seat.|请把行李放在座位下面。
+accident|There was a traffic accident near the school.|学校附近发生了一起交通事故。
+injure|Two people were injured in the accident.|事故中有两人受伤。
+sign|The sign says "No parking".|牌子上写着“禁止停车”。
+escape|The bird escaped from the cage.|鸟从笼子里逃走了。
+coach|Our coach teaches us how to play basketball.|教练教我们打篮球。
+champion|He became the school swimming champion.|他成了校游泳冠军。
+medal|She won a gold medal in the race.|她在比赛中得了金牌。
+stretch|Stretch your arms before you run.|跑步前先伸展手臂。
+muscle|Swimming builds strong muscles.|游泳能练出强壮的肌肉。
+energetic|Children are usually energetic in the morning.|孩子们早上通常精力充沛。
+movie|We watched a funny movie last night.|我们昨晚看了一部有趣的电影。
+actress|The actress is popular with young people.|这位女演员很受年轻人欢迎。
+plot|The plot of the story is easy to follow.|这个故事情节很容易理解。
+band|My brother plays in a school band.|我哥哥在学校乐队演奏。
+instrument|The piano is my favourite instrument.|钢琴是我最喜欢的乐器。
+artist|The artist drew a picture of the old street.|这位画家画了一幅老街的画。
+novel|I am reading a novel about animals.|我在读一本关于动物的小说。
+author|The author wrote five books for children.|这位作者写了五本儿童读物。
+publish|The school publishes a newspaper every month.|学校每月出一份报纸。
+chapter|Read the first chapter before class.|上课前读第一章。
+summary|Write a short summary of the passage.|写一段这篇短文的摘要。
+software|This software helps you learn new words.|这款软件帮你学新词。
+digital|We live in a digital age.|我们生活在数字时代。
+click|Click the button to start the lesson.|点击按钮开始上课。
+mobile|Please turn off your mobile phone in class.|上课时请关掉手机。
+contact|You can contact me by email.|你可以用电子邮件联系我。
+signal|The phone has no signal in the mountains.|山里手机没有信号。
+battery|My phone battery is almost dead.|我的手机快没电了。
+download|I downloaded a map before the trip.|旅行前我下载了一张地图。
+design|She designed a poster for the show.|她为演出设计了一张海报。
+valley|The village lies in a green valley.|村庄坐落在一个绿色的山谷里。
+desert|Few plants grow in the desert.|沙漠里很少有植物生长。
+ocean|The ocean covers most of the earth.|海洋覆盖了地球的大部分。
+volcano|The volcano has not erupted for years.|这座火山多年没有喷发。
+cave|They found old paintings in the cave.|他们在山洞里发现了古老的画。
+plain|Cows are eating grass on the plain.|牛在平原上吃草。
+wild|Wild animals need a safe home.|野生动物需要安全的家园。
+species|Many species are in danger today.|如今很多物种处于危险中。
+hunt|Some animals hunt at night.|有些动物在夜间捕食。
+habitat|The forest is the panda's habitat.|森林是熊猫的栖息地。
+survive|Camels can survive without water for days.|骆驼能几天不喝水而存活。
+extinct|Dinosaurs became extinct long ago.|恐龙很久以前就灭绝了。
+wildlife|We should protect wildlife in our city.|我们应该保护城市里的野生动物。
+snack|I had a snack after school.|放学后我吃了点零食。
+dessert|We had ice cream for dessert.|我们吃冰淇淋当甜点。
+flavour|This soup has a strong flavour.|这汤味道很浓。
+tasty|The noodles were hot and tasty.|面条又热又好吃。
+hunger|He felt hunger after the long walk.|走了很久后他感到饥饿。
+balance|Try to keep a balance between work and rest.|尽量保持工作与休息的平衡。
+regular|Regular exercise keeps you healthy.|规律锻炼让你保持健康。
+harmful|Smoking is harmful to your health.|吸烟对健康有害。
+addict|He is a computer game addict.|他是个电脑游戏迷。
+quit|She wants to quit eating junk food.|她想戒掉垃圾食品。
+active|My grandfather is still active at eighty.|我爷爷八十岁还很活跃。
+emotion|Music can express different emotions.|音乐能表达不同的情感。
+mood|Good weather puts me in a good mood.|好天气让我心情好。
+courage|It takes courage to speak in public.|当众讲话需要勇气。
+comfort|Her kind words gave me comfort.|她亲切的话给了我安慰。
+ceremony|The opening ceremony starts at nine.|开幕式九点开始。
+performance|Our class gave a great performance.|我们班表演得很棒。
+audience|The audience clapped for a long time.|观众鼓掌了很久。
+announce|The teacher announced the exam date.|老师宣布了考试日期。
+organize|We organized a book sale for charity.|我们为慈善组织了一次图书义卖。
+volunteer|She works as a volunteer in the library.|她在图书馆做志愿者。
+charity|The money will go to a children's charity.|这笔钱将捐给儿童慈善机构。
+donate|Many students donated books to the school.|许多学生给学校捐了书。
+kindness|Thank you for your kindness.|谢谢你的好意。
+generous|He is generous with his time.|他很乐于付出时间。
+career|She wants a career in medicine.|她想从事医学工作。
+lawyer|My uncle is a lawyer.|我叔叔是律师。
+journalist|The journalist asked many questions.|记者问了很多问题。
+salary|He earns a good salary in the city.|他在城里薪水不错。
+translate|Can you translate this sentence into Chinese?|你能把这句话翻译成中文吗？
+gesture|He made a gesture to ask us to be quiet.|他做了个手势让我们安静。
+global|Climate change is a global problem.|气候变化是全球性问题。
+greet|She greeted us with a smile.|她微笑着向我们问好。
+bow|They bowed to each other in greeting.|他们互相鞠躬问好。
+behave|The children behaved well at the party.|孩子们在聚会上表现很好。
+sincerely|I sincerely hope you get well soon.|我真心希望你早日康复。
+mop|He mopped the kitchen floor after dinner.|晚饭后他把厨房地板拖了。
+broom|The broom is behind the door.|扫把在门后。
+material|The dress is made of soft material.|这条裙子是用柔软的面料做的。
+chart|The chart shows our reading time.|图表显示了我们的阅读时间。
+graph|Draw a graph of the temperature change.|画一张温度变化图。
+data|The data show that more students read now.|数据显示现在更多学生阅读。
+diagram|The diagram shows how the machine works.|这张图说明机器如何工作。

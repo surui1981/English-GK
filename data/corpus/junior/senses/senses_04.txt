@@ -1,0 +1,72 @@
+# 初中自研释义与例句 · 第 4 批
+# 格式：word|ipa|pos|释义|例句|译文
+addiction|/əˈdɪkʃn/|n.|上瘾|Too much gaming can lead to addiction.|玩太多游戏会导致上瘾。
+rapid|/ˈræpɪd/|adj.|迅速的|The city has seen rapid changes.|这座城市发生了迅速的变化。
+password|/ˈpɑːswɜːd/|n.|密码|Never tell others your password.|不要把密码告诉别人。
+upload|/ˌʌpˈləʊd/|v.|上传|She uploaded the photos to the website.|她把照片上传到了网站。
+backup|/ˈbækʌp/|n.|备份|Keep a backup of your homework on the computer.|在电脑上给作业留个备份。
+fact|/fækt/|n.|事实|We should base our ideas on facts.|我们应该以事实为依据。
+truth|/truːθ/|n.|真相|Tell me the truth, please.|请告诉我真相。
+agreement|/əˈɡriːmənt/|n.|同意；协议|They reached an agreement after the talk.|谈话后他们达成了协议。
+timetable|/ˈtaɪmteɪbl/|n.|时间表；课程表|The new timetable starts on Monday.|新的课程表周一开始执行。
+memorize|/ˈmeməraɪz/|v.|记住|It is hard to memorize so many words.|记住这么多单词很难。
+general|/ˈdʒenrəl/|adj.|总的；普通的|In general, the students did well.|总的来说，学生们表现不错。
+treasure|/ˈtreʒə/|n.|珍宝|The museum keeps many treasures.|博物馆收藏着许多珍宝。
+modern|/ˈmɒdn/|adj.|现代的|This is a modern building.|这是一座现代建筑。
+embroidery|/ɪmˈbrɔɪdəri/|n.|刺绣|Suzhou embroidery is famous around the world.|苏绣闻名世界。
+pottery|/ˈpɒtəri/|n.|陶器|He made a cup in the pottery class.|他在陶艺课上做了一个杯子。
+inherit|/ɪnˈherɪt/|v.|继承|She inherited the skill from her grandmother.|她从奶奶那里继承了这门手艺。
+referee|/ˌrefəˈriː/|n.|裁判|The referee blew the whistle.|裁判吹响了哨子。
+crowded|/ˈkraʊdɪd/|adj.|拥挤的|The bus is crowded in the morning.|早上的公交车很拥挤。
+noisy|/ˈnɔɪzi/|adj.|吵闹的|The street is noisy at night.|这条街晚上很吵。
+barn|/bɑːn/|n.|谷仓|The farmer keeps hay in the barn.|农民把干草存放在谷仓里。
+ecosystem|/ˈiːkəʊsɪstəm/|n.|生态系统|A forest is a large ecosystem.|森林是一个很大的生态系统。
+predator|/ˈpredətə/|n.|捕食者|The tiger is a strong predator.|老虎是强壮的捕食者。
+prey|/preɪ/|n.|猎物|The bird hunts small prey.|这只鸟捕食小猎物。
+breed|/briːd/|v.|繁殖|These birds breed in spring.|这些鸟在春天繁殖。
+migrate|/maɪˈɡreɪt/|v.|迁徙|Some birds migrate south in winter.|有些鸟冬天飞往南方。
+coexist|/ˌkəʊɪɡˈzɪst/|v.|共存|People and animals should coexist.|人与动物应当共存。
+sunshine|/ˈsʌnʃaɪn/|n.|阳光|The room is full of sunshine.|房间里满是阳光。
+peel|/piːl/|v.|削皮|Peel the potatoes before cooking.|做饭前先把土豆削皮。
+container|/kənˈteɪnə/|n.|容器|Put the rice in a container.|把米装进容器里。
+afford|/əˈfɔːd/|v.|负担得起|We cannot afford a new car this year.|今年我们买不起新车。
+boss|/bɒs/|n.|老板|The boss asked us to work harder.|老板要求我们更努力地工作。
+overtime|/ˈəʊvətaɪm/|n.|加班|He works overtime twice a week.|他每周加班两次。
+experience|/ɪkˈspɪəriəns/|n.|经验；经历|She has five years of teaching experience.|她有五年教学经验。
+savings|/ˈseɪvɪŋz/|n.|存款|He used his savings to buy a bike.|他用存款买了一辆自行车。
+invest|/ɪnˈvest/|v.|投资|They invested money in the factory.|他们把钱投资到工厂。
+wealth|/welθ/|n.|财富|Health is more important than wealth.|健康比财富更重要。
+poor|/pɔː/|adj.|贫穷的；差的|The family is poor but happy.|这家人虽然贫穷但很快乐。
+rich|/rɪtʃ/|adj.|富有的；丰富的|The country is rich in oil.|这个国家石油资源丰富。
+cheerful|/ˈtʃɪəfl/|adj.|快活的|She is always cheerful and smiling.|她总是快快乐乐地笑着。
+satisfied|/ˈsætɪsfaɪd/|adj.|满意的|The teacher was satisfied with my answer.|老师对我的回答很满意。
+jealous|/ˈdʒeləs/|adj.|嫉妒的|He was jealous of his brother's prize.|他嫉妒哥哥的奖品。
+relieved|/rɪˈliːvd/|adj.|宽慰的|I felt relieved after the exam.|考完试我松了一口气。
+society|/səˈsaɪəti/|n.|社会|Everyone is part of society.|每个人都是社会的一部分。
+citizen|/ˈsɪtɪzn/|n.|公民|Every citizen has rights and duties.|每个公民都有权利和义务。
+government|/ˈɡʌvənmənt/|n.|政府|The government built a new road.|政府修了一条新路。
+law|/lɔː/|n.|法律|We must obey the law.|我们必须遵守法律。
+equality|/iˈkwɒləti/|n.|平等|Equality is important in a class.|在一个班级里平等很重要。
+war|/wɔː/|n.|战争|The war lasted four years.|这场战争持续了四年。
+sustainability|/səˌsteɪnəˈbɪləti/|n.|可持续性|Sustainability is a topic in our science class.|可持续性是我们科学课上的一个话题。
+conserve|/kənˈsɜːv/|v.|节约；保护|We should conserve water in summer.|夏天我们应该节约用水。
+warming|/ˈwɔːmɪŋ/|n.|变暖|Global warming changes the weather.|全球变暖改变着天气。
+research|/rɪˈsɜːtʃ/|n.|研究|His research is about clean energy.|他的研究是关于清洁能源的。
+diagnosis|/ˌdaɪəɡˈnəʊsɪs/|n.|诊断|The doctor made a quick diagnosis.|医生很快做出了诊断。
+therapy|/ˈθerəpi/|n.|治疗|He needs therapy for his back.|他的背需要治疗。
+education|/ˌedʒuˈkeɪʃn/|n.|教育|Education changes people's lives.|教育改变人们的生活。
+training|/ˈtreɪnɪŋ/|n.|训练|The team has training every Tuesday.|球队每周二训练。
+internship|/ˈɪntɜːnʃɪp/|n.|实习|She is doing an internship at a hospital.|她正在医院实习。
+promotion|/prəˈməʊʃn/|n.|晋升；促销|He got a promotion last month.|他上个月升职了。
+imaginary|/ɪˈmædʒɪnəri/|adj.|想象中的|The story is about an imaginary world.|这个故事讲的是一个想象中的世界。
+masterpiece|/ˈmɑːstəpiːs/|n.|杰作|This painting is a masterpiece.|这幅画是一件杰作。
+exhibit|/ɪɡˈzɪbɪt/|v.|展出|The museum exhibits old coins.|博物馆展出古钱币。
+melody|/ˈmelədi/|n.|旋律|The melody is easy to remember.|这个旋律很容易记住。
+lyric|/ˈlɪrɪk/|n.|歌词|I like the lyrics of this song.|我喜欢这首歌的歌词。
+applause|/əˈplɔːz/|n.|掌声|The hall was full of applause.|礼堂里响起一片掌声。
+spotlight|/ˈspɒtlaɪt/|n.|聚光灯|She stood in the spotlight.|她站在聚光灯下。
+beat|/biːt/|n.|节拍|The song has a strong beat.|这首歌节拍很强。
+algorithm|/ˈælɡərɪðəm/|n.|算法|The app uses an algorithm to pick words.|这个应用用一种算法来选词。
+wireless|/ˈwaɪələs/|adj.|无线的|The school has wireless internet.|学校有无线网络。
+development|/dɪˈveləpmənt/|n.|发展|The development of the town is fast.|这个小镇发展很快。
+developing|/dɪˈveləpɪŋ/|adj.|发展中的|China is a developing country.|中国是一个发展中国家。

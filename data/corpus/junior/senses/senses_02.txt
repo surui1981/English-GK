@@ -1,0 +1,72 @@
+# 初中自研释义与例句 · 第 2 批
+# 格式：word|ipa|pos|释义|例句|译文
+forest|/ˈfɒrɪst/|n.|森林|Many animals live in the forest.|很多动物生活在森林里。
+wind|/wɪnd/|n.|风|The wind is strong today.|今天风很大。
+storm|/stɔːm/|n.|暴风雨|A storm broke the trees in the garden.|一场暴风雨吹断了花园里的树。
+fog|/fɒɡ/|n.|雾|Thick fog covered the road this morning.|今天早上浓雾笼罩着道路。
+leaf|/liːf/|n.|树叶|A yellow leaf fell on my book.|一片黄叶落在我的书上。
+scarf|/skɑːf/|n.|围巾|She wears a red scarf in winter.|她冬天戴一条红围巾。
+fit|/fɪt/|v.|适合；合身|This coat fits me well.|这件外套我穿着很合身。
+market|/ˈmɑːkɪt/|n.|市场|My mother buys fish at the market.|我妈妈在市场买鱼。
+bill|/bɪl/|n.|账单|The waiter brought us the bill.|服务员给我们送来了账单。
+basket|/ˈbɑːskɪt/|n.|篮子|He put the apples in a basket.|他把苹果放在篮子里。
+choose|/tʃuːz/|v.|选择|You can choose one book from the shelf.|你可以从书架上选一本书。
+double|/ˈdʌbl/|adj.|双倍的|The price is double what it was last year.|价格是去年的两倍。
+single|/ˈsɪŋɡl/|adj.|单个的|I did not say a single word.|我一个字也没说。
+several|/ˈsevrəl/|adj.|几个|Several students were late today.|今天有几个学生迟到了。
+few|/fjuː/|adj.|很少的|Few people know the answer.|很少有人知道答案。
+page|/peɪdʒ/|n.|页|Turn to page twenty, please.|请翻到第二十页。
+diary|/ˈdaɪəri/|n.|日记|She keeps a diary in English.|她用英语记日记。
+yard|/jɑːd/|n.|院子|The children play in the yard after school.|放学后孩子们在院子里玩。
+balcony|/ˈbælkəni/|n.|阳台|There are flowers on the balcony.|阳台上有很多花。
+celebrate|/ˈselɪbreɪt/|v.|庆祝|We celebrate the Mid-Autumn Festival with mooncakes.|我们吃月饼庆祝中秋节。
+gift|/ɡɪft/|n.|礼物|I bought a gift for my mother.|我给妈妈买了一件礼物。
+invite|/ɪnˈvaɪt/|v.|邀请|She invited me to her birthday party.|她邀请我参加她的生日聚会。
+guest|/ɡest/|n.|客人|We had three guests for dinner.|我们有三位客人来吃晚饭。
+continue|/kənˈtɪnjuː/|v.|继续|He continued reading after lunch.|午饭后他继续读书。
+until|/ənˈtɪl/|prep.|直到|I waited until the rain stopped.|我一直等到雨停。
+since|/sɪns/|conj.|自从|She has lived here since 2020.|她自 2020 年起就住在这里。
+similar|/ˈsɪmələ/|adj.|相似的|Our ideas are similar.|我们的想法相似。
+worse|/wɜːs/|adj.|更差的|The weather is worse than yesterday.|天气比昨天更糟。
+worst|/wɜːst/|adj.|最差的|This is the worst film I have seen.|这是我看过最差的电影。
+choice|/tʃɔɪs/|n.|选择|You made a good choice.|你做了个好选择。
+reason|/ˈriːzn/|n.|原因|Tell me the reason for your absence.|告诉我你缺席的原因。
+purpose|/ˈpɜːpəs/|n.|目的|What is the purpose of your visit?|你这次来访的目的是什么？
+however|/haʊˈevə/|adv.|然而|It was raining; however, we went out.|当时在下雨，但我们还是出门了。
+although|/ɔːlˈðəʊ/|conj.|虽然|Although he is young, he knows a lot.|虽然他年纪小，却懂很多。
+instead|/ɪnˈsted/|adv.|代替；反而|We did not go out; we stayed at home instead.|我们没出去，而是待在家里。
+unless|/ənˈles/|conj.|除非|You will be late unless you hurry.|除非你快点，否则会迟到。
+suggest|/səˈdʒest/|v.|建议|I suggest taking the early bus.|我建议坐早班车。
+advise|/ədˈvaɪz/|v.|劝告；建议|The doctor advised him to rest.|医生建议他休息。
+accept|/əkˈsept/|v.|接受|She accepted my invitation.|她接受了我的邀请。
+refuse|/rɪˈfjuːz/|v.|拒绝|He refused to answer the question.|他拒绝回答这个问题。
+promise|/ˈprɒmɪs/|v.|承诺|I promise to be back before nine.|我保证九点前回来。
+explain|/ɪkˈspleɪn/|v.|解释|Can you explain this word to me?|你能给我解释这个词吗？
+describe|/dɪˈskraɪb/|v.|描述|Please describe what you saw.|请描述你看到的情景。
+discuss|/dɪˈskʌs/|v.|讨论|We discussed the problem in groups.|我们分组讨论了这个问题。
+protect|/prəˈtekt/|v.|保护|We should protect wild animals.|我们应该保护野生动物。
+save|/seɪv/|v.|救；节省|The doctor saved the boy's life.|医生救了那个男孩的命。
+review|/rɪˈvjuː/|v.|复习|I review my notes every evening.|我每天晚上复习笔记。
+progress|/ˈprəʊɡres/|n.|进步|You have made great progress in English.|你的英语有了很大进步。
+correct|/kəˈrekt/|adj.|正确的|Your answer is correct.|你的答案是对的。
+habit|/ˈhæbɪt/|n.|习惯|Reading before bed is a good habit.|睡前阅读是个好习惯。
+score|/skɔː/|n.|分数|He got a high score in the test.|他在测验中得了高分。
+grade|/ɡreɪd/|n.|年级；成绩|My sister is in Grade Seven.|我妹妹上七年级。
+mark|/mɑːk/|n.|分数；记号|The teacher put a mark on my paper.|老师在我卷子上做了个记号。
+prize|/praɪz/|n.|奖品|She won first prize in the singing competition.|她在歌唱比赛中获得一等奖。
+knowledge|/ˈnɒlɪdʒ/|n.|知识|Books give us knowledge.|书本给我们知识。
+honest|/ˈɒnɪst/|adj.|诚实的|An honest boy never tells lies.|诚实的孩子从不说谎。
+brave|/breɪv/|adj.|勇敢的|The brave girl saved a cat.|那个勇敢的女孩救了一只猫。
+polite|/pəˈlaɪt/|adj.|有礼貌的|It is polite to say thank you.|说谢谢是有礼貌的。
+friendly|/ˈfrendli/|adj.|友好的|Our new neighbour is very friendly.|我们的新邻居很友好。
+serious|/ˈsɪəriəs/|adj.|严肃的；严重的|The accident was serious.|这起事故很严重。
+height|/haɪt/|n.|身高；高度|What is the height of the wall?|这堵墙有多高？
+weight|/weɪt/|n.|体重；重量|His weight is fifty kilos.|他体重五十公斤。
+weak|/wiːk/|adj.|虚弱的|He felt weak after the illness.|病后他感觉虚弱。
+handsome|/ˈhænsəm/|adj.|英俊的|Her brother is a handsome young man.|她哥哥是个英俊的年轻人。
+ugly|/ˈʌɡli/|adj.|丑陋的|The old building looks ugly.|那座旧楼看起来很丑。
+understand|/ˌʌndəˈstænd/|v.|理解|I understand the question now.|我现在明白这个问题了。
+quarrel|/ˈkwɒrəl/|v.|争吵|They quarrelled about the money.|他们为钱吵了一架。
+silence|/ˈsaɪləns/|n.|沉默|There was a long silence in the room.|房间里沉默了很长时间。
+prepare|/prɪˈpeə/|v.|准备|We are preparing for the exam.|我们正在为考试做准备。
+provide|/prəˈvaɪd/|v.|提供|The school provides free lunch.|学校提供免费午餐。

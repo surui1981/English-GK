@@ -1,0 +1,67 @@
+# 初中自研例句 · 第 10 批（七年级下短句升级）
+# 这批词继承小学包的例句，句式集中在「The potato is brown.」「The jacket is blue.」这类
+# 「The + 名词 + is + 颜色」模板，62 条里有十几条同构，既练不到词的用法，也读不出语境。
+# 七年级上是入学段，短句合适，保留；七年级下按初一学生水平重写成本单元主题内的完整句。
+# 格式：word|例句|译文
+rest|You look tired; let's take a short rest.|你看起来累了，我们休息一下。
+night|It rained heavily during the night.|夜里下了一场大雨。
+train|The train to Beijing leaves at nine in the morning.|去北京的火车上午九点开。
+road|Look both ways before you cross the road.|过马路前先看两边。
+turn|Turn left at the second corner.|在第二个路口左转。
+straight|Go straight along this street and you'll see the bank.|沿这条街直走就能看到银行。
+cross|Be careful when you cross the busy street.|过这条繁忙的街时要小心。
+close|Please close the windows before you leave the classroom.|离开教室前请关窗。
+address|Write your name and address on the envelope.|在信封上写下你的名字和地址。
+try|Try again, and you may get the right answer.|再试一次，你可能就答对了。
+easy|The first question was easy, but the last one was hard.|第一题容易，最后一题难。
+difficult|It is difficult to learn a new language well.|把一门新语言学好很难。
+stop|The bus stopped in front of the school gate.|公交车停在校门口。
+wait|We waited twenty minutes for the bus.|我们等公交等了二十分钟。
+quiet|The library is a quiet place to read.|图书馆是个安静的读书地方。
+wash|Remember to wash your hands before dinner.|记得饭前洗手。
+cook|My father cooks dinner for us on Sundays.|我爸爸周日给我们做饭。
+tidy|She tidies her desk every Friday afternoon.|她每周五下午整理书桌。
+dirty|Your shoes are dirty after the football match.|足球赛后你的鞋很脏。
+join|More than thirty students joined the music club.|三十多名学生参加了音乐社。
+feel|I feel much better after a good sleep.|睡了个好觉，我感觉好多了。
+sad|She felt sad when her best friend moved away.|最好的朋友搬走时她很难过。
+excited|The children were excited about the school trip.|孩子们对学校旅行很兴奋。
+healthy|Eating vegetables every day keeps you healthy.|每天吃蔬菜让你保持健康。
+ill|He was ill last week and missed three classes.|他上周生病缺了三节课。
+nurse|The nurse took my temperature and smiled at me.|护士给我量了体温，还对我笑了笑。
+medicine|Take this medicine twice a day after meals.|这药一天两次，饭后服。
+hurt|My knee hurts when I run.|我跑步时膝盖疼。
+headache|I had a bad headache and went to bed early.|我头痛得厉害，早早就睡了。
+breathe|Breathe slowly and you will feel calmer.|慢慢呼吸，你会感觉更平静。
+dish|This dish tastes better with a little salt.|这道菜加点盐味道更好。
+soup|The soup is too hot to drink now.|这汤太烫，现在喝不了。
+tomato|She cut two tomatoes into the salad.|她切了两个西红柿放进沙拉。
+potato|We grow potatoes in the garden behind our house.|我们在屋后的菜园种土豆。
+carrot|Rabbits love carrots and green leaves.|兔子喜欢胡萝卜和绿叶。
+orange|He peeled an orange and shared it with me.|他剥了个橙子和我分着吃。
+pear|These pears are sweet and full of juice.|这些梨又甜又多汁。
+insect|Some insects help flowers grow.|有些昆虫帮助花生长。
+snake|The snake moved quietly through the grass.|蛇悄悄地在草丛里移动。
+sheep|A farmer keeps sheep on the hill.|农夫在山上养羊。
+duck|The ducks swim across the pond every morning.|鸭子每天早上游过池塘。
+chicken|We had chicken and rice for lunch.|我们午饭吃了鸡肉和米饭。
+river|A long river runs through the city.|一条长河穿过这座城市。
+snow|The snow covered the roofs and the trees.|雪覆盖了屋顶和树木。
+sun|The sun came out after the rain.|雨后太阳出来了。
+sky|The sky turned dark before the storm.|暴风雨前天空变暗了。
+autumn|The leaves turn yellow and red in autumn.|秋天树叶变黄变红。
+jacket|He put on a jacket because it was cold.|天冷，他穿上了夹克。
+sweater|She knitted a warm sweater for her brother.|她给弟弟织了件暖和的毛衣。
+trousers|These trousers are too long for me.|这条裤子对我来说太长了。
+cap|He wore a red cap to keep off the sun.|他戴了顶红帽子遮阳。
+change|We had to change our plan because of the rain.|因为下雨我们不得不改变计划。
+enough|We don't have enough chairs for everyone.|我们没足够的椅子给每个人。
+physics|Physics helps us understand how things move.|物理帮我们理解物体如何运动。
+topic|Today's topic is how to save water.|今天的话题是如何节约用水。
+after|We played basketball after class.|我们下课后打篮球。
+nearly|It is nearly seven; we must leave now.|快七点了，我们得走了。
+too|She likes music, and she likes sports, too.|她喜欢音乐，也喜欢运动。
+different|The two brothers have very different hobbies.|兄弟俩的爱好很不同。
+similar|Our answers are similar but not the same.|我们的答案相似但不相同。
+accept|He accepted my invitation to the party.|他接受了我参加聚会的邀请。
+catch|Catch the ball and throw it back to me.|接住球再扔回给我。

@@ -1,0 +1,53 @@
+# 初中自研释义与例句 · 第 6 批（七年级校正：补例句 + 纠正与主题不符的继承义项）
+# 格式：word|ipa|pos|释义|例句|译文
+canteen|/kænˈtiːn/|n.|食堂|We have lunch in the school canteen.|我们在学校食堂吃午饭。
+board|/bɔːd/|n.|黑板|The teacher wrote the new words on the board.|老师把生词写在黑板上。
+lamp|/læmp/|n.|台灯|There is a lamp on my desk.|我书桌上有一盏台灯。
+mirror|/ˈmɪrə/|n.|镜子|She looked at herself in the mirror.|她照了照镜子。
+customer|/ˈkʌstəmə/|n.|顾客|The shop has many customers at weekends.|周末这家店有很多顾客。
+March|/mɑːtʃ/|n.|三月|Our school trip is in March.|我们的学校旅行在三月。
+billion|/ˈbɪljən/|num.|十亿|The company spent a billion yuan on the project.|公司在这个项目上花了十亿元。
+total|/ˈtəʊtl/|adj.|总的|The total price is fifty yuan.|总价是五十元。
+quantity|/ˈkwɒntəti/|n.|数量|A large quantity of water was wasted.|大量的水被浪费了。
+amount|/əˈmaʊnt/|n.|数量；金额|He spent a large amount of money on books.|他花了很多钱买书。
+subway|/ˈsʌbweɪ/|n.|地铁|I go to school by subway.|我坐地铁上学。
+distance|/ˈdɪstəns/|n.|距离|The distance between the two cities is 200 kilometres.|两座城市之间相距两百公里。
+skill|/skɪl/|n.|技能|Swimming is a useful skill.|游泳是一项有用的技能。
+sweep|/swiːp/|v.|打扫|I sweep the floor after dinner.|晚饭后我扫地。
+duty|/ˈdjuːti/|n.|责任；值日|It is our duty to keep the classroom clean.|保持教室清洁是我们的责任。
+uniform|/ˈjuːnɪfɔːm/|n.|校服|We wear school uniforms on Monday.|我们周一穿校服。
+attend|/əˈtend/|v.|参加|She attends a music club every Friday.|她每周五参加音乐社团。
+calm|/kɑːm/|adj.|镇静的|Stay calm when you meet a problem.|遇到问题时保持镇静。
+pain|/peɪn/|n.|疼痛|I have a pain in my leg.|我腿疼。
+patient|/ˈpeɪʃnt/|n.|病人|The doctor is talking to a patient.|医生正在和一位病人谈话。
+recover|/rɪˈkʌvə/|v.|恢复|He recovered from the illness in a week.|他一周后病好了。
+cure|/kjʊə/|v.|治愈|The medicine cured his cough.|这药治好了他的咳嗽。
+breathe|/briːð/|v.|呼吸|Breathe slowly and relax.|慢慢呼吸，放松。
+fry|/fraɪ/|v.|油炸；煎|My mother fried two eggs for breakfast.|妈妈煎了两个鸡蛋当早餐。
+boil|/bɔɪl/|v.|煮沸|Boil the water before you drink it.|水烧开后再喝。
+mix|/mɪks/|v.|混合|Mix the flour with water.|把面粉和水混合。
+carrot|/ˈkærət/|n.|胡萝卜|Rabbits like carrots.|兔子喜欢胡萝卜。
+strawberry|/ˈstrɔːbəri/|n.|草莓|These strawberries are very sweet.|这些草莓很甜。
+bean|/biːn/|n.|豆|We grow beans in the garden.|我们在园子里种豆子。
+insect|/ˈɪnsekt/|n.|昆虫|Bees are useful insects.|蜜蜂是有益的昆虫。
+button|/ˈbʌtn/|n.|纽扣；按钮|Press the red button to start.|按红色按钮开始。
+boot|/buːt/|n.|靴子|He wears boots in the rain.|他下雨天穿靴子。
+discount|/ˈdɪskaʊnt/|n.|折扣|The shop gives a ten percent discount.|这家店打九折。
+dozen|/ˈdʌzn/|n.|一打；十二个|She bought a dozen eggs.|她买了一打鸡蛋。
+biology|/baɪˈɒlədʒi/|n.|生物学|Biology is my favourite subject.|生物是我最喜欢的科目。
+politics|/ˈpɒlətɪks/|n.|政治|We study politics in Grade Nine.|我们九年级学政治。
+title|/ˈtaɪtl/|n.|标题|The title of the book is very interesting.|这本书的标题很有意思。
+sentence|/ˈsentəns/|n.|句子|Please make a sentence with this word.|请用这个词造个句子。
+passage|/ˈpæsɪdʒ/|n.|段落；短文|Read the passage and answer the questions.|读短文并回答问题。
+roof|/ruːf/|n.|屋顶|Snow covered the roof of the house.|雪覆盖了屋顶。
+fence|/fens/|n.|栅栏|There is a fence around the garden.|花园周围有一圈栅栏。
+apartment|/əˈpɑːtmənt/|n.|公寓|They live in a small apartment.|他们住在一间小公寓里。
+stair|/steə/|n.|楼梯|She ran down the stairs.|她跑下楼梯。
+custom|/ˈkʌstəm/|n.|风俗|It is a custom to eat mooncakes at Mid-Autumn.|中秋吃月饼是一种风俗。
+tradition|/trəˈdɪʃn/|n.|传统|Dumplings are part of Chinese tradition.|饺子是中国传统的一部分。
+rather|/ˈrɑːðə/|adv.|相当|The film was rather boring.|这部电影相当无聊。
+mostly|/ˈməʊstli/|adv.|主要地|The students are mostly from this city.|学生们主要来自本市。
+seldom|/ˈseldəm/|adv.|很少|He seldom goes to bed late.|他很少晚睡。
+compare|/kəmˈpeə/|v.|比较|Compare the two pictures carefully.|仔细比较这两幅图。
+prefer|/prɪˈfɜː/|v.|更喜欢|I prefer tea to coffee.|比起咖啡我更喜欢茶。
+therefore|/ˈðeəfɔː/|adv.|因此|It rained, therefore we stayed at home.|下雨了，因此我们待在家里。
