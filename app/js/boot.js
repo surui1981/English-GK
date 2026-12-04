@@ -345,7 +345,13 @@
     if (!box || typeof Stage === 'undefined') return;
     var cur = Stage.current();
     var list = (typeof Stage.allStages === 'function') ? Stage.allStages() : Stage.options();
-    var html = '<span class="ss-label">学段资料</span>' + list.map(function (s) {
+    var p = Stage.profile(), tiers = p.tiers || {};
+    var note = (p.label || cur) + ' · ' + (p.totalWords || 0) + ' 词'
+      + (cur === 'primary'
+        ? ' · 掌握 ' + (tiers.materials || 0) + ' / 了解 ' + Math.max(0, (tiers.all || 0) - (tiers.materials || 0))
+        : '');
+    var html = '<span class="ss-label">学段资料</span>' +
+      '<span class="ss-note">当前：' + escHtml(note) + '</span>' + list.map(function (s) {
       var avail = s.available !== false;
       return '<button class="ss-btn' + (s.id === cur ? ' on' : '') + (avail ? '' : ' off') + '"' +
         (avail ? ' onclick="Stage && Stage.switchTo(\'' + s.id + '\')"'
@@ -426,9 +432,16 @@
     }
     /* 4) 标识条：说明当前首页是哪套布局 */
     var meta = Stage.layoutMeta(cur);
-    var chip = byId('hsChip'), text = byId('hsText');
+    var p = Stage.profile(cur) || {}, tiers = p.tiers || {};
+    var chip = byId('hsChip'), text = byId('hsText'), count = byId('hsCount');
     if (chip) chip.textContent = meta.chip;
     if (text) text.textContent = meta.text;
+    if (count) {
+      var s = (p.totalWords || 0) + ' 词';
+      if (cur === 'primary') s += ' · 掌握 ' + (tiers.materials || 0) +
+        ' / 了解 ' + Math.max(0, (tiers.all || 0) - (tiers.materials || 0));
+      count.textContent = s;
+    }
   }
 
   /* 「我的」页学习阶段选择：三张卡，当前阶段高亮 */

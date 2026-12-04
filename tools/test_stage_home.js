@@ -100,6 +100,7 @@ console.log('\n=== 1. 首页结构与「我的」入口 ===');
 const homeBlock = HTML.slice(HTML.indexOf('id="s-home"'), HTML.indexOf('id="s-study"'));
 const meBlock = HTML.slice(HTML.indexOf('id="s-me"'));
 ok(homeBlock.indexOf('id="homeStageLine"') >= 0, '首页顶部有当前学段标识条');
+ok(homeBlock.indexOf('id="hsCount"') >= 0 && homeBlock.indexOf('id="hsGo"') >= 0, '标识条含当前词量与一键切换入口');
 ok(homeBlock.indexOf('id="homePrimaryHero"') >= 0 && homeBlock.indexOf('data-only="primary"') >= 0, '首页含小学专属首屏卡');
 ok(homeBlock.indexOf('id="homeJuniorHero"') >= 0 && homeBlock.indexOf('data-only="junior"') >= 0, '首页含初中专属首屏卡');
 ok(homeBlock.indexOf('id="homeBooks"') >= 0, '首页含小学课本进度模块');
@@ -128,6 +129,9 @@ ok(G['stage-hero-1'] !== P['stage-hero-1'], '首屏深色底随学段变化');
 ok(CSS.indexOf('.hero-kid') >= 0 && CSS.indexOf('.hero-jun') >= 0 && CSS.indexOf('.book-prog') >= 0, '阶段专属卡片样式齐备');
 ok(CSS.indexOf('.stage-card[data-stage="primary"]') >= 0, '阶段选择卡按学段区分图标色');
 ok(CSS.indexOf('html[data-stage="primary"] .card') >= 0, '小学学段有整体圆角/暖色微调');
+ok(CSS.indexOf('.pl-check.on{background:var(--accent-deep)') >= 0, '打卡勾选色随学段主题变化');
+ok(CSS.indexOf('.heat i.l1{background:var(--accent-tint)}') >= 0, '热力图低阶色随学段主题变化');
+ok(CSS.indexOf('.mcard{background:linear-gradient(150deg,#fff 0%,var(--accent-tint) 100%)') >= 0, '商品卡浅色底随学段主题变化');
 
 console.log('\n=== 3. 布局表差异 ===');
 const C = makeCtx();
@@ -157,6 +161,7 @@ ok(D.el('homeJuniorHero').style.display === '', '初中显示单元同步卡');
 ok(D.el('homePrimaryHero').style.display === 'none', '初中隐藏小学星星卡');
 ok(D.el('homeBooks').style.display === 'none', '初中隐藏课本进度');
 ok(D.el('hsChip').textContent === '初中', '标识条切为初中');
+ok(D.el('hsCount').textContent.indexOf('1410 词') >= 0, '初中标识条显示当前词量');
 ok(D.ev('document.documentElement.getAttribute("data-stage")') === 'junior', '<html data-stage> 切为初中');
 
 D.ev("Stage.select('primary')");
@@ -167,6 +172,7 @@ ok(D.el('homeCountdown').style.display === 'none', '小学把倒计时整块隐�
 ok(D.el('homePrimaryHero').style.display === '' && D.el('homeBooks').style.display === '', '小学显示星星卡与课本进度');
 ok(D.ev('document.documentElement.getAttribute("data-stage")') === 'primary', '<html data-stage> 切为小学');
 ok(D.el('hsText').textContent.indexOf('启蒙') >= 0, '小学标识文案为启蒙模式');
+ok(D.el('hsCount').textContent.indexOf('掌握 1011 / 了解 215') >= 0, '小学标识条显示掌握/了解分层');
 
 D.ev("Stage.select('gaokao')");
 D.ev('window.__stage.layout()');
