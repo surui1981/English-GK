@@ -950,7 +950,16 @@ function renderBook4(){
   const b=planSample(),m=b.meta,tiers=m.pricing.tiers,cur=tiers[planTier];
   const days=b.days||[];
   const done=Store.planCheckCount(),pct=Math.round(100*done/(days.length||30));
-  const pts=[
+  /* 非高考学段的计划来自各自资料包：天数、册次与文案都不同。
+   * 这里读 profile.copy 的 plan* 字段做覆盖，高考继续走 30 天四轮文案。 */
+  const _cp=((typeof Stage!=='undefined'&&Stage.profile)?(Stage.profile().copy||{}):{});
+  const _isPlanPack=!!_cp.planTitle;
+  const pts=_isPlanPack?[
+    ['一单元一天',_cp.planSubtitle||'按册次推进 · 每单元十词'],
+    ['册次递进','七上 → 七下 → 八上 → 八下 → 九年级，跟着课本顺序走'],
+    ['十词一组','每单元十词，学完即打卡，不必一次背完整册'],
+    ['打卡可追溯','每日勾选写入学习记录，换设备继续，不必重新补打']
+  ]:[
     ['四轮递进','逐词打底 → 高频突破 → 语境强化 → 提取复习，节奏有据'],
     ['每日明确','每天学多少、复习什么、周日做什么复盘，一目了然'],
     ['先新后固','前两周学完 100 词，后两周只做语境与提取，不引新词'],
@@ -960,10 +969,13 @@ function renderBook4(){
     '<div class="bk-tier'+(i===planTier?' on':'')+'" onclick="planTier='+i+';renderBook4()">'+
       '<div class="lt"><b>'+t.name+'</b><span>'+t.days+' 天计划</span></div>'+
       '<div class="rt">¥'+t.price.toFixed(1)+'</div></div>').join('');
-  // 按阶段分组渲染（全部30天），点日期展开当天词表，勾选即打卡
-  let grid='',lastPhase='';
+  // 按阶段分组渲染（含非高考学段的册次分组），点日期展开当天词表，勾选即打卡
+  let grid='',lastPhase='',gridOpen=false;
   days.forEach(d=>{
-    if(d.phase!==lastPhase){lastPhase=d.phase;grid+='<div class="pl-phase">'+d.phase+'</div><div class="pl-grid">';}
+    if(d.phase!==lastPhase){
+      if(gridOpen)grid+='</div>';   // 多阶段（多册次）时分段闭合，避免网格层层嵌套
+      lastPhase=d.phase;grid+='<div class="pl-phase">'+d.phase+'</div><div class="pl-grid">';gridOpen=true;
+    }
     const checked=Store.planCheckDone(d.day),open=planOpenDay===d.day;
     grid+='<div class="pl-cell'+(d.is_review?' review':'')+(checked?' checked':'')+(open?' open':'')+'">'+
       '<button class="pl-day" onclick="togglePlanDay('+d.day+')" aria-label="展开第'+d.day+'天">D'+d.day+'</button>'+
@@ -980,22 +992,23 @@ function renderBook4(){
         '<button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="printPlan()">打印当天计划</button>'+
         '</div>';
     }
-    if(d.day===days.length)grid+='</div>';
+    if(d.day===days.length&&gridOpen)grid+='</div>';
   });
   const reviewDays=days.filter(d=>d.review_task).slice(0,2).map(d=>
     '<div class="pl-review">D'+d.day+'：'+d.review_task+'</div>').join('');
   body.innerHTML=
     '<div class="bk4-cover"><span class="bk-badge">'+(m.status||'')+'</span>'+
-      '<div class="bk-eyebrow">30 天 · 冲刺计划</div>'+
+      '<div class="bk-eyebrow">'+(_cp.planEyebrow||'30 天 · 冲刺计划')+'</div>'+
       '<h2>'+m.name+'</h2><div class="bk-sub">'+m.subtitle+'<br>'+
-      '30 天 · 100 词 · 4 阶段'+(m.method?' · '+m.method.split('：')[0]:'')+'</div></div>'+
+      (_isPlanPack ? (days.length+' '+( _cp.planTotalTail||'天计划'))
+                   : ('30 天 · 100 词 · 4 阶段'+(m.method?' · '+m.method.split('：')[0]:'')))+'</div></div>'+
     '<div class="bk-pts">'+pts.map(p=>
       '<div class="bk-pt"><span class="ic"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>'+
       '<div><b>'+p[0]+'</b> · '+p[1]+'</div></div>').join('')+'</div>'+
     '<div class="bk-tiers">'+tiersHtml+'</div>'+
     (Store.hasBook('plan')?materialDownloadBtn('plan'):'<button class="btn btn-primary" style="width:100%" onclick="planBookBuy()">下单 ¥2.9 · 解锁后免费下载</button>')+
     '<p style="text-align:center;font-size:10.5px;color:var(--ink-3);line-height:1.5;margin:9px 2px 0">'+m.description+'</p>'+
-    '<div class="bk-preview"><div class="pv-head"><h4>计划表试读 · 全 30 天</h4><span>已打卡 '+done+' / '+days.length+' 天</span></div>'+
+    '<div class="bk-preview"><div class="pv-head"><h4>计划表试读 · 全 '+days.length+' 天</h4><span>已打卡 '+done+' / '+days.length+' 天</span></div>'+
       '<div class="pl-progress"><span style="width:'+pct+'%"></span></div>'+
       '<div class="pl-actions"><button class="btn btn-ghost" onclick="printPlan()">打印 A4 打卡表</button>'+
         '<span id="planCheckHint">点日期看当天单词，勾选方框即打卡</span></div>'+

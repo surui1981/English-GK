@@ -534,15 +534,23 @@
     }
     if (!cur && units.length) { cur = units[units.length - 1]; idx = units.length - 1; }
     var set = function (id, v) { var el = byId(id); if (el) el.textContent = v; };
+    /* 单元文案优先用计划自带的册次与主题（初中包 plans.units 带 bookLabel/unit/theme）；
+     * 缺字段时退回自编号，避免显示成「Unit 1 · 词汇同步」这种空文案。 */
+    var unitName = function (u, fallback) {
+      if (!u) return fallback;
+      var n = (u.unit != null) ? u.unit : (u.day || 0);
+      var t = u.theme || u.title || '词汇同步';
+      return (u.bookLabel ? u.bookLabel + ' · ' : '') + '第 ' + n + ' 单元 · ' + t;
+    };
     if (cur) {
       var ws = cur.words || [];
       var doneN = ws.filter(function (x) { return learn[String(x).toLowerCase()]; }).length;
       var pct = ws.length ? Math.round(doneN / ws.length * 100) : 0;
-      set('hjUnit', 'Unit ' + (cur.day || (idx + 1)) + ' · ' + (cur.theme || cur.title || '词汇同步'));
+      set('hjUnit', unitName(cur, '词汇同步'));
       var bar = byId('hjBar'); if (bar) bar.style.width = pct + '%';
       set('hjLearned', doneN + ' / ' + ws.length + ' 词');
       var nxt = units[idx + 1];
-      set('hjNext', nxt ? ('下一单元 · Unit ' + (nxt.day || 0)) : '已是最后一个单元');
+      set('hjNext', nxt ? ('下一单元 · ' + unitName(nxt, '')) : '已是最后一个单元');
     } else {
       set('hjUnit', '初中词库 · 共 ' + total + ' 词');
       var bar2 = byId('hjBar'); if (bar2) bar2.style.width = (total ? Math.round(got / total * 100) : 0) + '%';
