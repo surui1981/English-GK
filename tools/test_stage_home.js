@@ -204,7 +204,7 @@ ok(D.el('bpTotal').textContent.indexOf('已学 1 /') >= 0, '课本进度累计�
 
 D.ev("Stage.select('junior')");
 D.ev('window.__stage.home()');
-ok(D.el('hjUnit').textContent.indexOf('Unit') >= 0, '初中卡显示当前单元');
+ok(/年级.*第 \d+ 单元/.test(D.el('hjUnit').textContent), '初中卡显示当前单元（册次 · 单元 · 主题）');
 ok(/\d+ \/ \d+ 词/.test(D.el('hjLearned').textContent), '初中卡显示单元内已学/总数');
 D.ev("Stage.select('gaokao')");
 const gaokaoHome = D.ev('(function(){try{window.__stage.home();return "ok";}catch(e){return e.message;}})()');

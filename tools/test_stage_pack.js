@@ -73,7 +73,7 @@ ok(fs.existsSync(path.join(ROOT, 'data/packs/junior/profile.json')), '初中资�
 ok(fs.existsSync(path.join(ROOT, 'data/packs/primary/profile.json')), '小学资料包 profile 存在');
 ok(fs.existsSync(path.join(ROOT, 'tools/build_primary_pack.py')), '小学资料包生成器存在');
 ok(MANIFEST.defaultStage === 'gaokao', '默认学段为高考（兼容老数据）');
-ok(MANIFEST.stages.some(s => s.id === 'junior' && s.status === 'sample'), '初中包标记为样例');
+ok(MANIFEST.stages.some(s => s.id === 'junior' && s.status === 'active'), '初中包已转正式包');
 ok(MANIFEST.stages.some(s => s.id === 'primary' && s.status === 'active'), '小学包已激活可用');
 ok(DATAJS.indexOf('var STAGE_MANIFEST') >= 0, 'data.js 输出学段清单');
 ok(DATAJS.indexOf('var STAGE_PACKS') >= 0, 'data.js 输出各学段数据包');
@@ -107,7 +107,19 @@ Object.keys(packs).forEach(stage => {
 });
 ok(wBad === 0, '全部学段数据包记录都有 w 主键（' + wTotal + ' 条）');
 ok(C.ev('Stage.packs().gaokao.words.words.length') === 4110, '高考包 4110 词已迁移');
-ok(C.ev('Stage.packs().junior.words.words.length') === 20, '初中样例包 20 词已就位');
+ok(C.ev('Stage.packs().junior.words.words.length') === JUNIOR_PROFILE.totalWords, '初中包词数与 profile 一致（' + JUNIOR_PROFILE.totalWords + ' 词）');
+ok(C.ev('Stage.packs().junior.words.words.length') > 1000, '初中包已是全量词库，不再是样例规模');
+ok(C.ev("(function(){var w=Stage.packs().junior.words.words;return w.length===new Set(w.map(function(x){return x.w;})).size;})()"), '初中词主键唯一（进度按 w 记账）');
+ok(C.ev("Stage.packs().junior.words.words.every(function(x){return x.ipa && x.ipa.length>2;})"), '初中全量词条均带音标');
+ok(C.ev("Stage.packs().junior.words.words.every(function(x){return x.senses && x.senses.length && x.senses[0].example;})"), '初中全量词条均有义项与例句');
+ok(C.ev("Stage.packs().junior.words.words.every(function(x){return x.layer==='L1-仿真语境';})"), '初中全量词条都是 L1 语境层（无释义卡残留）');
+ok(C.ev("Stage.packs().junior.words.words.every(function(x){return x.note.indexOf('释义卡')<0;})"), '初中词条 note 不再出现「释义卡」标记');
+ok(C.ev("Stage.packs().junior.words.words.every(function(x){var s=x.senses[0];return s.example_zh && s.example_zh.length>1;})"), '初中例句均带中文译文');
+ok(C.ev("Stage.packs().junior.words.words.every(function(x){var s=x.senses[0].source||'';return s.indexOf('外研版')<0 && s.indexOf('高考')<0;})"), '初中例句来源不标注为小学教材或高考语境（出处必须属实）');
+ok(C.ev("Stage.packs().junior.words.words.filter(function(x){return x.senses[0].example.split(/\\s+/).length>4;}).length > 1200"), '初中例句绝大多数为完整句（>4 词）');
+ok(C.ev("Stage.packs().junior.words.words.every(function(x){return !!x.bookLabel && x.unit>0;})"), '初中词条均带册次与单元归属（首页单元卡依赖）');
+ok(C.ev('Stage.packs().junior.plans.units.length') === 142, '初中计划按单元切分（142 单元）');
+ok(C.ev("Stage.packs().junior.plans.units.every(function(u){return !!u.theme && !!u.bookLabel;})"), '初中单元均带主题与册次（单元卡文案来源）');
 ok(C.ev("Stage.packs().junior.words.words.every(function(x){return typeof x.w==='string'&&x.w.length>0;})"), '初中包词主键均为非空字符串');
 ok(C.ev('Stage.packs().primary.words.words.length') === PRIMARY_PROFILE.totalWords, '小学包词数与 profile 一致（外研版词料）');
 ok(C.ev("Stage.packs().primary.lex.length") === PRIMARY_PROFILE.totalWords, '小学包 LEX 词条齐备');
@@ -122,10 +134,10 @@ ok(C.ev("(function(){var m={},ws=Stage.packs().primary.words.words;for(var i=0;i
 ok(C.ev("(function(){var b=['三上','三下','四上','四下','五上','五下','六上','六下','一上','一下','二上','二下'];return Stage.packs().primary.words.words.every(function(x){return b.indexOf(x.firstBook)>=0;});})()"), '首现册次全部落在教材册次范围内');
 ok(profiles.gaokao.examDate === '2027-06-07', '高考考试日期来自 profile');
 ok(profiles.junior.examDate === '2027-06-20', '初中考试日期来自 profile');
-ok(GAOKAO_PROFILE.tiers.all === 1007 && JUNIOR_PROFILE.tiers.all === 20, '两学段分层配置独立');
+ok(GAOKAO_PROFILE.tiers.all === 1007 && JUNIOR_PROFILE.tiers.all === JUNIOR_PROFILE.totalWords, '两学段分层配置独立');
 ok(C.ev('CTX_BOOK.words.length') === 4110, '默认学段下 CTX_BOOK 仍指向高考词表（旧代码兼容）');
 ok(C.ev('LEX.length') === 100, '默认 LEX 仍为高考 100 精修词');
-ok(C.ev('Stage.packs().junior.lex.length') === 20, '初中包携带 20 条精修词条');
+ok(C.ev('Stage.packs().junior.lex.length') === JUNIOR_PROFILE.totalWords, '初中包 LEX 词条随词库全量生成');
 
 console.log('\n=== 3. Stage 切换 API ===');
 ok(C.ev('Stage.current()') === 'gaokao', '无本地偏好时当前为高考');
@@ -135,10 +147,10 @@ ok(C.ev("Stage.allStages().filter(function(s){return s.available;}).length") ===
 ok(C.ev("Stage.stateKey('shici_state_v1')") === 'shici_state_v1', '默认学段沿用原状态 key');
 ok(C.ev("Stage.select('junior')") === true, '可选择初中样例包');
 ok(C.ev('Stage.current()') === 'junior', '选择后当前学段为初中');
-ok(C.ev('CTX_BOOK.words.length') === 20, 'CTX_BOOK 被重绑定到初中词表');
-ok(C.ev('CTX_TRAP.words.length') === 3, 'CTX_TRAP 被重绑定到初中熟词僻义');
-ok(C.ev('LEX.length') === 20 && C.ev('LEX[0].w') === 'achieve', 'LEX 被重绑定到初中精修词（背词页取词随之切换）');
-ok(C.ev('CTX_BOOK.meta.coverage.current_words') === 20, '初中 meta 兼容图书详情渲染口径');
+ok(C.ev('CTX_BOOK.words.length') === JUNIOR_PROFILE.totalWords, 'CTX_BOOK 被重绑定到初中词表（全量 ' + JUNIOR_PROFILE.totalWords + ' 词）');
+ok(C.ev('CTX_TRAP.words.length') > 0 && C.ev('CTX_TRAP.words.length === Stage.packs().junior.traps.words.length'), 'CTX_TRAP 被重绑定到初中用法辨析');
+ok(C.ev('LEX.length') === JUNIOR_PROFILE.totalWords && C.ev('LEX[0].w') === C.ev('CTX_BOOK.words[0].w'), 'LEX 被重绑定到初中精修词（背词页取词随之切换）');
+ok(C.ev('CTX_BOOK.meta.coverage.current_words') === JUNIOR_PROFILE.totalWords, '初中 meta 兼容图书详情渲染口径');
 ok(C.ev("(function(){try{renderBook();renderBook2();return true;}catch(e){return false;}})()"), '初中资料详情页渲染不抛错');
 ok(C.ev('Stage.profile().examDate') === '2027-06-20', 'profile() 返回当前学段配置');
 ok(C.ev("Stage.profile('gaokao').examDate") === '2027-06-07', 'profile(id) 可指定学段');
@@ -171,7 +183,7 @@ ok(C.el('cdLabel').textContent === '距 2027 中考', '倒计时文案切为中�
 ok(C.el('cdProgressLabel').textContent === '初中词库掌握进度', '进度标签切为初中词库');
 const d = C.ev('examDateFromProfile()');
 ok(d.getFullYear() === 2027 && d.getMonth() === 5 && d.getDate() === 20, '倒计时日期按初中 profile 计算');
-ok(C.ev("getDailyPlan().words.slice(0,3).join(',')") === 'achieve,afford,agree', '切换学段后今日任务缓存失效，预览词来自初中');
+ok(C.ev("(function(){var p=getDailyPlan().words;if(!p.length)return false;var s={};Stage.packs().junior.words.words.forEach(function(x){s[x.w]=1;});return p.every(function(w){return s[w];});})()"), '切换学段后今日任务缓存失效，预览词来自初中');
 C.ev("Stage.select('primary')");
 C.ev('window.__stage.copy()');
 ok(C.el('cdLabel').textContent === '距小学毕业', '小学倒计时文案来自 profile');
