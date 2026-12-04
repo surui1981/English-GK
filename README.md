@@ -12,12 +12,12 @@
 | 学段 | 词量 | 首页形态 | 状态 |
 | --- | --- | --- | --- |
 | 高考 | 4110 词 | 倒计时置顶，冲刺优先级 | 正式包（默认） |
-| 初中 | 20 词 | 单元同步卡置顶，倒计时次位 | 样例包 |
+| 初中 | 1410 词（5 册 142 单元） | 单元同步卡置顶，倒计时次位 | 正式包 |
 | 小学 | 1226 词（外研版 20 册） | 星星卡置顶，按册课本进度，不显示倒计时 | 正式包 |
 
 **线上地址**：https://shici-english-gk.app.workbuddy.host/?sharecode=MHWZWG6UL4
 
-**最近变更（2026-12-03）**：小学词包替换为外研版全量语料（329 → 1226 词）；学段首页拆出三套布局与配色；测试基建解耦并新增产物一致性守卫。细节见 `docs/变更说明-小学词包与学段首页.md`。
+**最近变更（2026-12-04）**：初中词包由 20 词样例扩为正式包 **1410 词 / 5 册 / 142 单元**（释义与例句 100% 教研自研，1410/1410 带音标与例句），配套补齐 339 道词义题与 21 组用法辨析；同时校正 92 个沿用旧包的错位义项（如 `device` 曾取「方法」、`explore` 取「搜索」、`nutrition` 取「滋养」），并重写 189 条与义项不对齐或过于小学化的例句。此前的变更见 `docs/变更说明-小学词包与学段首页.md`。
 
 ---
 
@@ -26,16 +26,16 @@
 | 维度 | 状态 |
 | --- | --- |
 | 产品形态 | 多文件 Web App（`app/` 为唯一可维护源，`prototype/index.html` 为构建产物） |
-| 词库规模 | 高考 **4110 词**（必考 443 / 推荐 3667 / 深度精修 100，100 精修词含 **420 义项**）+ 小学 **1226 词** + 初中 20 词样例 |
+| 词库规模 | 高考 **4110 词**（必考 443 / 推荐 3667 / 深度精修 100，100 精修词含 **420 义项**）+ 初中 **1410 词**（5 册 142 单元）+ 小学 **1226 词** |
 | 记忆引擎 | FSRS-5，义项级 + 词形网级双卡片，三档自评，三档评价驱动间隔；进度按学段分键隔离 |
 | 今日任务 | 按 FSRS 状态自动组卷：新学 → 复习 → 巩固闭环，20 词/轮；多轮差异化组卷（换一批 / 错题回炉），三种排序（字母/主题/随机），本轮与今日累计分母分开统计并云同步 |
-| 全量进度 | 当前学段全部词条逐一显示练习次数、熟练度、红绿状态；A–Z 字母索引与每字母学习统计（高考 4110 词 / 小学 1226 词） |
+| 全量进度 | 当前学段全部词条逐一显示练习次数、熟练度、红绿状态；A–Z 字母索引与每字母学习统计（高考 4110 词 / 初中 1410 词 / 小学 1226 词） |
 | 专项训练 | 熟词僻义 100 题、1007 核心变体词熟练度（100 精修 + 564 高频688 + 343 必考）、词形发散复习、错因回流 |
 | 文章化背词 | 到期词/高危词自动成篇：通读 → 语境填词 → 三档自评 → 回流同一套 FSRS；用显式 `{{bN}}` slot 绑定目标词与空位，支持乱序、同段多空与词形变化；运行时调用免密钥大模型生成，无网自动降级为词库例句离线语境包。本期不新增付费点 |
 | 学习激励 | 等级、里程碑、连续打卡、学习成效趋势；高考学段另有倒计时仪表盘（小学学段刻意不显示倒计时） |
 | 账号与云端 | 手机号 OTP / 微信登录；学习状态、权益云端同步；游客可免费体验全部学习功能，进度本地暂存、登录后自动上云合并 |
 | 商业化 | 兑换码 = 学号，一码一号终身绑定，分全包 ¥9.9 / 资料包 ¥2.9 两档；服务端 `redeem_code()` 按档位权威发放（前端支付按钮不再本地发权益）；管理员后台走邮箱+密码登录（短信未接入的临时方案，密码不落前端），支持批次生成/作废/筛选/CSV 导出/统计 |
-| 多学段资料包 | 资料按学段解耦为可插拔包（`data/packs/<stage>/`）：高考为默认包（4110 词），初中为 20 词样例包，小学为**外研版教材词包 1226 词**（三年级起点 1011 掌握 / 一年级起点独有 215 了解，覆盖 20 册教材、123 个单元计划（每单元 10 词））；**资料商店页**「学段资料：高考 / 初中 / 小学」三个学段均可切换，切换后仍停留资料页，词表与题型数据整体重绑定，学习进度按学段隔离，权益仍为账号级共享 |
+| 多学段资料包 | 资料按学段解耦为可插拔包（`data/packs/<stage>/`）：高考为默认包（4110 词），初中为**自建词表正式包 1410 词**（5 册 142 单元，释义与例句全部教研自研），小学为**外研版教材词包 1226 词**（三年级起点 1011 掌握 / 一年级起点独有 215 了解，覆盖 20 册教材、123 个单元计划（每单元 10 词））；**资料商店页**「学段资料：高考 / 初中 / 小学」三个学段均可切换，切换后仍停留资料页，词表与题型数据整体重绑定，学习进度按学段隔离，权益仍为账号级共享 |
 | 学段首页布局 | 学段不只是换数据，首页也分三套：<br>· **高考**（翠绿 `#10b981`）倒计时置顶 → 今日任务 → 成长 → 成效 → 推荐，冲刺压迫感优先<br>· **初中**（青绿 `#14b8a6`）课本单元同步卡置顶 → 今日任务 → 倒计时降为次位，节奏跟着单元走<br>· **小学**（暖橙 `#f97316`）星星卡置顶 → 今日任务 → 按册课本进度 → 成长，**不显示倒计时**，只给鼓励<br>实现方式：`stage.js` 的 `HOME_ORDER` 布局表 + `boot.js` 按表重排/显隐 + `<html data-stage>` 换整套配色令牌，一套 DOM 三套外观，无重复结构 |
 | 发布状态 | **已上线**，线上主应用 / 后台 / 静态资源均 200 |
 
@@ -48,9 +48,9 @@
 | `app/` | **唯一可维护源**。`index.html` + `styles.css` + `js/`（config / cloud / fsrs / notices / lex / data / stage / app / article / boot）+ `admin/`（兑换码后台，含「产品说明 · 使用场景」折叠面板）。用户端打开即应用本体：桌面居中预览，手机端全屏铺满；产品方案与变现位介绍只在后台可见 |
 | `prototype/` | 构建产物。`src/fsrs.js`、`src/lex.js` 是源文件副本；`index.html` 由 `tools/build_prototype.py` 内联生成，供轻量测试与离线预览 |
 | `data/product/` | 商品级数据源：`word_coverage.json`（4110 词）、`ai_paraphrase.json`（443 词自研释义）、`context_book.json`（4110 词全量补全版）、`context_examples_extra.txt`（224 词新增仿真例句源文件）、`context_ipa_autofill.json`（1000 词规则音标）、`colloc_book.json`（443 词 / 2302 搭配）、`quiz_book.json`（100 题）、`highfreq688.json`（688 高频词 / 考频排序）、`trap_variants.json`（1007 词 / 6991 条变体提示，三层：100 精修 + 564 高频688新词 + 343 必考）、`plan_book.json` |
-| `data/packs/` | 多学段资料包：`manifest.json` 声明学段与启用状态；每包含 `profile.json`（考试日期/词数/分层/文案/数据文件表）与统一 `w` 主键的 words / traps / collocations / quizzes / highfreq / coverage / paraphrases / plans；当前 `gaokao` 正式、`junior` 样例、`primary` 外研版教材词包（含 lex，按教材册次分掌握 / 了解） |
-| `data/corpus/` | 小学词料与教研源：`fltrp_primary.json`（外研版 20 册归一化词料：拼写 / 音标 / 版本 / 册次）、`senses/*.txt`（教研自研释义与例句，`单词\|词性\|义项\|例句\|例句中文\|主题`）；`_raw_fltrp/` 为源 xlsx，不入库 |
-| `tools/` | 构建与校验流水线：`build_*.py` 生成数据/产物；`extract_fltrp_corpus.py` 抽取外研版词料、`migrate_to_pack.py` 迁移旧数据、`validate_pack.js` 校验新包、`build_junior_pack.py` 生成初中样例、`build_primary_pack.py` 生成小学外研版词包；`build_prototype.py` 内联多文件为单文件；`test_progress.js` / `test_cloud.js` / `test_daily.js` / `test_alpha.js` / `test_answerflow.js` / `test_pricing.js` / `test_orders.js` / `test_sticky.js` / `test_context.js` / `test_nav.js` / `test_daily_rounds.js` / `test_books.js` / `test_review.js` / `test_trap_access.js` / `test_weekly_export.js` / `test_pricing_v2.js` / `test_notices.js` / `test_highfreq_book.js` / `test_downloads.js` / `test_article_study.js` / `test_article_slot.js` / `test_article_rotation.js` / `test_article_offline.js` / `test_admin_auth.js` / `test_greeting.js` / `test_stage_pack.js` / `test_stage_home.js` / `test_build_sync.js` 为回归测试（共 28 组 1132 项） |
+| `data/packs/` | 多学段资料包：`manifest.json` 声明学段与启用状态；每包含 `profile.json`（考试日期/词数/分层/文案/数据文件表）与统一 `w` 主键的 words / traps / collocations / quizzes / highfreq / coverage / paraphrases / plans；当前 `gaokao` 正式、`junior` 正式（自建 1410 词）、`primary` 外研版教材词包（含 lex，按教材册次分掌握 / 了解） |
+| `data/corpus/` | 教研语料源，按学段分目录：**小学** `fltrp_primary.json`（外研版 20 册归一化词料：拼写 / 音标 / 版本 / 册次）+ `senses/*.txt`（`单词\|词性\|义项\|例句\|例句中文\|主题`）；**初中** `junior/words_<册次>.txt`（自建词表 `word\|unit\|theme`，五册 1410 词）+ `junior/senses/*.txt`（`单词\|音标\|词性\|释义\|例句\|译文`）+ `junior/examples/*.txt`（例句补丁 `单词\|例句\|译文`，只补例句不改义项）；`_raw_fltrp/` 为源 xlsx，不入库 |
+| `tools/` | 构建与校验流水线：`build_*.py` 生成数据/产物；`extract_fltrp_corpus.py` 抽取外研版词料、`migrate_to_pack.py` 迁移旧数据、`validate_pack.js` 校验新包、`build_junior_corpus.py` 合并初中五册词表、`build_junior_pack.py` 生成初中词包、`build_primary_pack.py` 生成小学外研版词包；`build_prototype.py` 内联多文件为单文件；`test_progress.js` / `test_cloud.js` / `test_daily.js` / `test_alpha.js` / `test_answerflow.js` / `test_pricing.js` / `test_orders.js` / `test_sticky.js` / `test_context.js` / `test_nav.js` / `test_daily_rounds.js` / `test_books.js` / `test_review.js` / `test_trap_access.js` / `test_weekly_export.js` / `test_pricing_v2.js` / `test_notices.js` / `test_highfreq_book.js` / `test_downloads.js` / `test_article_study.js` / `test_article_slot.js` / `test_article_rotation.js` / `test_article_offline.js` / `test_admin_auth.js` / `test_greeting.js` / `test_stage_pack.js` / `test_stage_home.js` / `test_build_sync.js` 为回归测试（共 28 组 1144 项） |
 | `docs/` | 教研、商品化与变更说明文档（含变更说明的 Markdown 源与 Word 交付版） |
 | `output/` | 成品 PDF：训练册与体验样张 |
 | `data/`（根目录） | 素材库与教材原件（内部使用，见「版权与合规红线」） |
@@ -65,10 +65,11 @@
 # 重建《仿真语境版》成书数据（4110 词 + 核心词例句补全）
 python tools/build_context_formal.py
 
-# 资料包：迁移旧数据（仅需一次）/ 校验新包 / 重建初中样例包
+# 资料包：迁移旧数据（仅需一次）/ 校验新包 / 重建初中词包
 python tools/migrate_to_pack.py
 node tools/validate_pack.js
-python tools/build_junior_pack.py
+python tools/build_junior_corpus.py    # 合并五册词表 → data/corpus/junior/words.json
+python tools/build_junior_pack.py      # → data/packs/junior/*.json
 
 # 小学外研版词包：先抽词料，再按教研内容生成资料包
 # 前置：把外研版 20 册词表 xlsx 放进 data/corpus/_raw_fltrp/（不入库）
@@ -127,7 +128,7 @@ node tools/validate_pack.js      # 资料包结构校验（主键统一、文件
 | 核心变体库 | 1007 词 / 6991 条变体提示，每词至少 6 条；三层门禁：免费 100 精修陷阱词（100 题）→ ¥2.9 资料包解锁 564 高频688新词（累计 664）→ 全包解锁全部 1007 词 |
 | 688 高频词资料页 | 资料商店「附赠词表」入口 + 独立词表详情页（`s-book5`）：按真题考频排序展示 688 词、音标、义项拆分与变体词卡；免费试读前 20 词，¥2.9 资料包解锁全表并可跳变体词卡练习 |
 | 30 天计划表 | 30 天 / 100 词 / 4 轮递进；按天展开词表、勾选打卡（随云同步）、A4 打印打卡表 |
-| 多学段词包 | 高考 4110 词（默认）/ 初中 20 词样例 / 小学外研版 1226 词（三起 8 册 1011 掌握 + 一起独有 215 了解，覆盖 20 册教材，200 道词义题，123 个单元计划（每单元 10 词），全量 1226/1226 带音标与义项例句）；小学包内部分层为免费 60 / 资料包 1011 / 全包 1226；每包含独立 LEX 精修词条与 FSRS 进度隔离 |
+| 多学段词包 | 高考 4110 词（默认）/ 初中自建 1410 词 / 小学外研版 1226 词（三起 8 册 1011 掌握 + 一起独有 215 了解，覆盖 20 册教材，200 道词义题，123 个单元计划（每单元 10 词），全量 1226/1226 带音标与义项例句）；初中包 5 册 142 单元、339 道词义题、21 组用法辨析，全量 1410/1410 带音标与例句，内部分层为免费 200 / 资料包 1112 / 全包 1410；小学包内部分层为免费 60 / 资料包 1011 / 全包 1226；每包含独立 LEX 精修词条与 FSRS 进度隔离 |
 
 ---
 
