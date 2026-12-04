@@ -76,6 +76,11 @@ var Stage = (function () {
     });
     /* 旧学段的今日任务缓存必须失效，否则首页词预览仍是上一学段的词 */
     try { dailyCache = null; } catch (e) { /* app.js 未加载时忽略 */ }
+    /* 整站换肤：主题色随学段变化，用户一眼看出当前资料包 */
+    try {
+      if (typeof document !== 'undefined' && document.documentElement && document.documentElement.setAttribute)
+        document.documentElement.setAttribute('data-stage', stage);
+    } catch (e) { /* 非浏览器环境忽略 */ }
   }
   /* 当前学段的 profile */
   function profile(stage) {

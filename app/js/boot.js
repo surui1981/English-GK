@@ -51,7 +51,7 @@
   /* 供回归测试读取问候逻辑（只读，不改变渲染行为） */
   window.__greet = { word: greetWord, mask: maskPhone, render: renderGreeting };
   /* 供回归测试读取学段切换与文案（只读，不改变渲染行为） */
-  window.__stage = { render: renderStageSwitch, copy: applyStageCopy };
+  window.__stage = { render: renderStageSwitch, copy: applyStageCopy, badge: renderStageBadge };
 
   /* 时段问候：凌晨/早上/下午/晚上自动切换 */
   function greetWord() {
@@ -339,7 +339,13 @@
     if (!box || typeof Stage === 'undefined') return;
     var cur = Stage.current();
     var list = (typeof Stage.allStages === 'function') ? Stage.allStages() : Stage.options();
-    var html = '<span class="ss-label">学段资料</span>' + list.map(function (s) {
+    var p = Stage.profile(), tiers = p.tiers || {};
+    var note = (p.label || cur) + ' · ' + (p.totalWords || 0) + ' 词'
+      + (cur === 'primary'
+          ? ' · 掌握 ' + (tiers.materials || 0) + ' / 了解 ' + ((tiers.all || 0) - (tiers.materials || 0))
+          : '');
+    var html = '<span class="ss-label">学段资料</span>' +
+      '<span class="ss-note">当前：' + escHtml(note) + '</span>' + list.map(function (s) {
       var avail = s.available !== false;
       return '<button class="ss-btn' + (s.id === cur ? ' on' : '') + (avail ? '' : ' off') + '"' +
         (avail ? ' onclick="Stage && Stage.switchTo(\'' + s.id + '\')"'
@@ -351,6 +357,19 @@
   function escHtml(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  /* 首页学段徽标：强化当前资料包指示，并引导到资料页切换 */
+  function renderStageBadge() {
+    var box = byId('stageBadge');
+    if (!box || typeof Stage === 'undefined') return;
+    var p = Stage.profile(), tiers = p.tiers || {};
+    var detail = Stage.current() === 'primary'
+      ? ' · 掌握 ' + (tiers.materials || 0) + ' / 了解 ' + ((tiers.all || 0) - (tiers.materials || 0)) : '';
+    box.innerHTML = '<span class="sb-dot"></span>' +
+      '<span class="sb-main">当前：<b>' + escHtml(p.label || '') + '</b> · ' + (p.totalWords || 0) + ' 词</span>' +
+      (detail ? '<span class="sb-detail">' + escHtml(detail.replace(/^ · /, '')) + '</span>' : '') +
+      '<span class="sb-go" onclick="go(\'s-shop\')">去资料页切换</span>';
   }
 
   /* 应用当前学段的静态文案（倒计时标签 / 进度标签），供切换学段后刷新 */
@@ -372,6 +391,7 @@
     if (typeof Stage !== 'undefined') {
       Stage.init();
       renderStageSwitch();
+      renderStageBadge();
       applyStageCopy();
     }
     wire();

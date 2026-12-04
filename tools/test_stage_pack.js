@@ -29,7 +29,9 @@ function mk(id) {
     get innerHTML() { return this._html; }, set innerHTML(v) { this._html = String(v); },
     get textContent() { return this._text; }, set textContent(v) { this._text = String(v); },
     addEventListener() {}, appendChild() {}, querySelector() { return null; },
-    querySelectorAll() { return []; }, scrollTop: 0, focus() {}, click() {}
+    querySelectorAll() { return []; }, scrollTop: 0, focus() {}, click() {},
+    _attrs: {}, setAttribute(k, v) { this._attrs[k] = String(v); },
+    getAttribute(k) { return this._attrs[k] == null ? null : this._attrs[k]; }
   };
 }
 function makeCtx(seed) {
@@ -82,6 +84,10 @@ ok(CSS.indexOf('.stage-switch') >= 0 && CSS.indexOf('.ss-btn.on') >= 0, '切换�
 ok(APP.indexOf('examDateFromProfile') >= 0 && APP.indexOf('GAOKAO_DATE') < 0, '倒计时日期改由学段配置提供');
 ok(read('app/js/cloud.js').indexOf('snap.state._stage') >= 0, '云端快照标注学段');
 ok(BOOT.indexOf('crossStage') >= 0, '登录恢复时拦截跨学段进度合并');
+ok(CSS.indexOf('html[data-stage="junior"]') >= 0 && CSS.indexOf('html[data-stage="primary"]') >= 0, '初中/小学各有独立主题换肤');
+ok(STAGE.indexOf('data-stage') >= 0, '学段切换时写入 data-stage 属性');
+ok(HTML.indexOf('id="stageBadge"') >= 0 && BOOT.indexOf('renderStageBadge') >= 0, '首页当前学段徽标已接入');
+ok(CSS.indexOf('.stage-badge') >= 0 && CSS.indexOf('.ss-note') >= 0, '徽标与当前学段说明有独立样式');
 
 console.log('\n=== 2. 统一主键 w 与包数据 ===');
 const C = makeCtx();
@@ -150,6 +156,11 @@ const swHtml = C.el('stageSwitch').innerHTML;
 ok(swHtml.indexOf('高考') >= 0 && swHtml.indexOf('初中') >= 0 && swHtml.indexOf('小学') >= 0, '资料页切换条展示高考 / 初中 / 小学');
 ok(/class="ss-btn on"[^>]*>初中/.test(swHtml), '当前学段按钮带选中态');
 ok(swHtml.indexOf("Stage.switchTo('junior')") >= 0, '按钮调用 Stage.switchTo 切换');
+ok(swHtml.indexOf('当前：初中英语 · 20 词') >= 0, '切换条显示当前学段与词数');
+ok(C.ev('document.documentElement.getAttribute("data-stage")') === 'junior', '初中态写入 data-stage=junior');
+C.ev('window.__stage.badge()');
+ok(C.el('stageBadge').innerHTML.indexOf('当前：<b>初中英语</b> · 20 词') >= 0, '首页徽标展示当前学段');
+ok(C.el('stageBadge').innerHTML.indexOf("go('s-shop')") >= 0, '徽标引导跳转资料页切换');
 ok(swHtml.indexOf("Stage.switchTo('primary')") >= 0, '小学按钮可直接切换');
 ok(swHtml.indexOf('筹备中') < 0, '小学不再显示筹备中标记');
 C.ev('window.__stage.copy()');
@@ -160,6 +171,11 @@ ok(d.getFullYear() === 2027 && d.getMonth() === 5 && d.getDate() === 20, '倒计
 ok(C.ev("getDailyPlan().words.slice(0,3).join(',')") === 'achieve,afford,agree', '切换学段后今日任务缓存失效，预览词来自初中');
 C.ev("Stage.select('primary')");
 C.ev('window.__stage.copy()');
+C.ev('window.__stage.badge()');
+C.ev('window.__stage.render()');
+ok(C.ev('document.documentElement.getAttribute("data-stage")') === 'primary', '小学态写入 data-stage=primary');
+ok(C.el('stageBadge').innerHTML.indexOf('掌握 272 / 了解 57') >= 0, '小学徽标提示掌握/了解分层');
+ok(C.el('stageSwitch').innerHTML.indexOf('当前：小学英语 · 329 词') >= 0, '小学切换条说明当前词数');
 ok(C.el('cdLabel').textContent === '距小学毕业', '小学倒计时文案来自 profile');
 ok(C.el('homeQuizTitle').textContent === '小学词义辨析', '小学专项标题来自 profile');
 ok(C.ev("getDailyPlan().words.every(function(w){return Stage.packs().primary.words.words.some(function(x){return x.w===w;});})"), '小学今日任务全部取自小学词表');
