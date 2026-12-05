@@ -1,7 +1,11 @@
 {
  "note": "训练册逐题校正层。build_book.py 装配后由 refine_book.py 应用，源题库不动，保证可审计、可回滚。定位用 headword（100 词一书内唯一）；干扰项用「原选项文本」匹配，不用 A/B/C/D——选项键在洗牌后会变，题号在装配后会重排，只有词和原文是稳定的。",
- "scope": "第二轮内容修复：换掉解析自认「也说得通」的干扰项。优先付费样张三题，其次是「同义词级」双解（知道僻义的学生反而会选错的那批）。",
- "sample": ["account", "bond", "apart"],
+ "scope": "两轮内容修复：第一轮换掉 11 处「同义词级」双解；第二轮按 docs/训练册干扰项待修清单.md 的甲类清单，换掉 54 题 57 处「选它就是对的」双解干扰项，同时把 3 处「语法已排除、但自述讲得通」的干扰项改成写清排除依据（power.ability / replace.change / observe 的另两层义）。",
+ "sample": [
+  "account",
+  "bond",
+  "apart"
+ ],
  "by_word": {
   "account": {
    "issue": "原干扰项 explain 与答案 account for 在「解释原因」义上同义，unable to explain the sharp decline 是完全正确的英语，属真双解",
@@ -38,7 +42,10 @@
    ],
    "trap_note": "陷阱来源：学生把 apart 一律读成「分开、隔开」，于是按语感选 fall through、fall off、fall away 这些同样真实的动词短语，没有锁定 fall apart＝散架这一整块。",
    "explanation_replaces": [
-    ["fall down＝倒下", "fall through＝落空"]
+    [
+     "fall down＝倒下",
+     "fall through＝落空"
+    ]
    ]
   },
   "captain": {
@@ -132,7 +139,10 @@
    ],
    "trap_note": "陷阱来源：学生按 firm＝「坚定的、坚决的」或「结实的、坚固的」这两个熟义去理解，完全不认识 firm 的名词义「公司、商号」，于是改选中文意义上的 factory（工厂）或 shed（棚屋）这类「场所」名词。",
    "explanation_replaces": [
-    ["在 firm、company、factory 之间定夺。", "在 firm、shed、factory 这几个「场所名词」里定夺——只有 firm 能指商号。"]
+    [
+     "在 firm、company、factory 之间定夺。",
+     "在 firm、shed、factory 这几个「场所名词」里定夺——只有 firm 能指商号。"
+    ]
    ]
   },
   "abandon": {
@@ -158,6 +168,654 @@
    ],
    "trap_note": "陷阱来源：学生把 anticipate 一律读成中性的「预料」，于是选 foresee；或按「渴望」的语感写 long，却忽略了 long for / long to do 的结构要求。本句后半已经订票，说明是「盼着」而不是「料到」。",
    "explanation_replaces": []
+  },
+  "assemble": {
+   "issue": "原干扰项 put together 与 assembled 在「用零件拼成整体」上完全同义（is carefully put together from small parts 是正确的英语），属真双解",
+   "options": [
+    {
+     "old": "put together",
+     "text": "separated",
+     "distractor_reason": "separate A from B 是「把……与……分开」，方向与 from small parts 提示的「由零件拼成一件成品」正好相反；be separated from 后接的是被分开的对象，不是材料来源。语法成立、语义方向相反。测 E2 语义方向 + E4 搭配（separate from）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生把 assemble 读成「集合、聚集」，于是用 gathered（聚拢）或 collected（收集）顶替；或者按「分开看零件」的思路填 separated，没有抓住 from small parts 提示的「把小件拼成一个整体」这个动作。"
+  },
+  "conflict": {
+   "issue": "原干扰项 clash 与 conflict 的「（两份记录）互相抵触」义同义，clash with the dates 是正确英语，属真双解",
+   "options": [
+    {
+     "old": "clash",
+     "text": "interfere",
+     "distractor_reason": "interfere with 是高频搭配（interfere with the experiment / with sb's work），语义是「妨碍、干扰」，主语须是有行为能力的一方或干扰源；两个日期之间不存在谁妨碍谁，字面能接、语义不成立。测 E4 搭配 + E2 语义关系（把「搭配能接」当成「语义能通」）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 conflict＝「冲突、争执」去理解，觉得两份表格「对不上」就该找一个同样能接 with 的词，于是改填 interfere；或把 conflicting 的形近词形当成谓语动词填进去。真正要抓的是 conflict with＝两份记录互相抵触这一整块。"
+  },
+  "dominate": {
+   "issue": "原干扰项 possessed 与 dominated 在「被情绪支配」义上同义（possessed by anxiety 是常见说法），属真双解",
+   "options": [
+    {
+     "old": "possessed",
+     "text": "judged",
+     "distractor_reason": "judge 的固定搭配是 judged by（judged by its cover / by results），语法上 is judged by anxiety 能成立；但 judge 是「评判、判定」，焦虑不是评判者，而且 so…that 要求空格能被程度修饰，「被焦虑评判得如此厉害」逻辑断裂。测 E4 搭配 + E2 语义关系。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生把 dominate 只当成「主导市场、占据地位」，于是从「被情绪左右」的近义里找词，填 ruled、controlled 或 judged；没有锁定 be dominated by anxiety 这一整块——情绪压倒心思的固定说法。"
+  },
+  "emerge": {
+   "issue": "原干扰项 stood out 与 emerged as 在「脱颖而出」义上同义（she finally stood out as the strongest candidate 成立），属真双解",
+   "options": [
+    {
+     "old": "stood out",
+     "text": "served",
+     "distractor_reason": "serve as 是高频搭配（serve as a bridge / serve as chairman），served as the strongest candidate 语法上站得住；但 serve as 是「充当、担任某一职务」，这个身份通常由指派产生，而句中 several failures、the final round 说的是一场选拔的胜出结果，要的是「最终成为」。测 E4 搭配 + E6 语境（把「搭配能接」当成「语义能通」）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生把 emerge 只当成「出现」，于是选 appeared；或按「崛起」的语感写 rose、served，忽略了 emerge as + 身份这一固定结构与句中训练、失败、决赛三轮铺垫的竞争线索。"
+  },
+  "indicate": {
+   "issue": "原干扰项 means 与 indicate 的「代表、象征」义同义（the red lantern means courage 语感完全成立），属真双解",
+   "options": [
+    {
+     "old": "means",
+     "text": "proves",
+     "distractor_reason": "prove 的宾语通常是说法、理论、能力（prove his ability），要的是证据；红灯笼与「勇气」之间不是证明关系，而是象征关系——挂一盏灯笼并不能证明谁有勇气。语法成立、语义关系错位。测 E2 语义关系（象征 vs 证明）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生只记 indicate＝「表明」，看到颜色、灯笼就顺手选 show、prove 或 mean，把「表明结论」和「象征某种品质」混成一件事，没有意识到这一义项要靠主语是象征物来判断。"
+  },
+  "mean": {
+   "issue": "原干扰项 intend 与 mean to do 的「打算」义同义（intend to finish 完全成立），属真双解",
+   "options": [
+    {
+     "old": "intend",
+     "text": "managed",
+     "distractor_reason": "manage to do 是「设法做成」，强调结果已经达成；本句后半 but a sudden change of the schedule delayed everything 说明报告没做成，managed 与结果直接矛盾。语法成立、语义相反。测 E2 语义方向（打算 vs 结果）+ E8 语气。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生只认得 mean＝「意味着」，看到 to do 就归到「表示」义，改填 plan、promise 或 managed；没有把 mean to do 当成「本来就打算、未必做成」这一整块，也没注意后半句说的是被耽搁。"
+  },
+  "observe": {
+   "issue": "原干扰项 honored 与 celebrated 都落在「纪念、庆祝」义上，the anniversary was honored / celebrated with a ceremony 完全正确；且 observe 的另两层义（观察、遵守）在句中根本没人考，两个同义项一起挤掉了本题的考点",
+   "options": [
+    {
+     "old": "honored",
+     "text": "obeyed",
+     "distractor_reason": "obey 是「遵守（规则、命令、法律）」，宾语须是规则一类；周年纪念日不是被遵守的对象，obeyed with a ceremony 也接不上——仪式不是服从的方式。语法成立、语义范畴错位。测 E1 义项错位：把 observe 的「遵守」义搬进「纪念」语境。"
+    },
+    {
+     "old": "celebrated",
+     "text": "noticed",
+     "distractor_reason": "notice 是「注意到、察觉」，是 observe「观察」义的近邻，宾语须是可被察觉的现象；周年纪念日不是被「注意」出来的，noticed with a ceremony 把仪式当成了注意的方式，语义关系断裂。测 E1 义项错位：把 observe 的「观察」义搬进来。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 observe＝「观察、注视」或「遵守」去理解，看到 was ______ with a ceremony 就认为 observe 讲不通，转而填 noticed（观察义）或 obeyed（遵守义）——这两个恰好是 observe 的另外两层义，也正是本题要分开的地方。"
+  },
+  "prove": {
+   "issue": "原干扰项 demonstrated 与 prove one's ability 的「显出本领」义几乎同义（demonstrate one's ability 是地道搭配），属真双解",
+   "options": [
+    {
+     "old": "demonstrated",
+     "text": "verify",
+     "distractor_reason": "verify 是「核实、查证」，宾语是事实、数据、说法，须逐项核对；verify one's ability 不是英语搭配——能力不能被核对，只能被显出。且句中 by designing… 是「用行动做出成果」，不是「拿证据核对」。语法成立、宾语类别与语义都不成立。测 E4 宾语类别 + E2。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 prove＝「证明、证实」去理解，认为「用一款滤水器证明自己的能力」需要证据，于是改选 confirmed 或 verify；也有人在 prove 与 approve 的拼写上失手。"
+  },
+  "result": {
+   "issue": "原干扰项 arose from 与 resulted from 的「源于」义同义（arose from 是现成说法），属真双解",
+   "options": [
+    {
+     "old": "arose from",
+     "text": "followed from",
+     "distractor_reason": "follow from 是逻辑推断的固定说法（it follows from this that…），主语须是结论、论断；「事故」是已发生的事件，不是从前提推出的结论。from 能接，但整句读成「事故由照明不足推断出来」。语法成立、语义关系错位。测 E4 搭配 + E2 语义关系。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 result＝「导致、造成」去理解，把介词选成 in；或只认得 result in / result from 两条搭配却把方向记反，误以为 from 后面跟的是结果。也有按「源于」的语感填 followed from 的，忽略了它是推断用语。"
+  },
+  "seek": {
+   "issue": "原干扰项 find 与 seek shelter 的「找到落脚处」义同义（find shelter 是英语里最常见的说法之一），属真双解",
+   "options": [
+    {
+     "old": "find",
+     "text": "rent",
+     "distractor_reason": "rent 的宾语是房屋、场地这类可租赁的不动产，须由出租方提供；句中 shelter 是学校临时改成的安置点，家庭是被安置而不是付费租用，rent 与「河水冲破堤坝、学校改成临时住所」的灾后语境冲突。语法成立、语义不成立。测 E2 语境 + E4 宾语类别。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 seek＝「寻求抽象目标」的熟悉义去理解，觉得 shelter 只是一处地方，改填 rent 或 look for；或被 search 的形近音近带偏。真正的锚点是灾难安置语境里 seek shelter 这一整块。"
+  },
+  "suspend": {
+   "issue": "原干扰项 postponed 与 suspended 的「暂停」义高度重合（postpone the launch 语感也通），属真双解",
+   "options": [
+    {
+     "old": "postponed",
+     "text": "cancelled",
+     "distractor_reason": "cancel 是「取消、作废」，指一件事被彻底终止、不再进行；本句 while engineers checked the design once more 与 work on the old plant stopped that week 都指向「核查期间的临时停住」，核查完还要继续。语法成立、语义强度过头。测 E2 语义精度（中止 vs 取消）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 suspend＝「悬挂」去读，或用 delayed、cancelled 这类泛化说法顶替——一个偏「晚点做」，一个偏「彻底作废」，都没有抓住「宾语是正在进行的事、while 从句表明只是暂停」这条判断锚点。"
+  },
+  "swing": {
+   "issue": "原干扰项 shift 与 swing towards 的「（局势）转向」义同义（the balance of power shifted sharply towards 完全成立），属真双解",
+   "options": [
+    {
+     "old": "shift",
+     "text": "drifted",
+     "distractor_reason": "drift 是「缓慢漂移、不知不觉地转向」，与句中 sharply（急剧地）在速度与力度上直接冲突；drift 也不带「天平突然倒向」这种格局剧变的意思。搭配成立（drift towards 是真实说法），语义与副词不相容。测 E8 语气程度搭配——副词与动词的语义要相配。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 swing＝「摆动、摇动」的熟悉义去理解，看到「天平、倒向」只想到「荡来荡去」，于是改填 tip、sway 或 drifted，把「形势的转向」误读成「立场的摇摆」。"
+  },
+  "address": {
+   "issue": "原干扰项 solve 与 address the problem 的「处理问题」义同义（solve the problem 是最熟的说法），属真双解",
+   "options": [
+    {
+     "old": "solve",
+     "text": "repeat",
+     "distractor_reason": "repeat 是「重复说、重复做」，宾语须是可复述的话语或可重演的动作；the problem of too much homework 是一类要处理的现象，不是可以复述的内容，repeat 还会与后面 which many teachers had also raised 撞车——提问题的是老师，不是学校在重复。语法成立、宾语类别不成立。测 E4 宾语类别。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 address＝「地址」或「演讲、致辞」的熟悉义去理解，看到主语是学校、宾语是问题就认为 address 讲不通，改填 assess 或 repeat；或压根没去调出 address the problem 这个词块。"
+  },
+  "conduct": {
+   "issue": "原干扰项 perform 与 conduct a survey 的「开展调查」义同义（perform a survey 在英语中成立），属真双解",
+   "options": [
+    {
+     "old": "perform",
+     "text": "took",
+     "distractor_reason": "take a survey 确实存在，但意思是「参加、参与一项调查」，主语是受访者；本句主语是 the research team，是调查的实施方，宾语后面还跟着 to find out how much water they used（研究目的），说明团队在「开展」。语法成立、施事角色相反。测 E2 施事角色（实施方 vs 参与方）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 conduct＝「行为、举止」的熟悉义去理解，认为 conduct 只能作名词，于是改选 took 或 confiscate；或受中文「做调查」的直译影响填 make，绕开了 conduct a survey 这个词块。"
+  },
+  "issue": {
+   "issue": "原干扰项 publish 与 issue a report 的「发布报道」义同义（publish a detailed report 完全讲得通），属真双解",
+   "options": [
+    {
+     "old": "publish",
+     "text": "covered",
+     "distractor_reason": "cover 在新闻语境里是「报道（事件）」，宾语须是事件、事故、会议这类可被报道的对象；a report 本身是报道的成品，报纸不能「报道一份报道」，cover 与 report 语义层级冲突。语法成立、宾语类别不成立。测 E4 宾语类别（把「报道」义套到成品上）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 issue＝「议题、争论点」的熟悉义去理解，觉得报纸「提出」报告要填 raise，或把 issue 当名词划掉；也会顺着「报道」去找 covered、submit。"
+  },
+  "consequence": {
+   "issue": "原干扰项 importance 与 of little consequence 的「无关紧要」义同义（of little importance to sb 完全讲得通），属真双解",
+   "options": [
+    {
+     "old": "importance",
+     "text": "important",
+     "distractor_reason": "important 是形容词，of little ___ 的框架必须填名词，of little important 语法上不成立；这属词性判断失误（E5），学生把「不重要」直接对译成 important 时最容易犯。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 consequence＝「结果、结局」的熟悉义去理解，看到「题目顺序」就认为 result / outcome 一类才对，把 consequence 整个划掉，改填 important 或 outcome；或根本没调出 of little consequence 这个词块。"
+  },
+  "criterion": {
+   "issue": "原干扰项 standard 与 criteria for measuring 的「衡量标准」义同义（the standard for measuring progress 语感完全通），属真双解",
+   "options": [
+    {
+     "old": "standard",
+     "text": "target",
+     "distractor_reason": "target 是「目标、指标值」，指要达到的具体数值（set a target of 20%）；句中说的是一套衡量标准要先定下来，不是先定一个要达成的数值，target 接 for measuring 会把「目标」和「尺子」混为一谈。语法成立、语义错位。测 E2 概念精度（尺度 vs 目标值）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 criterion＝「原则、准则」去理解，或用 target、measure 这类泛化说法顶替，没抓住 criteria for measuring… 的固定搭配与复数形式。"
+  },
+  "emphasis": {
+   "issue": "原干扰项 stress 与 emphasis 的「重音」义同义（the stress falls on the first syllable 是标准说法），属真双解",
+   "options": [
+    {
+     "old": "stress",
+     "text": "pressure",
+     "distractor_reason": "pressure 的「压力」义确实能配 fall on（the pressure falls on the young teachers），但那是「负担、责任落到谁身上」；音节上没有压力可言，读音的着力点是发音层面的重音。语法与搭配都成立、语义范畴错。测 E2 语义范畴（抽象负担 vs 发音着力点）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 emphasis＝「强调、着重」去理解，把「重音落在某音节」读成「强调点在某音节」，于是选 pressure、weight 这类「压力／分量」的词。"
+  },
+  "measure": {
+   "issue": "原干扰项 test 与 a measure of ability 的「衡量尺度」义同义（a true test of its ability 完全讲得通），属真双解",
+   "options": [
+    {
+     "old": "test",
+     "text": "prediction",
+     "distractor_reason": "prediction 是「预测」，指对尚未发生之事的推断；本句问的是「训练时长能不能当作能力的尺度」，谈的是当下的衡量而不是对未来的预判。语法与 of 搭配都成立、语义关系错位。测 E2 概念精度（衡量 vs 预测）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 measure＝「测量尺寸」的熟悉义去理解，看到「训练小时数」就认定是长度重量一类的量度，改填 indicator、prediction 或 measurement。"
+  },
+  "power": {
+   "issue": "原干扰项 ability 自述「the ability to keep his temper 完全讲得通」，但题干是 the ___ of keeping，ability 接不上 of doing——不是真双解，是校正层把语法算子写松了；保留选项，只把「讲得通」改成「结构不成立」的排除依据",
+   "options": [
+    {
+     "old": "ability",
+     "text": "ability",
+     "distractor_reason": "语义近但结构不成立：ability 只能接 to do 或 in doing（the ability to keep his temper），接不上 of keeping；本句是 the ___ of keeping，语法一过就出局。测 E4 固定搭配 + E5 词性词形——学生按「能力」这一层意思填它，却没检查介词结构。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 power＝「权力、势力」的熟悉义去理解，觉得「沉住气」谈不上权力就改填 ability；或被 power 与 powder 的形近音近带偏。"
+  },
+  "range": {
+   "issue": "原干扰项 chain 与 mountain range 的「山脉」义同义（a mountain chain 也表示山脉，语感完全通），属真双解",
+   "options": [
+    {
+     "old": "chain",
+     "text": "slope",
+     "distractor_reason": "mountain slope 指「山坡」，是山体的一侧斜面；本句 runs along the border 说的是连绵成列的一条山带，at its foot 还提示有「山脚」，山坡既不能沿边境绵延，也不会自带山脚。语法成立、语义范畴错位（山的局部 vs 整列山体）。测 E2 概念精度。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生只记得 range＝「范围、幅度」，看到 mountain 就想不起 range 还能作「山脉」，或者被 ridge、peak、slope 这些「山」类词分流。"
+  },
+  "subject": {
+   "issue": "原干扰项 citizens 与 ruled his subjects 的「臣民」义同义（ruled his citizens 语感完全通），属真双解",
+   "options": [
+    {
+     "old": "citizens",
+     "text": "lands",
+     "distractor_reason": "lands 指「领地、国土」，ruled his lands 是历史叙事里的真实说法；但后面 few of them dared to complain 的 them 必须指人——领地不会抱怨。语法成立、指代对象不成立。测 E2 概念精度（领土 vs 臣民）+ 指代一致性。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 subject＝「主题／科目」这一熟悉义去读，或用 lands、subordinates 顶替，错过了「君主—臣民」这一语境提示；也没注意后文 them 只能指人。"
+  },
+  "value": {
+   "issue": "原干扰项 principles 与 values 的「信奉的价值／原则」义同义（principles their grandparents held dear 字面顺、语体也匹配），属真双解",
+   "options": [
+    {
+     "old": "principles",
+     "text": "burdens",
+     "distractor_reason": "burden 是「负担、重担」，hold dear 是「珍视」，两者语义对立——人不会把负担当珍宝；本句要的是祖辈信奉、珍视的东西（价值观）。语法成立、语义自相矛盾。测 E2 语义对立 + E6 语境。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 value＝「价值、价钱」去理解，看到「祖辈」就想成遗产或价格；或用 virtues 这类近形词、burdens 这类「负重」词顶替，根本没认出 values 的「价值观」义。"
+  },
+  "volume": {
+   "issue": "原干扰项 capacity 与 volume 的「容积」义几乎同义（the capacity of the tank 完全讲得通），属真双解",
+   "options": [
+    {
+     "old": "capacity",
+     "text": "height",
+     "distractor_reason": "height 是「高度」，与体积、容量同属尺寸家族，语感上最容易被当成答案；但水箱装不下样品，卡住的是它能容纳的空间（长宽高共同决定），单说 height 太小并不等于装不下。语法成立、语义不精确。测 E2 概念精度（单一维度 vs 容积）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 volume＝「音量」的熟悉义去理解，觉得谈空间与音量无关就改填 height 或 weight；或受中文「体积／重量」不分的影响误选 weight。"
+  },
+  "appeal": {
+   "issue": "原干扰项 attraction 与 appeal 的「吸引力」义同义（an immediate attraction to viewers 字面完全通），属真双解",
+   "options": [
+    {
+     "old": "attraction",
+     "text": "meaning",
+     "distractor_reason": "meaning 是「意义、含义」，an immediate meaning to viewers 形式上能成立，指「对观众有直接的意义」；但本句说的是纪录片对观众产生的「吸引力」，观众甚至没听说过那座岛，谈不上意义，immediate 修饰的也是打动人的力度而非理解速度。语法成立、语义偏移。测 E2 一词多义混淆。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 appeal＝「呼吁、请求」去理解，看见 to viewers 就以为后面该接动作或 for help，转而选 call、plea 或 meaning；或只把 appeal 认作动词「吸引」，想不到它还有名词义「吸引力」。"
+  },
+  "capacity": {
+   "issue": "原干扰项 ability 与 the capacity to do 的「能力」义同义（have the ability to keep up 完全正确），属真双解",
+   "options": [
+    {
+     "old": "ability",
+     "text": "time",
+     "distractor_reason": "have the time to do 是「有时间做」，学生看到「跟不上阅读清单」容易想到「没时间读」；但本句给出的对策是每周加开两次辅导课——时间不够的对策是减量，加课只会更占时间，说明卡住的是能力而不是时间。语法成立、与后文逻辑冲突。测 E6 语境逻辑。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 capacity＝「容量、容积」去理解，觉得人不可能有容量，于是把正确项直接排除，改选 time 或 capability；也有人在 capacity 与 capability 的拼写上失手。"
+  },
+  "major": {
+   "issue": "原干扰项 subject 与 switch one's major 的「主修专业」义同义（英式 switch one's subject 也讲得通），属真双解",
+   "options": [
+    {
+     "old": "subject",
+     "text": "interest",
+     "distractor_reason": "switch one's interest to 语法成立，指「兴趣转向」；但本句 After a year of physics 说的是学业安排，switched his ___ to computer science 要的是一个可注册、可更改的学业身份，兴趣转向不需要「学了一年物理」这个前提，也解释不了 a choice that finally suited his way of thinking（一次终于合了思维方式的选择）。语义层级不同。测 E2 概念精度（兴趣 vs 专业）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 major＝「主要的、重大的」去理解，看到 his 后面接 to + 学科名就断定 major 讲不通，转而选 field 或 interest；或把 major 与 minor 记反。"
+  },
+  "principle": {
+   "issue": "原干扰项 law 与 works on a principle 的「原理」义同义（a law that had been known for years 是地道说法），属真双解",
+   "options": [
+    {
+     "old": "law",
+     "text": "formula",
+     "distractor_reason": "formula 是「公式、配方」，指一组可代入计算的符号或配比；本句 works on a ______ 谈的是装置运行的道理（the principle of…），公式只是它的表达形式而不是它本身，且 never put to practical use 说的是「道理一直没被用起来」，公式本身无法「被用起来」。语法成立、语义范畴错位。测 E2 概念精度（原理 vs 公式）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 principle＝「原则、准则」去理解，觉得「机器依据做人的原则运作」说不通，就把正确项排除，改选 theory 或 formula；也有人在 principle 与 principal 的拼写上失手。"
+  },
+  "setting": {
+   "issue": "原干扰项 level 与 privacy setting 的「（设备）设定档位」义同义（privacy level 讲得通），属真双解",
+   "options": [
+    {
+     "old": "level",
+     "text": "button",
+     "distractor_reason": "button 是「按钮」，指界面上可点的实体控件；本句说的是手机上可以调的那一档隐私参数，privacy button 不是设备语境的固定说法，button 也不含「档位、设定值」的意思。语法成立、语义不精确。测 E2 概念精度（控件 vs 设定项）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 setting＝「环境、背景、场合」去理解，看到手机、隐私就觉得 setting 讲不通，于是改选 button、option 或 policy 这类带设备或隐私色彩的词。"
+  },
+  "former": {
+   "issue": "原干扰项 first 与 the former 的「前者」义同义（the first is cheaper 完全讲得通），属真双解",
+   "options": [
+    {
+     "old": "first",
+     "text": "second",
+     "distractor_reason": "the second 指「第二个」，在本句就等于 the latter（后提到的那一个）；句末已经说 while the latter is more attractive，若空格填 second，前半句与后半句就都在描述同一个方案，比较结构塌掉。语法成立、指代逻辑冲突。测 E2 指代一致 + E4 词块（the former / the latter 成对使用）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 former＝「以前的、先前的」去理解，认为句末已经出现 latter 就不该再出现 former，于是填 previous 或 second；或把 former／latter 一组词记反，直接选 latter。"
+  },
+  "right": {
+   "issue": "原干扰项 just 在 just now＝「刚才」上与 right now＝「马上」方向相反，但学生按「快点来现在」读得通，语感排不掉；属词块层面的真双解",
+   "options": [
+    {
+     "old": "just",
+     "text": "back",
+     "distractor_reason": "come back 是「回来」，暗含之前来过、离开后再返回；本句是号召大家「前来占座」，此前并没有来过，back 与「开场前赶来」的语境冲突。语法成立、语义前提不成立。测 E2 语义前提 + E4 词块。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 right＝「正确的」去读，或被 just now「刚才」这个词块带偏，或顺手写成 come back now；没有意识到 right now 是「立刻」这个固定副词短语。"
+  },
+  "characteristic": {
+   "issue": "原干扰项 typical 与 be characteristic of 结构完全平行、语义同义（be typical of this old town 是真实搭配），属真双解",
+   "options": [
+    {
+     "old": "typical",
+     "text": "proud",
+     "distractor_reason": "be proud of 是学生最熟的高频短语，看到 of 会条件反射；但 proud 的主语必须是人或有情感的主体，本句形式主语 it 后面接的是 that 从句陈述的事实，事实不会「为古镇骄傲」。语义主体错位。测 E4 搭配反射 + E2 主体判断（把「介词能接」当成「语义能通」）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生把 characteristic 一律当名词「特征」读，看到 of 就以为要填 the feature of…；或凭 be proud of、be symbolic of 这类搭配反射把 characteristic 排掉，忘了 be characteristic of 是一整块要背。"
+  },
+  "elegant": {
+   "issue": "原干扰项 ingenious 与 an elegant way 的「简洁巧妙」义同义（such an ingenious way 完全成立），属真双解",
+   "options": [
+    {
+     "old": "ingenious",
+     "text": "complex",
+     "distractor_reason": "complex 是「复杂的」，与后半句 his method needed only a few lines of code（只要几行代码）直接冲突——几行代码恰恰说明办法简单。语法与 such a…that 结构都成立、语义相反。测 E6 语境推断（把「解决难题」误当成「办法复杂」）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生只记得 elegant＝「优雅、漂亮」，于是被 graceful、efficient、complex 这些近义或反义词带走，没有根据被修饰对象（办法）与后文线索锁定「简洁巧妙」这一义项。"
+  },
+  "flat": {
+   "issue": "原干扰项 dull 与 flat 的「平淡乏味」义同义（so dull that… 是最自然的说法），属真双解",
+   "options": [
+    {
+     "old": "dull",
+     "text": "famous",
+     "distractor_reason": "famous 是「著名的」，属正面评价，与后半句 even the band itself seemed to lose interest（连乐队自己都没了兴致）逻辑相反——出名不会让人失去兴趣。语法成立、语义方向相反。测 E2 语义方向 + E6 语境推断。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 flat＝「平坦的、水平的」去理解，觉得「音乐会的后半段很平坦」说不通，就把正确项排除，改选 monotonous 或 famous；也有人在 flat 与 fleet 的拼写上失手。"
+  },
+  "particular": {
+   "issue": "原干扰项 anxious 自述「is anxious about the freshness 完全讲得通」；担心变质与「讲究到两天就扔」在语篇上能自洽，属边缘真双解",
+   "options": [
+    {
+     "old": "anxious",
+     "text": "curious",
+     "distractor_reason": "be curious about 是「对……好奇」，宾语须是未知的、想了解的事；本句 about the freshness 说的是她做菜时守的一条标准，不是她想打听的信息，好奇也解释不了「放两天就扔」这种带成本的挑剔。语法成立、语义范畴错位。测 E4 搭配反射 + E2 语义范畴。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 particular＝「特定的、具体的」这个最熟的核心义去理解，认不出 be particular about＝「对…过分挑剔、讲究」，于是选了 specific、strict 或 curious。"
+  },
+  "phase": {
+   "issue": "原干扰项 steps 与 in phases 的「分步／分阶段」义同义（carried out in steps 完全讲得通），属真双解",
+   "options": [
+    {
+     "old": "steps",
+     "text": "advance",
+     "distractor_reason": "in advance 是「提前、预先」，指时间上先做；本句说的是把一项工程拆成若干段落依次推进（so the road can stay open throughout），不是提前动工。语法与 in + 名词结构都成立、语义维度不同（时间 vs 分段）。测 E4 词块 + E2 语义维度。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 phase＝「阶段、时期（名词）」去理解，觉得 in 后面就该是「阶段」这个普通名词，于是填 advance；或只认得单数 phase 与动名词 phasing，填不出复数形式的 in phases。"
+  },
+  "spectacular": {
+   "issue": "原干扰项 spectacular sight 与 a spectacular success 里的 spectacular 同词不同义，但 a spectacular sight 字面完全说得通，学生按「壮观」选它句子也成立，属真双解",
+   "options": [
+    {
+     "old": "spectacular sight",
+     "text": "spectacular failure",
+     "distractor_reason": "spectacular failure 是真实搭配（a spectacular failure＝一败涂地），语法与冠词都成立；但后半句 three other schools have asked to join next year 说明活动办得受欢迎，不可能是一场失败。语义方向相反。测 E6 语境推断（把 spectacular 的「壮观」直接当成正面评价，忘了它修饰 failure 时是「惨败」）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 spectacular＝「壮观、宏伟的」去理解，觉得运动日人多自然联想到「场面壮观」，于是选 major spectacle 或 spectacular failure；或用 complete success 这类泛化说法顶替固定搭配。"
+  },
+  "content": {
+   "issue": "原干扰项 satisfied 与 be content with 的「知足」义同义（be satisfied with what one has 完全正确），属真双解",
+   "options": [
+    {
+     "old": "satisfied",
+     "text": "familiar",
+     "distractor_reason": "be familiar with 是「熟悉、了解」，宾语是知识、环境、做法；本句 with what he had 后面跟着 and asked for nothing more，讲的是对已有之物的态度（知足），不是熟悉程度——熟悉一样东西并不妨碍人想要更多。语法成立、语义不构成因果。测 E4 搭配 + E2 语义关系。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 content＝「内容、实质」或「含量」去理解，看到 be 就不敢选它，改选 comfortable 或 familiar；或把词族里的 contented 当成 content 直接搬进 be ______ with 的结构。"
+  },
+  "access": {
+   "issue": "原干扰项 use 与 access resources 的「取用资源」义同义（use the same books 完全讲得通），属真双解",
+   "options": [
+    {
+     "old": "use",
+     "text": "afford",
+     "distractor_reason": "afford 是「买得起、负担得起」，宾语须是花钱才能得到的东西，主语要有支付能力；本句的主语是 the new online service（在线服务），它不替老师付钱，服务能提供的是「接触、取用」而不是「买得起」。语法成立、主语能力错位。测 E2 语义关系（服务提供 vs 支付能力）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 access＝「通道、入口」去理解，觉得 access books 不成搭配，转而选 obtain 或 afford；或反向地，把 access 固定想成「访问系统」，认不出它也能接 books、materials 这类资源。"
+  },
+  "bear": {
+   "issue": "原干扰项 shoulder 与 bear the duty 的「承担责任」义同义（shoulder the duty 完全正确），属真双解",
+   "options": [
+    {
+     "old": "shoulder",
+     "text": "face",
+     "distractor_reason": "face 是「面对、正视」，宾语是困难、事实、后果这类需要直面的对象；duty 是要负起来的担子，face the duty 只表「正视」，不含「扛起来」这层。语法成立、语义强度不足。测 E2 语义精度（面对 vs 承担）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生把 bear 只记成「忍受、熊」，于是选 endure 或干脆排除；或用 face、accept 这类「担起来」的近似说法顶替，没有意识到 bear the responsibility 是作文高频搭配。"
+  },
+  "case": {
+   "issue": "原干扰项 charge 在 the charge against sb 上成立，且与 case 同属司法词汇，学生把两者当同一件事，属真双解",
+   "options": [
+    {
+     "old": "charge",
+     "text": "scene",
+     "distractor_reason": "the murder scene 是「谋杀现场」，是真实搭配，学生看到 murder 最容易条件反射填 scene；但本句 to be reopened 的对象是整桩案件的卷宗，a fresh team would review the old evidence 说的是重审旧证据，不是重返现场勘查。语法成立、语义对象错位。测 E4 搭配（reopen 的宾语）+ E6 语境。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 case＝「情况、事例」的泛化义去理解，看到 murder 就想「凶杀事件」而不敢选 case；或把 case 与 trial、scene 混为一谈，只凭语感挑一个听起来像法律或现场的。",
+   "explanation_replaces": [
+    [
+     "charge（指控）只会被撤销，不会被重启；",
+     "scene（现场）说的是地点，重开现场只是重新勘查，不等于重启整桩案子的卷宗；"
+    ]
+   ]
+  },
+  "category": {
+   "issue": "原干扰项 levels 与 price categories 的「价格档次」义同义（three separate price levels 完全讲得通），属真双解",
+   "options": [
+    {
+     "old": "levels",
+     "text": "figures",
+     "distractor_reason": "figure 是「数字、数值」，a price figure 指一个具体金额；本句 in three separate price ___ 说的是分成三个档次出售，most buyers look at the lowest one first 也说明是排出来的等次，不是三个价格数字——数字没有「档」的含义。语法成立、语义范畴错位。测 E2 概念精度。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生把 category 一律读成「类别」，于是按「价位、档次」的语感写 ranges、brackets 或 figures，忽略了三档并存的语境线索和 price categories 这一固定说法。"
+  },
+  "challenge": {
+   "issue": "原干扰项 questioned 与 challenge his conclusion 的「质疑结论」义同义（question the conclusion 完全是自然英语），属真双解",
+   "options": [
+    {
+     "old": "questioned",
+     "text": "ignored",
+     "distractor_reason": "ignore 是「忽视、不理会」，与后半句 and the debate began again 直接冲突——不理会一个结论不会引发新一轮辩论，恰恰是正面提出质疑才会。语法成立、因果链断裂。测 E2 语义方向 + E6 语境逻辑。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生把 challenge 只当成名词「挑战、难题」或动词「向……发起挑战」，看到「结论、说法」就不敢选；或看到「反驳」就想到 question、refute 这类更熟的说法，把固定搭配 challenge his conclusion 整个放掉。"
+  },
+  "concern": {
+   "issue": "原干扰项 worry 与 a growing concern 的「令人担心的事」义同义（a growing worry 本身就是自然英语），属真双解",
+   "options": [
+    {
+     "old": "worry",
+     "text": "need",
+     "distractor_reason": "need 的固定结构是 a growing need for + 事物（对某物的需求），本句空后是 for young couples（人），读成「对年轻情侣与日俱增的需求」把人变成了被需求的对象，语义关系整个翻过来。语法成立、介词宾语的语义角色错位。测 E4 搭配（need for sth）+ E2 语义角色。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 concern＝「忧虑、担心的情绪」去理解，觉得 a growing 后面接情绪更顺，就改选 need 或 challenge，而不知道 a growing concern for sb 是「日益成为某人关注的事」这一固定说法。",
+   "explanation_replaces": [
+    [
+     "worry 后面接 that 从句（a growing worry that…）或 about，challenge 后面接 to（a challenge to sb），只有 concern 才配 for someone。",
+     "need 的结构是 a growing need for + 事物（对某物的需求），challenge 后面接 to（a challenge to sb），只有 concern 才配 for someone（对某人而言值得关注的事）。"
+    ]
+   ]
+  },
+  "convey": {
+   "issue": "原干扰项 transport 与 convey goods 的「运送」义同义（transport goods 是真实说法），属真双解",
+   "options": [
+    {
+     "old": "transport",
+     "text": "load",
+     "distractor_reason": "load 是「装货、装载」，固定结构是 load goods onto / into a cart，重心在「往车上装」这一动作；本句 from the back warehouse to the front counter 说的是两点之间的「运送」，saving the workers hours of carrying 也点明省的是搬运路程，不是装车。语法上 load goods 能成立，但与 to the front counter 的方向结构冲突。测 E4 搭配（load onto）+ E2 语义重心。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生把 convey 一律读成「表达、传达」，于是按「搬运」的语感选 carry 或 load；或者反其道而行用 express 去填，忽略宾语是 goods 这一判断锚点。"
+  },
+  "develop": {
+   "issue": "原干扰项 catch 与 develop diabetes 的「患上（病）」义同义（she had caught diabetes 对学生而言完全讲得通），属真双解",
+   "options": [
+    {
+     "old": "catch",
+     "text": "fought",
+     "distractor_reason": "fight 是「与……斗争」，宾语可以是疾病，但语义是「主动抗争」——需要治疗、改变习惯；本句 without ever feeling ill or changing her habits at all 恰恰说明她既没抗争也没改变，fought 与后半句直接矛盾。语法成立（had fought）、语义方向冲突。测 E6 语境逻辑 + E2（抗争 vs 已在体内形成）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 develop＝「发展、进步、开发」的熟义去理解，认为 develop 只能接城市、技术、经济；或一见「患病」就抢着填 suffer、contract 或 fought，把 develop 与疾病搭配这个高考固定用法整个漏掉。",
+   "explanation_replaces": [
+    [
+     "catch 只接感冒、流感这类传染来的小病；",
+     "fought 说的是「与疾病抗争」，需要治疗和改变习惯，与句中 never feeling ill 矛盾；"
+    ]
+   ]
+  },
+  "exploit": {
+   "issue": "原干扰项 experience 与 a remarkable exploit 的「事迹」义在语篇上可互换（a remarkable experience 完全成立），属真双解",
+   "options": [
+    {
+     "old": "experience",
+     "text": "task",
+     "distractor_reason": "task 是「任务、差活」，指被指派或必须完成的工作；本句是自发去爬塔，故事被反复讲述是因为这件事本身了不起，不是因为它是一项任务。语法成立、语义关系错位。测 E2 概念精度（任务 vs 功绩）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 exploit＝「利用、剥削」去读，一看到名词就想到 exploration、accomplishment 或 task，错过了 a remarkable exploit 这一固定块。"
+  },
+  "impact": {
+   "issue": "原干扰项 effect 与 the impact on his head 的「作用」义同义（the effect on the boy's head 语义完全成立），属真双解",
+   "options": [
+    {
+     "old": "effect",
+     "text": "pain",
+     "distractor_reason": "pain 是「疼痛」，是受伤后的症状；本句把它描述成 memory loss 的原因，因果位置倒了——疼痛不会造成失忆，是造成失忆的那一下同时带来疼痛。语法与介词 on 都成立、因果角色错位。测 E6 逻辑 + E2（症状 vs 致伤事件）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 impact＝「影响、作用」的熟悉义去理解，一看到「头部、原因」就选 pain 或 injury，或干脆不敢选 impact；也容易被 impact 与 impair 的形近词带偏。",
+   "explanation_replaces": [
+    [
+     "impact、effect、mark 都能接",
+     "impact、pain、mark 都能接"
+    ]
+   ]
+  },
+  "input": {
+   "issue": "原干扰项 enter 与 type 都是「把文字录进方框」的正确英语（enter / type your name into the boxes 完全成立），属真双解；input 题靠同义动词都能做对",
+   "options": [
+    {
+     "old": "enter",
+     "text": "fill",
+     "distractor_reason": "fill 的固定结构是 fill in / fill out（fill in your name），fill sth into a box 不成立；学生受中文「把名字填进框里」影响最容易写 fill…into，属介词结构缺失。测 E4 搭配（fill in vs input into）。"
+    },
+    {
+     "old": "type",
+     "text": "stamp",
+     "distractor_reason": "stamp 是「盖章、踩」，宾语是印章、日期或脚，压不出姓名与学号这类字符信息；stamp sth into 在「把日期盖进表格」里能成立，但对象换成人名就语义错位。测 E2 宾语类别 + E4 搭配。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生把 input 一律读成「投入（资金、设备、人力）」，于是选 put 这类说法；或被 fill…into、stamp 这些看似「填进去」的表达带走，没有想起 input information / input a password 这组固定搭配。"
+  },
+  "interest": {
+   "issue": "原干扰项 attract 与 interest sb 的「使感兴趣」义同义（attract readers 是最自然的英语），属真双解",
+   "options": [
+    {
+     "old": "attract",
+     "text": "invite",
+     "distractor_reason": "invite 是「邀请」，主语通常是人或机构，宾语是被邀请者，后面要接 to do / to + 场合；本句的主语是 talks（谈话内容），谈话不会「邀请读者」，far more 比较的也是吸引程度，invite 无法承接这种程度比较。语法成立、施事与语义都不成立。测 E2 语义关系。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生只认得 be interested in，不认识 interest 作动词「使…感兴趣」；于是改选 please、amuse 或 invite 这类熟词。"
+  },
+  "point": {
+   "issue": "原干扰项 issue 与 on this point 的「在这一点上」义同义（on this issue 语感完全通），属真双解",
+   "options": [
+    {
+     "old": "issue",
+     "text": "aspect",
+     "distractor_reason": "aspect 是「方面」，英语里说 in this aspect / from this aspect，不说 on this aspect；学生受中文「在这个方面」直译影响最容易写 on，介词一错结构就不成立。测 E4 介词搭配（on this point vs in this aspect）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 point＝「点／分数」的第一义去排除，或者用 matter、aspect 这类大词替代「分歧点」，错过了 on this point 的固定说法。"
+  },
+  "present": {
+   "issue": "原干扰项 submitted 与 present findings to the panel 的「呈递」义同义（submit findings to a committee 完全正确），属真双解",
+   "options": [
+    {
+     "old": "submitted",
+     "text": "published",
+     "distractor_reason": "publish 是「出版、发表」，固定搭配是 publish findings in a journal / on a website，宾语后面不接 to + 人；本句 to the panel 要求一个「呈递、交付给某人」的动词，publish 的发布对象是媒介而不是评审团。测 E4 搭配（publish in vs present to）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生把 present 读成「目前的」「出席的」，于是在「呈递成果」这一场景里改选 reported 或 published 这类泛化说法，或被形近词 prevented 带偏。"
+  },
+  "replace": {
+   "issue": "原干扰项 supersede 与 replace 的「取代」义同义（语感完全通）；change 则不是真双解——change A with B 不成立，只需把「语义完全说得通」的自述改成介词排除依据",
+   "options": [
+    {
+     "old": "supersede",
+     "text": "remove",
+     "distractor_reason": "remove 是「移除、拆除」，只描述把旧灯拿走这一半动作，不含「用新灯补上」；本句 with energy-saving ones 要求一个能同时交代「换掉旧的、换上新」的动词，remove 与 with 短语拼在一起会读成「用节能灯把旧灯搬走」。语法成立、语义只覆盖一半。测 E2 语义完整性。"
+    },
+    {
+     "old": "change",
+     "text": "change",
+     "distractor_reason": "学生看到「换」的第一反应就是 change；但 change A with B 不成立——change 只接 change A into B 或 change A for B，本句介词是 with，结构一错整句就塌。测 E4 搭配缺失（母语「把 A 换成 B」的直译）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生把 replace 一律读成「取代、顶替」，听到「换」就想到 succeed 或 remove；或者换成中文母语式的 change……with，没有意识到 change 不能接 with。"
+  },
+  "state": {
+   "issue": "原干扰项 condition 与 in a poor state 的「状况」义同义（in a poor condition 讲得通），属真双解",
+   "options": [
+    {
+     "old": "condition",
+     "text": "position",
+     "distractor_reason": "position 是「位置、方位」，in a poor position 指「处在不利的位置」；本句 may have to be closed for repairs 说的是桥的破损程度，不是它在地图上的位置，位置好坏也解释不了封闭维修。语法成立、语义范畴错位。测 E2 概念精度（位置 vs 状况）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 state＝「国家／州」的第一义去理解，或用 status、position 这类近义词顶替，忽略了 in a poor state 这一固定说法。"
+  },
+  "assumption": {
+   "issue": "甲类清单外的明确双解：acceptance of responsibility 是标准搭配，her acceptance of responsibility changed the way the team worked 完全成立，与本句答案 assumption of responsibility 在句中同义",
+   "options": [
+    {
+     "old": "acceptance",
+     "text": "share",
+     "distractor_reason": "a share of responsibility 指「责任中她那一份」，是分摊到个人的量；本句 changed the way the whole team worked 与 no longer had to check every step 说的是她把整个项目的职权接了过来，不是分到一份责任。语法与 of 搭配都成立、语义范畴错位（分摊份额 vs 整体接管）。测 E2 概念精度。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生把 assumption 一律读成「假定、假设」，于是被 view、presumption 这类表示「想法」的词带走；「分摊到的那份责任」也像答案，容易选 share。忽略 assumption of responsibility / of power 这一层「接管、承担」的义项。"
   }
+ },
+ "rounds": {
+  "r1": "同义词级 11 处",
+  "r2": "甲类 57 处 / 54 题"
  }
 }
