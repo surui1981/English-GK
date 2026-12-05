@@ -3,15 +3,22 @@
 """
 《熟词僻义 100 题专项训练册》电子版生成器（reportlab 原生排版，非 HTML 转印）
 
-环境说明：本机无 node / playwright / poppler，HTML→PDF 路线不可用，
-故改用 reportlab 直接排版（中文用系统 STHeiti 嵌入，英文同一字体）。
+环境说明：HTML→PDF 路线依赖 node / playwright / poppler，不一定具备，
+故用 reportlab 直接排版。字体按平台依次探测（见 FONT_CANDIDATES），
+可用环境变量 BOOK_FONT_SERIF / BOOK_FONT_SANS 指定 .ttf 或 .ttc 路径覆盖：
+  正文宋体（Song）、标题黑体（Sans），英文随同一字体。
 
 输入：data/product/shici_book.json（由 tools/build_book.py 装配）
 输出：output/熟词僻义100题专项训练册.pdf
+      output/熟词僻义100题专项训练册-免费体验3题.pdf
 
 结构：
-  封面 → 使用说明 + 目录（可点击）→ 5 个教学单元（题目页）→ 答案速查表
-      → 逐题解析 → 义项速查表 → 7 天打卡表
+  封面 → 使用说明（含义项层级 / 错因编码）→ 目录（可点击，带书签）
+      → 5 个教学单元（题目页）→ 答案速查表 → 逐题解析 → 义项速查表
+      → 7 天打卡表
+
+页码口径：封面不计入页脚，正文页脚从 1 开始；目录条目取同一口径，
+即目录写的页号 = 页脚印的页号（2026-12-05 修正，原目录比页脚大 1）。
 """
 import json
 import os
@@ -25,7 +32,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import (BaseDocTemplate, Frame, KeepTogether, NextPageTemplate,
+from reportlab.platypus import (BaseDocTemplate, Frame, Image, KeepTogether, NextPageTemplate,
                                 PageBreak, PageTemplate, Paragraph, Spacer, Table,
                                 TableStyle)
 from reportlab.platypus.tableofcontents import TableOfContents
@@ -49,6 +56,21 @@ def pricing_line(meta):
     return "分档定价：" + "　|　".join(parts)
 
 
+def book_stats_line(book):
+    """使用说明里的统计句：全部从数据算。
+
+    原先是硬编码「基础 15 题 / 中等 55 题 / 较难 30 题」和固定的题型清单，
+    题目一换，文案就和数据打架。这里只认 meta.stats，改题不改变文案口径。
+    """
+    st = book["meta"]["stats"]
+    diff = st.get("difficulty") or {}
+    dparts = [f"{DIFF_LABEL[k]} {diff[k]} 题" for k in ("easy", "mid", "hard") if diff.get(k)]
+    car = st.get("carrier") or {}
+    cparts = [CARRIER_LABEL[k] for k in ("C1", "C2", "C3", "C4", "C5", "C6") if car.get(k)]
+    return (f"本册共 {len(book['units'])} 个单元，难度分布 " + " / ".join(dparts)
+            + "；题目语境取自 " + "、".join(cparts) + "。")
+
+
 class Paragraph(Paragraph):
     """统一做「数字 + 量词」不换行处理的 Paragraph"""
 
@@ -61,6 +83,31 @@ SRC = os.path.join(ROOT, "data", "product", "shici_book.json")
 OUT_DIR = os.path.join(ROOT, "output")
 OUT = os.path.join(OUT_DIR, "熟词僻义100题专项训练册.pdf")
 OUT_SAMPLE = os.path.join(OUT_DIR, "熟词僻义100题专项训练册-免费体验3题.pdf")
+
+# ── 购买入口（免费样张末页）───────────────────────────────────────────
+BOOK_URL = "https://shici-english-gk.app.workbuddy.host/?sharecode=MHWZWG6UL4"
+PAY_QR = os.path.join(ROOT, "app", "assets", "pay-qr.jpg")
+
+# ── 字体：按平台依次探测，环境变量可覆盖 ──────────────────────────────
+# 每项为 (路径, ttc 子字体序号)；.ttf 填 0。顺序即优先级。
+# BOOK_FONT_SERIF / BOOK_FONT_SANS 指定单个 .ttf 或 .ttc 时按子字体 0 读取。
+FONT_CANDIDATES = {
+    "serif": [
+        (os.environ.get("BOOK_FONT_SERIF", ""), 0),
+        ("C:/Windows/Fonts/STSONG.TTF", 0),
+        ("C:/Windows/Fonts/simsun.ttc", 0),
+        ("/System/Library/Fonts/Supplemental/Songti.ttc", 0),
+        ("/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc", 0),
+    ],
+    "sans": [
+        (os.environ.get("BOOK_FONT_SANS", ""), 0),
+        ("C:/Windows/Fonts/simhei.ttf", 0),
+        ("/System/Library/Fonts/STHeiti Medium.ttc", 1),
+        ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 0),
+    ],
+}
+FONT_SERIF = "BookSerif"
+FONT_SANS = "BookSans"
 
 # ── 颜色（1 强调色 + 灰阶，琥珀仅用于难度标记）────────────────────────
 INK = colors.HexColor("#111c18")
@@ -85,50 +132,70 @@ CARRIER_LABEL = {"C1": "阅读理解", "C2": "完形填空", "C3": "语法填空
                  "C4": "应用文写作", "C5": "读后续写", "C6": "七选五"}
 
 
+def _pick_font(kind):
+    for path, idx in FONT_CANDIDATES[kind]:
+        if path and os.path.exists(path):
+            return path, idx
+    env = "BOOK_FONT_SERIF" if kind == "serif" else "BOOK_FONT_SANS"
+    raise SystemExit(
+        "缺少中文字体（%s）。三种解法：\n"
+        "  1) 用环境变量指定：%s=/path/to/font.ttf\n"
+        "  2) Windows 装宋体 + 黑体（STSONG.TTF / simhei.ttf 随系统自带）\n"
+        "  3) macOS 装 Supplemental 字体（Songti.ttc / STHeiti）" % (kind, env))
+
+
 def register_fonts():
-    """系统字体嵌入：STHeiti 简体中文子字体。"""
-    pairs = [
-        ("/System/Library/Fonts/STHeiti Medium.ttc", 1, "HeiM"),
-        ("/System/Library/Fonts/STHeiti Light.ttc", 1, "HeiL"),
-    ]
-    for path, idx, alias in pairs:
-        if not os.path.exists(path):
-            raise SystemExit(f"缺少中文字体: {path}")
-        pdfmetrics.registerFont(TTFont(alias, path, subfontIndex=idx))
-    pdfmetrics.registerFontFamily("HeiM", normal="HeiM", bold="HeiM")
-    pdfmetrics.registerFontFamily("HeiL", normal="HeiL", bold="HeiM")
+    """嵌入字体：正文宋体 + 标题黑体。
+
+    中文没有合成粗体——`<b>` 若映射到同一字重等于没加粗。所以正文族的 bold
+    指向黑体：宋体里需要强调的标签（考场动作、选项字母、解析里的干扰项）
+    自动变成黑体，靠字面区分，而不是靠看不见的 weight 属性。
+    """
+    serif = _pick_font("serif")
+    sans = _pick_font("sans")
+    pdfmetrics.registerFont(TTFont(FONT_SERIF, serif[0], subfontIndex=serif[1]))
+    pdfmetrics.registerFont(TTFont(FONT_SANS, sans[0], subfontIndex=sans[1]))
+    pdfmetrics.registerFontFamily(FONT_SERIF, normal=FONT_SERIF, bold=FONT_SANS,
+                                  italic=FONT_SERIF, boldItalic=FONT_SANS)
+    pdfmetrics.registerFontFamily(FONT_SANS, normal=FONT_SANS, bold=FONT_SANS,
+                                  italic=FONT_SANS, boldItalic=FONT_SANS)
+    return serif[0], sans[0]
 
 
 def S(name, **kw):
-    base = dict(name=name, fontName="HeiL", fontSize=9.4, leading=14.2,
+    base = dict(name=name, fontName=FONT_SERIF, fontSize=9.6, leading=14.5,
                 textColor=INK, spaceBefore=0, spaceAfter=0)
     base.update(kw)
     return ParagraphStyle(**base)
 
 
 def build_styles():
+    """宋体的 x-height 比黑体小，同字号看着更小；正文与解析字号上浮约 0.3pt、
+    行距同步加宽，保证换成宋体后纸面观感不弱于改版前。表格列宽固定，字号不动。"""
     return {
-        "cover_title": S("cover_title", fontName="HeiM", fontSize=30, leading=40,
+        "cover_title": S("cover_title", fontName=FONT_SANS, fontSize=30, leading=40,
                          alignment=TA_LEFT),
         "cover_sub": S("cover_sub", fontSize=13.5, leading=21, textColor=INK2),
-        "cover_kicker": S("cover_kicker", fontName="HeiM", fontSize=9.5, leading=14,
+        "cover_kicker": S("cover_kicker", fontName=FONT_SANS, fontSize=9.5, leading=14,
                           textColor=ACCENT),
         "cover_body": S("cover_body", fontSize=10, leading=16.5, textColor=INK2),
-        "h1": S("h1", fontName="HeiM", fontSize=17, leading=24, spaceBefore=0,
+        "h1": S("h1", fontName=FONT_SANS, fontSize=17, leading=24, spaceBefore=0,
                 spaceAfter=4),
-        "h2": S("h2", fontName="HeiM", fontSize=12.6, leading=18, spaceBefore=7,
+        "h2": S("h2", fontName=FONT_SANS, fontSize=12.6, leading=18, spaceBefore=7,
                 spaceAfter=3),
-        "body": S("body", fontSize=9.6, leading=15.2),
-        "body_s": S("body_s", fontSize=8.8, leading=13.4, textColor=INK2),
-        "lead": S("lead", fontSize=10.4, leading=17.4, textColor=INK2),
-        "q": S("q", fontSize=9.8, leading=15),
-        "q_cn": S("q_cn", fontSize=9.2, leading=14, textColor=INK2),
+        "body": S("body", fontSize=9.9, leading=15.6),
+        "body_s": S("body_s", fontSize=9.0, leading=13.8, textColor=INK2),
+        "lead": S("lead", fontSize=10.6, leading=17.6, textColor=INK2),
+        "q": S("q", fontSize=10.0, leading=15.4),
+        "q_cn": S("q_cn", fontSize=9.4, leading=14.2, textColor=INK2),
         "meta": S("meta", fontSize=8.2, leading=12, textColor=INK3),
-        "exp": S("exp", fontSize=8.9, leading=13.6),
+        "exp": S("exp", fontSize=9.2, leading=14.0),
+        # 样张专用：3 题解析要压在一页里，否则第 4 页只剩一行孤行
+        "exp_s": S("exp_s", fontSize=9.0, leading=13.6),
         "cell": S("cell", fontSize=8.5, leading=12.4),
-        "cell_h": S("cell_h", fontName="HeiM", fontSize=8.5, leading=12.4,
+        "cell_h": S("cell_h", fontName=FONT_SANS, fontSize=8.5, leading=12.4,
                     textColor=INK),
-        "toc_title": S("toc_title", fontName="HeiM", fontSize=17, leading=24),
+        "toc_title": S("toc_title", fontName=FONT_SANS, fontSize=17, leading=24),
     }
 
 
@@ -159,7 +226,7 @@ class BookDoc(BaseDocTemplate):
 
     def body_page(self, canv, doc):
         canv.saveState()
-        canv.setFont("HeiL", 7.8)
+        canv.setFont(FONT_SERIF, 7.8)
         canv.setFillColor(INK3)
         canv.drawString(LM, PAGE_H - TM + 5 * mm, "拾词 · 熟词僻义 100 题专项训练册")
         canv.drawRightString(PAGE_W - RM, PAGE_H - TM + 5 * mm, "v1.0 · 仿真例句")
@@ -167,7 +234,7 @@ class BookDoc(BaseDocTemplate):
         canv.setLineWidth(0.5)
         canv.line(LM, PAGE_H - TM + 3 * mm, PAGE_W - RM, PAGE_H - TM + 3 * mm)
         canv.line(LM, BM - 3 * mm, PAGE_W - RM, BM - 3 * mm)
-        canv.setFont("HeiL", 8)
+        canv.setFont(FONT_SERIF, 8.2)
         canv.drawCentredString(PAGE_W / 2, BM - 7.5 * mm, str(canv.getPageNumber() - 1))
         canv.restoreState()
 
@@ -189,7 +256,13 @@ class BookDoc(BaseDocTemplate):
                 self.seq_title += 1
                 key = f"toc-{self.seq_title}"
                 self.canv.bookmarkPage(key)
-                self.notify("TOCEntry", (0, text, self.page, key))
+                # PDF 书签面板（导航）：让 65 页的册子能直接跳章
+                self.canv.addOutlineEntry(text, key, level=0, closed=0)
+                # 目录条目本身做成内部链接，颜色取正文墨色，避免打印出蓝链
+                entry = f'<a href="#{key}" color="#111c18">{esc(text)}</a>'
+                # 页码与页脚同口径：页脚用 getPageNumber()-1（封面不计），
+                # 这里若用 self.page 会比页脚大 1，目录与正文对不上
+                self.notify("TOCEntry", (0, entry, max(self.page - 1, 1), key))
 
 
 def esc(t):
@@ -339,16 +412,20 @@ def build_sample(book, styles):
     story.append(Paragraph("这 3 题的解析", styles["h1"]))
     qmap = {q["book_no"]: q for q in qs}
     for q in picks:
-        story.append(Paragraph(
-            f'<b><font color="#0f5c43">第 {q["book_no"]} 题</font></b>　'
-            f'<b>{esc(q["answer_key"])}</b>　{esc(q["answer_text"])}', styles["exp"]))
-        story.append(Spacer(1, 2))
-        story.append(Paragraph(esc(q["explanation"]).replace("\n", "<br/>"), styles["exp"]))
-        story.append(Spacer(1, 2))
+        block = [
+            Paragraph(
+                f'<b><font color="#0f5c43">第 {q["book_no"]} 题</font></b>　'
+                f'<b>{esc(q["answer_key"])}</b>　{esc(q["answer_text"])}', styles["exp_s"]),
+            Spacer(1, 2),
+            Paragraph(esc(q["explanation"]).replace("\n", "<br/>"), styles["exp_s"]),
+            Spacer(1, 2),
+        ]
         dis = [f'<b>{o["key"]}. {esc(o["text"])}</b> —— {esc(o["distractor_reason"] or "")}'
                for o in q["options"] if not o.get("correct")]
         if dis:
-            story.append(Paragraph("<br/>".join(dis), styles["exp"]))
+            block.append(Paragraph("<br/>".join(dis), styles["exp_s"]))
+        # 整题锁在一起：宁可整题移到下一页，也不留一行孤行在页首
+        story.append(KeepTogether(block))
         story.append(Spacer(1, 9))
 
     story.append(PageBreak())
@@ -372,6 +449,35 @@ def build_sample(book, styles):
     story.append(Paragraph(
         "全书例句均为自编仿真例句，不含任何真题原文、真题选项或真题解析；"
         "中文释义为自行改写措辞，未搬运教材原文与词典释义。", styles["body_s"]))
+
+    # ── 购买入口 ──────────────────────────────────────────────────────
+    # 样张是电商漏斗顶端资产：只印价格不印收款码，等于把转化交给运气。
+    story.append(Spacer(1, 9 * mm))
+    story.append(Paragraph("怎么拿到完整版", styles["h2"]))
+    tiers = {t["questions"]: t["price"] for t in meta["pricing"]["tiers"]}
+    if os.path.exists(PAY_QR):
+        qr = Image(PAY_QR, width=32 * mm, height=32 * mm)
+    else:
+        qr = Paragraph("（收款码图片缺失：app/assets/pay-qr.jpg）", styles["body_s"])
+    guide = Paragraph(
+        "① 微信扫左侧收款码，转账对应档位<br/>"
+        f"<font color=\"#42514c\">　 10 题 ¥{tiers.get(10, 1.9)}　|　"
+        f"50 题 ¥{tiers.get(50, 3.9)}　|　100 题 ¥{tiers.get(100, 4.9)}</font><br/>"
+        "② 转账后截图发给管理员，领取 PDF 下载链接<br/>"
+        f"③ 要 App（义项树 / FSRS 排期 / 家长周报）用「全包 ¥{meta['pricing']['bundle']['price']}」<br/>"
+        f"<font size=\"8.4\" color=\"#42514c\">产品页：{BOOK_URL}</font>",
+        styles["body_s"])
+    buy = Table([[qr, guide]], colWidths=[34 * mm, CONTENT_W - 34 * mm])
+    buy.setStyle(TableStyle([
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("BACKGROUND", (0, 0), (-1, -1), ACCENT_BG),
+        ("BOX", (0, 0), (-1, -1), 0.6, ACCENT),
+        ("LEFTPADDING", (0, 0), (-1, -1), 8),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 8),
+        ("TOPPADDING", (0, 0), (-1, -1), 8),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
+    ]))
+    story.append(buy)
 
     doc.multiBuild(story)
     from pypdf import PdfReader
@@ -407,7 +513,7 @@ def build():
         [f'<b>{st["questions"]}</b>', f'<b>{st["words"]}</b>', f'<b>{st["units"]}</b>', f'<b>7</b>'],
         ["道题目", "个高频词", "个教学单元", "天一轮"],
     ]
-    kpi_big = S("kpi_big", fontName="HeiM", fontSize=21, leading=26,
+    kpi_big = S("kpi_big", fontName=FONT_SANS, fontSize=21, leading=26,
                 alignment=TA_CENTER, textColor=ACCENT)
     kpi_small = S("kpi_small", fontSize=8.5, leading=12, alignment=TA_CENTER,
                   textColor=INK3)
@@ -479,21 +585,44 @@ def build():
     ]))
     story.append(st_table)
     story.append(Spacer(1, 4 * mm))
-    story.append(Paragraph(
-        f"本册共 {len(book['units'])} 个单元，难度分布 基础 15 题 / 中等 55 题 / 较难 30 题；"
-        "题型覆盖阅读理解、完形填空、语法填空、应用文写作、读后续写、七选五。",
-        styles["body_s"]))
-    story.append(Spacer(1, 8 * mm))
+    story.append(Paragraph(book_stats_line(book), styles["body_s"]))
+    story.append(Spacer(1, 7 * mm))
 
+    # 图例：解析里的 S 码与 E 码必须能查，否则读者看到「测 E4」无从对照
+    story.append(Paragraph("义项层级：答案表里那个 S 码", styles["h2"]))
+    story.append(kv_table([
+        ["<b>S1 核心义</b>", "课标高频义项，任何卷子都可能出现"],
+        ["<b>S2 高考核心义</b>", "高考反复考查的非第一义项"],
+        ["<b>S3 熟词僻义</b>", "认识但会误判的义项——本册主战场"],
+        ["<b>S4 搭配义</b>", "只能通过固定搭配整体习得的义"],
+    ], styles, [CONTENT_W * 0.24, CONTENT_W * 0.76]))
+    story.append(Spacer(1, 5 * mm))
+    story.append(Paragraph("错因编码：解析里的 E1–E4", styles["h2"]))
+    story.append(kv_table([
+        ["<b>E1 熟词僻义误判</b>", "把词的常见义搬进语境，如 interest 只想得到「兴趣」"],
+        ["<b>E2 一词多义混淆</b>", "同一词的另一个真实义项也成立，但本句语境不是它"],
+        ["<b>E3 形近/音近词混淆</b>", "拼写或读音相近，扫读时容易滑手"],
+        ["<b>E4 固定搭配缺失</b>", "词块只记住一半，如 account for 写成 account"],
+    ], styles, [CONTENT_W * 0.28, CONTENT_W * 0.72]))
+    story.append(Spacer(1, 3 * mm))
+    story.append(Paragraph(
+        "本册只用到 E1–E4。E5–E10（词性词形、语境推断、逻辑连接、情感色彩、拼写、主题词）"
+        "见 App「错因回流」，与本册同一套编码。", styles["body_s"]))
+
+    story.append(PageBreak())
     story.append(Paragraph("目录", styles["h1"]))
     toc = TableOfContents()
+    # dotsMinLevel=0：一级条目也画引导点，纸质版眼睛好跟
+    toc.dotsMinLevel = 0
     toc.levelStyles = [
-        ParagraphStyle(name="toc0", fontName="HeiM", fontSize=10.2, leading=18,
+        ParagraphStyle(name="toc0", fontName=FONT_SANS, fontSize=10.2, leading=18,
                        leftIndent=0, firstLineIndent=0, spaceBefore=3, textColor=INK),
-        ParagraphStyle(name="toc1", fontName="HeiL", fontSize=9.4, leading=16,
+        ParagraphStyle(name="toc1", fontName=FONT_SERIF, fontSize=9.4, leading=16,
                        leftIndent=14, firstLineIndent=0, spaceBefore=1, textColor=INK2),
     ]
     story.append(toc)
+    # 目录独占一页：否则「目录」标题下方紧接着单元一标题，读者会以为串页
+    story.append(PageBreak())
 
     # ── 单元与题目 ────────────────────────────────────────────────────
     # 单元之间连续排版（不强制换页）：强制换页会在单元末尾留下大面积空白页，
