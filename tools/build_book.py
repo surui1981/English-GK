@@ -40,17 +40,12 @@ UNIT_SPECS = [
         "focus": "名词义项切换",
     },
     {
-        "key": "U3", "match": "phrase", "title": "单元三 · 搭配里的那个意思",
-        "action": "只出现在固定搭配里的义项，只能整块背：stand for 是「代表」，不是「站立」；result in 是「导致」，不是「结果」。看到 in / for / to 这类介词，先在脑中把整个词块调出来，再对号入座。本单元题量不多——因为词库里真正的搭配型陷阱义就这么多，每一个都要背成永久分。",
-        "focus": "固定搭配义（S4）",
+        "key": "U3", "match": "phrase", "title": "单元三 · 搭配与修饰里的那个意思",
+        "action": "两类题共用一个动作：先把空格前后三五个词圈成一个块，再看这个块在句子里充当什么。只出现在固定搭配里的义项，只能整块背——stand for 是「代表」不是「站立」，result in 是「导致」不是「结果」，看到 in / for / to 先把词块调出来。修饰类则看它修饰谁、褒还是贬——sound 在「说法严谨」与「声音」之间切换，mean 在「吝啬的」与「意味着」之间切换。一个块、一个修饰对象，先定这两样再看选项。",
+        "focus": "固定搭配义 + 形容词 / 副词义项切换",
     },
     {
-        "key": "U4", "match": "adj", "title": "单元四 · 形容词与副词的另一个意思",
-        "action": "形容词看它修饰谁、修饰的是褒是贬：sound 在「说法严谨」和「声音」之间切换；mean 在「吝啬的」和「意味着」之间切换。副词同理，先确定修饰的是动词、形容词还是整句。",
-        "focus": "形容词 / 副词义项切换",
-    },
-    {
-        "key": "U5", "match": "mixed", "title": "单元五 · 综合实战",
+        "key": "U4", "match": "mixed", "title": "单元四 · 综合实战",
         "action": "把义项树摊开做：把该词的所有义项写成一列，再逐个用「这个义项放进句子里通不通」筛掉，最后只留一个。本单元跨动词、名词、形容词、副词混编，专门放最硬的题——考场上时间不够，就用这个 30 秒动作代替犹豫。",
         "focus": "多义辨析 · 义项树定位",
     },
@@ -85,8 +80,8 @@ def unit_key(entry, sense):
     if p == "n":
         return "U2"
     if p in ("adj", "adv"):
-        return "U4"
-    return "U5"
+        return "U3"
+    return "UX"   # 非常规词性（prep / conj 等），并入综合单元，不能丢
 
 
 def main():
@@ -155,18 +150,21 @@ def main():
     for k in list(buckets):
         buckets[k] = by_hardness(buckets[k])
 
-    # 单元五：从动词池 / 名词池按各自占比抽最难的题，混编成综合实战
+    # 单元四：从动词池 / 名词池按各自占比抽最难的题，混编成综合实战
+    # 非常规词性（UX）一并并入，不能因为桶名对不上而丢题
+    extra = buckets.pop("UX", [])
     v_pool, n_pool = buckets.get("U1", []), buckets.get("U2", [])
+    target = max(0, MIXED_TARGET - len(extra))
     pool_n = len(v_pool) + len(n_pool)
     mixed = []
-    if pool_n:
-        take_v = round(MIXED_TARGET * len(v_pool) / pool_n)
-        take_n = min(MIXED_TARGET - take_v, len(n_pool))
-        take_v = min(MIXED_TARGET - take_n, len(v_pool))
+    if pool_n and target:
+        take_v = round(target * len(v_pool) / pool_n)
+        take_n = min(target - take_v, len(n_pool))
+        take_v = min(target - take_n, len(v_pool))
         mixed = v_pool[:take_v] + n_pool[:take_n]
         buckets["U1"] = v_pool[take_v:]
         buckets["U2"] = n_pool[take_n:]
-    buckets["U5"] = by_hardness(mixed)
+    buckets["U4"] = by_hardness(mixed + extra)
 
     units = []
     for spec in UNIT_SPECS:
@@ -266,13 +264,29 @@ def main():
         })
 
     # ── 7 天打卡表 ────────────────────────────────────────────────────
-    per_day = [15, 15, 15, 15, 15, 15, 10]
+    # 按单元边界切，不机械按题号 15/15/15 切——原切法第 3 天跨单元二和三、
+    # 第 4 天跨三和四，学生按天做就把教学意图打散了。
+    # 规则：每天 12–17 题；单元内可拆多天，但一天不跨单元。
+    TARGET_PER_DAY = 16
+    unit_days = [max(1, int(u["count"] / TARGET_PER_DAY + 0.5)) for u in units]
+    if sum(unit_days) != 7:
+        raise SystemExit(f"按单元切分出 {sum(unit_days)} 天，与「7 天打卡表」不符："
+                         f"{[(u['key'], u['count'], k) for u, k in zip(units, unit_days)]}")
     plan_days = []
-    cur = 1
-    for d, n in enumerate(per_day, start=1):
-        plan_days.append({"day": d, "from": cur, "to": cur + n - 1, "count": n})
-        cur += n
-    assert cur - 1 == 100
+    day_no = 0
+    for u, k in zip(units, unit_days):
+        base, rem = divmod(u["count"], k)
+        sizes = [base + (1 if i < rem else 0) for i in range(k)]
+        start = u["question_nos"][0]
+        for i, n in enumerate(sizes):
+            day_no += 1
+            plan_days.append({
+                "day": day_no, "from": start, "to": start + n - 1, "count": n,
+                "unit": u["no"], "unit_title": u["title"],
+                "part": f"{i + 1}/{k}" if k > 1 else "",
+            })
+            start += n
+    assert plan_days[-1]["to"] == len(allq), "打卡表未覆盖全部题号"
 
     # ── 元信息 ────────────────────────────────────────────────────────
     diff = Counter(q["difficulty"] for q in allq)

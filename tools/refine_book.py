@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+《熟词僻义 100 题专项训练册》精修器
+
+build_book.py 产出 data/product/shici_book.json 之后运行，做三件事：
+
+1. 应用逐题校正（data/product/book_fixes.json）
+   替换解析自认「也说得通」的干扰项。源题库不动，校正独立可审计。
+
+2. 解析去重
+   原 explanation 是三段式：考场动作 / 为什么选 X / 其他选项。
+   「其他选项」段与每题 distractor_reason 说的是同一件事，印出来读两遍。
+   这里去掉该段，信息由结构化 distractor_reason 承载（还多带 E 码）。
+   副产品：删掉该段后，解析里唯一残留的答案字母只剩「【为什么选 X】」，
+   洗牌才不会把字母引用弄错位。
+
+3. 答案均衡洗牌
+   原分布 A34 / B21 / C25 / D20，不会就选 A 能拿 34 分。
+   改为 4 题一组、组内 A/B/C/D 各一次、组内顺序随种子随机：
+   全局每字母恰好 25 次，任意连续 4 题不重样，且相邻两题答案必不同。
+   种子固定，重建结果可复现。
+
+用法（顺序不可颠倒，见的「三步构建」）：
+    python tools/build_book.py
+    python tools/refine_book.py
+    python tools/build_book_pdf.py
+"""
+import json
+import os
+import random
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BOOK = os.path.join(ROOT, "data", "product", "shici_book.json")
+FIXES = os.path.join(ROOT, "data", "product", "book_fixes.json")
+
+SEED = 20261205
+KEYS = "ABCD"
+
+
+def load(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def apply_fixes(book, qs, fixes):
+    """按 headword 应用校正：选项文本 / 干扰项原因 / 陷阱来源 / 解析串替换。
+
+    不用 book_no 定位——装配时题号会随单元结构与难度排序重排，
+    校正层必须锚在不会变的东西上。100 词一书内唯一，word 够用。
+    """
+    word_to_no = {a["word"].lower(): a["book_no"] for a in book["answers"]}
+    by_no = {q["book_no"]: q for q in qs}
+    applied = []
+    for word, rule in fixes.get("by_word", {}).items():
+        no = word_to_no.get(word.lower())
+        if no is None:
+            raise SystemExit(f"校正指向书里没有的词：{word}")
+        q = by_no[no]
+        for patch in rule.get("options") or []:
+            # 按原选项文本匹配，不按 A/B/C/D：选项键在洗牌后会变，
+            # 校正层必须能在「洗牌前」和「洗牌后」两种状态下都找对目标。
+            old_text = patch["old"]
+            hit = [o for o in q["options"] if o["text"].lower() == old_text.lower()]
+            if not hit:
+                raise SystemExit(f"第 {no} 题（{word}）没有选项 {old_text}")
+            if len(hit) > 1:
+                raise SystemExit(f"第 {no} 题（{word}）选项 {old_text} 重复")
+            o = hit[0]
+            applied.append(f"Q{no} {word}.{o['key']} {old_text} → {patch['text']}")
+            o["text"] = patch["text"]
+            if "distractor_reason" in patch:
+                o["distractor_reason"] = patch["distractor_reason"]
+        if rule.get("trap_note"):
+            q["trap_note"] = rule["trap_note"]
+        for old_s, new_s in rule.get("explanation_replaces") or []:
+            if old_s not in q["explanation"]:
+                raise SystemExit(f"第 {no} 题（{word}）解析里找不到待替换串：{old_s}")
+            q["explanation"] = q["explanation"].replace(old_s, new_s)
+        ans = [o for o in q["options"] if o["correct"]]
+        if len(ans) != 1:
+            raise SystemExit(f"第 {no} 题正确答案数 {len(ans)} ≠ 1")
+        q["answer_text"] = ans[0]["text"]
+    return applied
+
+
+def strip_other_options(qs):
+    """删掉 explanation 的「【其他选项】」段。返回被删的题数。"""
+    n = 0
+    for q in qs:
+        exp = q["explanation"]
+        i = exp.find("【其他选项】")
+        if i >= 0:
+            q["explanation"] = exp[:i].rstrip()
+            n += 1
+    return n
+
+
+def assign_keys(n, rng):
+    """把 n 题分到 A/B/C/D，每字母恰好 n/4 次，且相邻两题答案必不同。
+
+    用「剩余配额最多者优先」的贪心：每一步在「不等于上一题答案」的候选里，
+    选当前剩余次数最多的字母（并列时随机）。这样既保证总量均衡，又不会
+    出现「每 4 题一循环」的周期——周期规律比偏 A 更容易被考生摸出来。
+    末尾若出现死局就重来一次，种子不变，结果仍可复现。
+    """
+    if n % 4:
+        raise SystemExit(f"题数 {n} 不是 4 的倍数，无法均分四个答案位")
+    for _ in range(200):
+        cnt = {k: n // 4 for k in KEYS}
+        out = []
+        dead = False
+        for i in range(n):
+            cands = [k for k in KEYS if cnt[k] > 0 and (i == 0 or k != out[-1])]
+            if not cands:
+                dead = True
+                break
+            mx = max(cnt[k] for k in cands)
+            out.append(rng.choice([k for k in cands if cnt[k] == mx]))
+            cnt[out[-1]] -= 1
+        if not dead and len(out) == n:
+            return out
+    raise SystemExit("答案洗牌 200 次仍无解，检查题数与约束")
+
+
+def shuffle_options(qs, rng):
+    """把每题的正确答案摆到分配好的位置，干扰项按种子顺序填其余槽位。"""
+    keys = assign_keys(len(qs), rng)
+    for q, target in zip(qs, keys):
+        correct = [o for o in q["options"] if o["correct"]]
+        if len(correct) != 1:
+            raise SystemExit(f"第 {q['book_no']} 题正确答案数 {len(correct)} ≠ 1")
+        correct = correct[0]
+        wrong = [o for o in q["options"] if not o["correct"]]
+        if len(wrong) != 3:
+            raise SystemExit(f"第 {q['book_no']} 题干扰项 {len(wrong)} ≠ 3")
+        rng.shuffle(wrong)
+
+        new_opts, wi = [], 0
+        for k in KEYS:
+            if k == target:
+                o = dict(correct, key=k)
+            else:
+                o = dict(wrong[wi], key=k)
+                wi += 1
+            new_opts.append(o)
+        q["options"] = new_opts
+        q["answer_key"] = target
+        q["answer_text"] = correct["text"]
+
+
+def retitle_explanation(qs):
+    """洗牌后把「【为什么选 X】」的字母改成新答案键。
+
+    原数据里第 49、65 题这一步本来就是错的（选项重排过但标题没跟），
+    这里统一以 answer_key 为准重写，顺带修掉这两处。
+    """
+    fixed = 0
+    for q in qs:
+        exp = q["explanation"]
+        m = re.search(r"【为什么选 ([A-D])】", exp)
+        if not m:
+            raise SystemExit(f"第 {q['book_no']} 题解析缺少「【为什么选 X】」段")
+        if m.group(1) != q["answer_key"]:
+            fixed += 1
+        q["explanation"] = re.sub(
+            r"【为什么选 [A-D]】", "【为什么选 %s】" % q["answer_key"], exp, count=1)
+    return fixed
+
+
+def rebuild_derived(book, qs):
+    """答案速查表与义项速查表里的 answer 字段跟着洗牌更新。"""
+    by_no = {q["book_no"]: q for q in qs}
+    for a in book["answers"]:
+        q = by_no[a["book_no"]]
+        a["answer"] = q["answer_key"]
+        a["answer_text"] = q["answer_text"]
+    for w in book["wordlist"]:
+        q = by_no.get(w["book_no"])
+        if q:
+            w["answer"] = q["answer_key"]
+
+
+def verify(qs, book):
+    errs = []
+    from collections import Counter
+    dist = Counter(q["answer_key"] for q in qs)
+    if set(dist.values()) != {len(qs) // 4}:
+        errs.append(f"答案分布不均衡：{dict(dist)}")
+    for i in range(len(qs) - 1):
+        if qs[i]["answer_key"] == qs[i + 1]["answer_key"]:
+            errs.append(f"第 {qs[i]['book_no']}/{qs[i+1]['book_no']} 题答案相邻重复")
+    for q in qs:
+        if [o["key"] for o in q["options"]] != list(KEYS):
+            errs.append(f"第 {q['book_no']} 题选项键不是 ABCD 顺序")
+        if sum(1 for o in q["options"] if o["correct"]) != 1:
+            errs.append(f"第 {q['book_no']} 题正确答案数不为 1")
+        if "【其他选项】" in q["explanation"]:
+            errs.append(f"第 {q['book_no']} 题解析仍含重复段")
+        if "【为什么选 %s】" % q["answer_key"] not in q["explanation"]:
+            errs.append(f"第 {q['book_no']} 题解析标题与答案键不一致")
+    return errs, dist
+
+
+def main():
+    force = "--force" in sys.argv
+    book = load(BOOK)
+    if book["meta"].get("refined") and not force:
+        print("⚠️  已经是精修过的产物；重新装配请先跑 build_book.py，或加 --force 重洗")
+        sys.exit(1)
+
+    qs = book["questions"]
+    fixes = load(FIXES)
+
+    applied = apply_fixes(book, qs, fixes)
+    print("逐题校正：")
+    for a in applied:
+        print("  " + a)
+
+    stripped = strip_other_options(qs)
+    print(f"解析去重：{stripped} 题删掉「【其他选项】」段")
+
+    rng = random.Random(SEED)
+    # 洗牌前先记下「解析标题字母与原答案键不符」的题——这是真 bug，不是洗牌副作用。
+    # 原数据里确有 2 题（选项重排过而解析没跟），洗牌后统一重写。
+    pre_bad = [q["book_no"] for q in qs
+               if "【为什么选 %s】" % q["answer_key"] not in q["explanation"]]
+    shuffle_options(qs, rng)
+    retitle_explanation(qs)
+    print(f"答案洗牌：种子 {SEED}")
+    if pre_bad:
+        print(f"  洗牌前发现 {len(pre_bad)} 处解析标题与原答案键不符：{pre_bad}（已按原答案键重写）")
+
+    # 样张锚定：把修过的题标出来，排版时优先取用
+    word_to_no = {a["word"].lower(): a["book_no"] for a in book["answers"]}
+    for word in fixes.get("sample", []):
+        no = word_to_no.get(word.lower())
+        hit = [q for q in qs if q["book_no"] == no]
+        if hit:
+            hit[0]["sample"] = True
+
+    rebuild_derived(book, qs)
+    book["meta"]["refined"] = True
+    book["meta"]["refine_note"] = (
+        "refine_book.py 加工：干扰项校正 + 解析去重 + 答案均衡洗牌（种子 %d）" % SEED)
+
+    errs, dist = verify(qs, book)
+    if errs:
+        print("❌ 校验未通过：")
+        for e in errs[:20]:
+            print("  " + e)
+        sys.exit(1)
+
+    with open(BOOK, "w", encoding="utf-8") as f:
+        json.dump(book, f, ensure_ascii=False, indent=1)
+
+    print(f"✅ 精修完成 → data/product/shici_book.json")
+    print(f"   答案分布 {dict(sorted(dist.items()))}（原 A34/B21/C25/D20）")
+    print(f"   解析段落 3 → 2 段（考场动作 + 为什么选），干扰项说明改由结构化字段承载")
+
+
+if __name__ == "__main__":
+    main()

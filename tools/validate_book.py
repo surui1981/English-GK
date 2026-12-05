@@ -128,8 +128,17 @@ def check_question(q, word_index, expect=None, tag="题目"):
         err("F质量", f"{tag} {qid} explanation 缺【考场动作】段")
     if "【为什么选" not in exp:
         err("F质量", f"{tag} {qid} explanation 缺【为什么选…】段")
-    if "【其他选项】" not in exp:
-        err("F质量", f"{tag} {qid} explanation 缺【其他选项】段")
+    # refine_book.py 已去掉与 distractor_reason 重复的【其他选项】段
+    # （印出来同一件事说两遍，且那段的字母会妨碍答案洗牌）。
+    # 只对成书层（tag=册题）要求两段式；E1 源题库保持原貌，不受精修影响。
+    if tag == "册题":
+        if "【其他选项】" in exp:
+            err("F质量", f"{tag} {qid} explanation 含重复的【其他选项】段（refine_book.py 未运行？）")
+        m = re.search(r"【为什么选 ([A-D])】", exp)
+        if not m:
+            err("F质量", f"{tag} {qid} explanation 的【为什么选 X】没写字母")
+        elif q.get("answer_key") and m.group(1) != q.get("answer_key"):
+            err("F质量", f"{tag} {qid} 解析标题写 {m.group(1)}，答案键是 {q.get('answer_key')}")
     if len(exp) < 120:
         warn("F质量", f"{tag} {qid} explanation 偏短({len(exp)})")
     if not q.get("stem") or not q.get("stem_cn"):
@@ -268,6 +277,33 @@ def validate_book(words):
     nums = [q.get("book_no") for q in qs]
     if nums != list(range(1, len(qs) + 1)):
         err("D分布", "训练册题号不连续")
+
+    # 答案位置：均衡 + 不相邻重复。refine_book.py 洗牌后必须成立——
+    # 原分布 A34/B21/C25/D20，不会就选 A 能拿 34 分，测不出真实水平。
+    ak = Counter(q.get("answer_key") for q in qs)
+    if set(ak) - set("ABCD"):
+        err("D分布", f"答案键出现非 A-D 值：{dict(ak)}")
+    want = len(qs) // 4
+    if any(ak.get(k, 0) != want for k in "ABCD"):
+        err("D分布", f"答案分布不均衡：{dict(sorted(ak.items()))}（应各 {want}）")
+    adj = [qs[i]["book_no"] for i in range(len(qs) - 1)
+           if qs[i].get("answer_key") == qs[i + 1].get("answer_key")]
+    if adj:
+        err("D分布", f"相邻题答案重复：{adj[:8]}")
+
+    # 打卡表：覆盖全部题号，且每天不跨单元（跨单元会把教学意图打散）
+    plan = book.get("plan", [])
+    if sum(d.get("count", 0) for d in plan) != len(qs):
+        err("D分布", f"打卡表覆盖 {sum(d.get('count', 0) for d in plan)} 题 ≠ {len(qs)}")
+    ranges = {}
+    for u in book.get("units", []):
+        nos = u.get("question_nos") or []
+        if nos:
+            ranges[u["no"]] = (nos[0], nos[-1])
+    for d in plan:
+        lo, hi = d.get("from", 0), d.get("to", 0)
+        if not any(a <= lo and hi <= b for a, b in ranges.values()):
+            err("D分布", f"打卡表第 {d.get('day')} 天 {lo}–{hi} 跨单元")
     print(f"  难度 {dict(diff)}")
     print(f"  载体 {dict(sorted(carr.items()))}")
     print(f"  覆盖词 {len(byword)} 个，每词 1 题")

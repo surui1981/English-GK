@@ -14,7 +14,7 @@
 
 结构：
   封面 → 使用说明（含义项层级 / 错因编码）→ 目录（可点击，带书签）
-      → 5 个教学单元（题目页）→ 答案速查表 → 逐题解析 → 义项速查表
+      → 教学单元（题目页）→ 答案速查表 → 逐题解析 → 义项速查表
       → 7 天打卡表
 
 页码口径：封面不计入页脚，正文页脚从 1 开始；目录条目取同一口径，
@@ -269,6 +269,13 @@ def esc(t):
     return (t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
 
 
+def day_range_text(book):
+    """打卡表每天的题量区间，从 plan 算——写死会随单元结构调整而说谎。"""
+    counts = [d["count"] for d in book["plan"]]
+    lo, hi = min(counts), max(counts)
+    return str(lo) if lo == hi else f"{lo}–{hi}"
+
+
 def kv_table(rows, styles, widths, header=None):
     data = []
     if header:
@@ -342,24 +349,28 @@ def build_sample(book, styles):
     这是电商漏斗顶端的资产——详情页可下载的样张文件。
     """
     qs = book["questions"]
-    # 3 题要覆盖三种难度、且尽量来自不同单元（让样张体现「每个单元一个考场动作」）
-    picks, used_units = [], set()
-    for diff in ("easy", "mid", "hard"):
-        cands = [q for q in qs if q["difficulty"] == diff]
-        if not cands:
-            continue
-        pick = next((q for q in cands if q.get("unit_no") not in used_units), None)
-        if pick is None:
-            pick = cands[0]
-        picks.append(pick)
-        used_units.add(pick.get("unit_no"))
+    # 优先取「已逐题校正过」的题：样张是付费前第一印象，不能留双解。
+    # 校正层在 book_fixes.json 里用 sample 标记锚定，避免选题逻辑一改就漂移。
+    picks = sorted([q for q in qs if q.get("sample")], key=lambda q: q["book_no"])[:3]
     if len(picks) < 3:
-        for q in qs:
-            if q not in picks:
-                picks.append(q)
-            if len(picks) == 3:
-                break
-    picks = picks[:3]
+        # 兜底：3 题覆盖三种难度、且尽量来自不同单元（样张要体现「每个单元一个考场动作」）
+        picks, used_units = [], set()
+        for diff in ("easy", "mid", "hard"):
+            cands = [q for q in qs if q["difficulty"] == diff]
+            if not cands:
+                continue
+            pick = next((q for q in cands if q.get("unit_no") not in used_units), None)
+            if pick is None:
+                pick = cands[0]
+            picks.append(pick)
+            used_units.add(pick.get("unit_no"))
+        if len(picks) < 3:
+            for q in qs:
+                if q not in picks:
+                    picks.append(q)
+                if len(picks) == 3:
+                    break
+        picks = picks[:3]
     picks.sort(key=lambda q: q["book_no"])   # 按册内题号呈现，读者顺序自然
 
     doc = BookDoc(OUT_SAMPLE, styles)
@@ -433,11 +444,11 @@ def build_sample(book, styles):
     rows = [
         ["<b>完整版 100 题</b>", "覆盖 100 个高考高频词的陷阱义，一个词只考它最容易错的那一个意思。"],
         [f"<b>{len(book['units'])} 个教学单元</b>",
-         "每个单元配一个考场动作：看宾语 / 看定语与介词 / 整块背 / 看修饰对象 / 义项树摊开。"],
+         "每个单元配一个考场动作：看宾语定动词义 / 看定语与介词定名词义 / 圈词块再看修饰对象 / 义项树摊开排除。"],
         ["<b>答案速查表</b>", "100 题答案 + 考到的义项 + 题型难度，一页对完。"],
-        ["<b>逐题解析</b>", "【考场动作】→【为什么选】→【其他选项】+ 三个干扰项各自的「选它的人在想什么」。"],
+        ["<b>逐题解析</b>", "【考场动作】→【为什么选】+ 三个干扰项各自的「选它的人在想什么」，每条标出测的是哪类错因。"],
         ["<b>义项速查表</b>", "100 个词本册考过的那一个义项，配高频搭配，按题号排——与 App 里排期的义项一一对应。"],
-        ["<b>7 天打卡表</b>", "前 6 天各 15 题，第 7 天 10 题，错题记题号，第 8 天重做。"],
+        ["<b>7 天打卡表</b>", f"按单元推进，每天 {day_range_text(book)} 题；一个单元做完再进下一个，错题记题号，第 8 天重做。"],
     ]
     story.append(kv_table(rows, styles, [CONTENT_W * 0.26, CONTENT_W * 0.74]))
     story.append(Spacer(1, 10))
@@ -546,7 +557,8 @@ def build():
         ["<b>什么时候用</b>",
          "高三一轮复习期；考前 60 天做专项补漏；月考后诊断出「阅读理解词汇失分」时。"],
         ["<b>怎么用</b>",
-         "每天 15 题（第 7 天 10 题），7 天一轮。错题只抄解析里的【考场动作】那一段，抄进错题本。"],
+         f"每天 {day_range_text(book)} 题，7 天一轮，按单元边界推进。"
+         "错题只抄解析里的【考场动作】那一段，抄进错题本。"],
         ["<b>交付形式</b>",
          "A4 竖版 PDF，文本可选中、可搜索、可打印。纸质版请双面打印，页码已避开装订位。"],
     ]
@@ -567,8 +579,9 @@ def build():
         ("错题只抄「考场动作」", "解析里【考场动作】那一段抄到错题本上，写 3–5 行即可，不要整段抄。"),
         ("按义项背，不按单词背", "同一个词，App 端的义项树会显示每个义项的掌握度。册子里的义项速查表按题号排，"
                           "正好对应你在 App 里排期的义项。"),
-        ("7 天一轮，第 8 天重做错题", "打卡表按 7 天排，前 6 天各 15 题，第 7 天 10 题。错题在下一轮重做，正确率上不去说明是义项没分清，"
-                              "不是题目没记住。"),
+        ("7 天一轮，第 8 天重做错题", f"打卡表按 {len(book['plan'])} 天排，每天 {day_range_text(book)} 题，"
+                                  "按单元边界切分——一个单元做完再进下一个。错题在下一轮重做，"
+                                  "正确率上不去说明是义项没分清，不是题目没记住。"),
     ]
     step_rows = []
     for i, (t1, t2) in enumerate(steps, start=1):
@@ -669,7 +682,7 @@ def build():
     story.append(PageBreak())
     story.append(Paragraph("逐题解析", styles["h1"]))
     story.append(Paragraph(
-        "每题三段：【考场动作】→【为什么选 X】→【其他选项】。"
+        "每题两段：【考场动作】→【为什么选 X】，随后逐条列出三个干扰项各自测的错因。"
         "干扰项后面的「选它的人在想什么」是本册最该抄的部分。", styles["body_s"]))
     story.append(Spacer(1, 4))
     qmap = {q["book_no"]: q for q in book["questions"]}
@@ -719,12 +732,18 @@ def build():
     story.append(PageBreak())
     story.append(Paragraph("7 天打卡表", styles["h1"]))
     story.append(Paragraph(
-        "每天 15 题，第 7 天收尾 10 题并重做全部错题。错题栏填题号，第 8 天回来重做。", styles["body_s"]))
+        f"按单元推进，每天 {day_range_text(book)} 题，一个单元做完再进下一个；"
+        "错题栏填题号，第 8 天回来重做。", styles["body_s"]))
     story.append(Spacer(1, 5))
+    CN = "一二三四五六七八"
     rows = []
     for d in book["plan"]:
+        unit = f'单元{CN[d["unit"] - 1]}' if d.get("unit") else ""
+        if d.get("part"):
+            unit += f' {d["part"]}'
         rows.append([
             f'<b>第 {d["day"]} 天</b>',
+            unit,
             f'{d["from"]}–{d["to"]}',
             str(d["count"]),
             '<font color="#c2cbc6">·</font>',
@@ -735,10 +754,10 @@ def build():
         ])
     # 单元格必须包 Paragraph：裸字符串会用默认 Helvetica 绘制，中文变 ■ 且 HTML 标签被原样印出
     t = Table([[Paragraph(h, styles["cell_h"]) for h in
-                ["天数", "题号范围", "题数", "用时", "正确", "错题号", "信心", "备注"]]] +
+                ["天数", "所属单元", "题号范围", "题数", "用时", "正确", "错题号", "信心", "备注"]]] +
               [[Paragraph(c, styles["cell"]) for c in row] for row in rows],
-              colWidths=[CONTENT_W * 0.13, CONTENT_W * 0.15, CONTENT_W * 0.09] +
-                        [CONTENT_W * 0.105] * 5,
+              colWidths=[CONTENT_W * k for k in
+                         (0.09, 0.15, 0.13, 0.07, 0.10, 0.10, 0.12, 0.10, 0.14)],
               rowHeights=[None] + [13 * mm] * len(rows))
     t.setStyle(TableStyle([
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
