@@ -1,0 +1,163 @@
+{
+ "note": "训练册逐题校正层。build_book.py 装配后由 refine_book.py 应用，源题库不动，保证可审计、可回滚。定位用 headword（100 词一书内唯一）；干扰项用「原选项文本」匹配，不用 A/B/C/D——选项键在洗牌后会变，题号在装配后会重排，只有词和原文是稳定的。",
+ "scope": "第二轮内容修复：换掉解析自认「也说得通」的干扰项。优先付费样张三题，其次是「同义词级」双解（知道僻义的学生反而会选错的那批）。",
+ "sample": ["account", "bond", "apart"],
+ "by_word": {
+  "account": {
+   "issue": "原干扰项 explain 与答案 account for 在「解释原因」义上同义，unable to explain the sharp decline 是完全正确的英语，属真双解",
+   "options": [
+    {
+     "old": "explain",
+     "text": "settle",
+     "distractor_reason": "搭配限制：settle 的宾语是争议、账单、分数、安排一类（settle a dispute / settle the bill），接不了 decline 这种「趋势、现象」名词；语义上 settle 是「解决、安顿」，与句中「说不清原因」也对不上。测 E4 搭配 + E2 语义偏离。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 account＝「账户、账目」去理解，觉得「用账户解释蜜蜂减少」根本讲不通，就把正确项排除；也有人只记得 account for 的前半截，填了 account 而漏掉介词 for。",
+   "explanation_replaces": []
+  },
+  "bond": {
+   "issue": "原干扰项 debts 在原解析里自述「语义最近、语感也通（issued debts），纯语感排不掉」，属真双解",
+   "options": [
+    {
+     "old": "debts",
+     "text": "notes",
+     "distractor_reason": "issue notes 是「发行纸币」，属央行职能，市政府不具备发钞权限；句中 the local bank handled the paperwork 还会把人往票据上带。测 E2 概念精度：发行主体不成立。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 bond＝「纽带、联系」的熟悉义去读，或用 notes、funds、bands 这类近形近义词顶替，错过了 issue bonds 这一财经固定搭配。",
+   "explanation_replaces": []
+  },
+  "apart": {
+   "issue": "原干扰项 down 在原解析里自述「语感说得通」，而 the chair fell down 是完全成立的英语，属真双解",
+   "options": [
+    {
+     "old": "down",
+     "text": "through",
+     "distractor_reason": "fall through 是「（计划、交易、安排）落空」的固定说法，主语须是非实物的计划一类；椅子这种实物没有「落空」可言，fall through 也不表「穿透」（那要说 fall through the floor）。测 E4 搭配 + E1 语境。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生把 apart 一律读成「分开、隔开」，于是按语感选 fall through、fall off、fall away 这些同样真实的动词短语，没有锁定 fall apart＝散架这一整块。",
+   "explanation_replaces": [
+    ["fall down＝倒下", "fall through＝落空"]
+   ]
+  },
+  "captain": {
+   "issue": "原干扰项 skipper 与 captain 是口语/正式的同义词，the skipper of the fishing boat 意思完全对得上",
+   "options": [
+    {
+     "old": "skipper",
+     "text": "guide",
+     "distractor_reason": "the guide of the fishing boat 语法成立，但 guide 是「导游、向导」，船上负责作业的人不是向导；本句 boats / crew / nets / sea 这组词把场景锁在海上，要的是职务名词。测 E2 语义偏移。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生把 captain 一律当成「队长」，于是找 leader、guide 这类同义或近义说法；没有抓住 boats、crew、nets 这组把场景锁在海上的线索。",
+   "explanation_replaces": []
+  },
+  "nerve": {
+   "issue": "原干扰项 courage 与 nerve 的「胆量」义完全同义（had the courage to speak up 比原答案更常见）；guts 是口语同义词，也成立",
+   "options": [
+    {
+     "old": "courage",
+     "text": "patience",
+     "distractor_reason": "had the patience to speak up 语法成立，但 patience 是「耐心、忍耐」，与「沉默数月后终于敢开口」的「敢」方向相反；学生按 nerve＝「神经」排除正确项后，最容易抓到这类字面能填的词。测 E2 语义方向。"
+    },
+    {
+     "old": "guts",
+     "text": "muscle",
+     "distractor_reason": "had the muscle to speak up 语法成立，但 muscle 指体力、实力（口语 have the muscle 是有势力的意思），本句问的是「敢不敢」而不是「有没有力气」。测 E2 语义偏移。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 nerve＝「神经」去理解，觉得「他有神经」说不通，就把正确项排除，改选 patience 或 muscle 这类字面能填的词；也有人在 nerve 与 nerves 的单复数上失手。",
+   "explanation_replaces": []
+  },
+  "plant": {
+   "issue": "原干扰项 factory 与 plant 的「工厂」义完全同义（chemical factory 完全正确）；works 也是「厂区」的真实近义说法",
+   "options": [
+    {
+     "old": "factory",
+     "text": "mill",
+     "distractor_reason": "chemical mill 搭配不成立：mill 用于以碾磨、加工为主的厂（paper mill / steel mill / cotton mill），化工厂的固定说法是 chemical plant；本句的 smoke 与 chemical 指向化工生产装置。测 E4 搭配。"
+    },
+    {
+     "old": "works",
+     "text": "depot",
+     "distractor_reason": "chemical depot 指化学品仓库、储存点，语义上成立；但本句说的是排放烟尘的生产装置，仓库不排烟。测 E2 实体类别（生产设施 vs 储存点）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 plant＝「植物」去理解，看到 chemical、smoke 仍认定是「绿地、种植园」，于是改选 plantation 或干脆把 plant 排除；又或者看到「工厂」二字就填 mill，跳过了 chemical plant 这个固定搭配。",
+   "explanation_replaces": []
+  },
+  "position": {
+   "issue": "原干扰项 post 是英式英语里「职位」的标准说法（offered a senior post 完全正确）；role 在现代商务英语里也指职位，两处都自认「纯语感排不掉」",
+   "options": [
+    {
+     "old": "post",
+     "text": "seat",
+     "distractor_reason": "a senior seat 指「一个高级席位」（如 a seat on the board），是董事会里的席位，不是公司授予的岗位；本句 offered a senior ___ in a company 说的是职务。测 E2 实体与抽象混淆。"
+    },
+    {
+     "old": "role",
+     "text": "duty",
+     "distractor_reason": "duty 指职责、义务，英语不说 offer sb a senior duty——职责不是「给出去的职位」，offer 的宾语必须是可授予的职务。测 E4 搭配。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 position＝「位置、方位」去理解，看到公司、offered 就认为 position 讲不通，转而找 seat、duty 这类带位置或职责色彩的词，没有认出 position 可以指「职位、职务」。",
+   "explanation_replaces": []
+  },
+  "critical": {
+   "issue": "原干扰项 crucial 与 critical 的「关键」义几乎相同（be crucial to doing 是地道说法）；essential 同样成立",
+   "options": [
+    {
+     "old": "crucial",
+     "text": "sensitive",
+     "distractor_reason": "be sensitive to keeping the virus under control 语义不通：sensitive to 是「对……敏感」，主语通常是人对刺激的反应，不是疫苗对防疫所起的作用。测 E2 语义关系。"
+    },
+    {
+     "old": "essential",
+     "text": "familiar",
+     "distractor_reason": "be familiar to 后面接人（familiar to the students），不能接动名词；本句是 be ___ to keeping the virus under control，需要能接「对某事至关重要」的词。测 E4 搭配。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 critical＝「批判的、批评的」去理解，一看到 be ___ to 这个结构就反应不过来是「至关重要」，于是改填 important 或 sensitive；也有人在 be critical to 与 be critical of 的介词上失手。",
+   "explanation_replaces": []
+  },
+  "firm": {
+   "issue": "原干扰项 company 与 firm 的「商号」义完全同义（a small company dealing with property 毫无违和），中文「公司」直接对译，属真双解",
+   "options": [
+    {
+     "old": "company",
+     "text": "shed",
+     "distractor_reason": "a small shed dealing with property 语义不通：shed 是堆放工具的棚屋，不经营业务；本句 dealing with property 说明要的是一个「商号」名词。测 E2 实体类别。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 firm＝「坚定的、坚决的」或「结实的、坚固的」这两个熟义去理解，完全不认识 firm 的名词义「公司、商号」，于是改选中文意义上的 factory（工厂）或 shed（棚屋）这类「场所」名词。",
+   "explanation_replaces": [
+    ["在 firm、company、factory 之间定夺。", "在 firm、shed、factory 这几个「场所名词」里定夺——只有 firm 能指商号。"]
+   ]
+  },
+  "abandon": {
+   "issue": "原干扰项 leave 在原解析里自述「句子完全说得通，纯语感排不掉」，而 had to leave it and walk 完全正确，属真双解",
+   "options": [
+    {
+     "old": "leave",
+     "text": "refuse",
+     "distractor_reason": "refuse it 是「拒绝它」，车已经抛锚，谈不上拒绝；且 refuse 的宾语是提议、请求、邀请一类，接不了具体物件。本句 had to ___ it and walk to the village 的动作是「丢下不管」。测 E4 宾语类别。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生把 abandon 一律读成「放弃（计划、想法）」，于是套上 quit、give up 这类同义说法；或按「抛弃」义选 desert，忽略宾语是一辆抛锚的车。",
+   "explanation_replaces": []
+  },
+  "anticipate": {
+   "issue": "原干扰项 expect 在原解析里自述「语义最近、纯语感排不掉」，expect meeting their old teachers 语法与语义都成立，属真双解",
+   "options": [
+    {
+     "old": "expect",
+     "text": "avoid",
+     "distractor_reason": "avoid meeting 是「避免见面」，与本句后半 some of them have already booked the journey home（已经订好回家的票）方向相反；avoid 只表躲避，承接不了「盼着重逢」的色彩。测 E2 语义方向。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生把 anticipate 一律读成中性的「预料」，于是选 foresee；或按「渴望」的语感写 long，却忽略了 long for / long to do 的结构要求。本句后半已经订票，说明是「盼着」而不是「料到」。",
+   "explanation_replaces": []
+  }
+ }
+}
