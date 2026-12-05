@@ -80,9 +80,14 @@ python tools/build_primary_pack.py     # → data/packs/primary/*.json
 python tools/build_prototype.py
 
 # 训练册 PDF（reportlab 原生排版，输出正册 + 免费样张两份）
-python tools/build_book.py        # → data/product/shici_book.json（成书数据）
+# 三步顺序不可颠倒：改完题源必须重跑，漏第三步则答案不洗牌、解析仍在重复
+python tools/build_book.py        # → data/product/shici_book.json（装配 100 题 / 4 单元）
+python tools/refine_book.py       # → 同文件精修：应用 book_fixes.json 的干扰项校正、
+                                  #   去掉与 distractor_reason 重复的【其他选项】段、
+                                  #   答案均衡洗牌到 A/B/C/D 各 25（种子固定，可复现）
 python tools/build_book_pdf.py    # → output/熟词僻义100题专项训练册.pdf
                                   #   output/熟词僻义100题专项训练册-免费体验3题.pdf
+python tools/validate_book.py     # 验收：答案分布、相邻不重复、打卡表不跨单元、标题字母=答案键
 # 字体按平台探测：Windows 用 STSONG.TTF / simhei.ttf，macOS 用 Songti / STHeiti。
 # 也可显式指定：BOOK_FONT_SERIF=/path/to/song.ttf BOOK_FONT_SANS=/path/to/hei.ttf
 # 依赖：reportlab、pypdf（pip install reportlab pypdf）；缺字体时会报出可执行的三种解法。
@@ -132,7 +137,7 @@ node tools/validate_pack.js      # 资料包结构校验（主键统一、文件
 | 自研释义 | 443 必考词全部完成改写（必考层剩余 0） |
 | 仿真语境版 | 4110 词 / 7629 义项 / 643 仿真例句；443 高考核心词全部配例句，3667 词覆盖层为释义卡并如实标注无例句 |
 | 高频搭配手册 | 443 词 / 763 组 / 2302 条搭配；641 条手工精修例句 + 1145 条义项语境句 + 224 条词条语境句；292 条无例句如实保留 |
-| 熟词僻义训练册 | 100 题 / 5 单元；easy 1 / mid 70 / hard 29，试读 5 题与答题引擎同源 |
+| 熟词僻义训练册 | 100 题 / 4 单元（29·24·17·30 题）；基础 15 / 中等 55 / 较难 30；答案解析两段式（考场动作 + 为什么选）配逐条错因；答案 A/B/C/D 各 25 且不相邻重复 |
 | 核心变体库 | 1007 词 / 6991 条变体提示，每词至少 6 条；三层门禁：免费 100 精修陷阱词（100 题）→ ¥2.9 资料包解锁 564 高频688新词（累计 664）→ 全包解锁全部 1007 词 |
 | 688 高频词资料页 | 资料商店「附赠词表」入口 + 独立词表详情页（`s-book5`）：按真题考频排序展示 688 词、音标、义项拆分与变体词卡；免费试读前 20 词，¥2.9 资料包解锁全表并可跳变体词卡练习 |
 | 30 天计划表 | 30 天 / 100 词 / 4 轮递进；按天展开词表、勾选打卡（随云同步）、A4 打印打卡表 |
