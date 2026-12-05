@@ -79,6 +79,14 @@ python tools/build_primary_pack.py     # → data/packs/primary/*.json
 # 重建单文件原型（把 app/ 内联进 prototype/index.html）
 python tools/build_prototype.py
 
+# 训练册 PDF（reportlab 原生排版，输出正册 + 免费样张两份）
+python tools/build_book.py        # → data/product/shici_book.json（成书数据）
+python tools/build_book_pdf.py    # → output/熟词僻义100题专项训练册.pdf
+                                  #   output/熟词僻义100题专项训练册-免费体验3题.pdf
+# 字体按平台探测：Windows 用 STSONG.TTF / simhei.ttf，macOS 用 Songti / STHeiti。
+# 也可显式指定：BOOK_FONT_SERIF=/path/to/song.ttf BOOK_FONT_SANS=/path/to/hei.ttf
+# 依赖：reportlab、pypdf（pip install reportlab pypdf）；缺字体时会报出可执行的三种解法。
+
 # 回归测试（Node，使用 SDK 替身，不发真实网络请求）
 node tools/test_progress.js   # 词库/进度/解锁/成长/训练：113 项
 node tools/test_cloud.js      # 云服务登录/同步/兑换/管理员自举：53 项
