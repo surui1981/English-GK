@@ -98,6 +98,17 @@ ok(STAGE.indexOf('data-stage') >= 0, '学段切换时写入 data-stage 属性');
 ok(homeBlock.indexOf('id="hsCount"') >= 0 && homeBlock.indexOf('id="hsGo"') >= 0, '首页标识条显示当前词量并提供切换入口');
 ok(CSS.indexOf('.hs-count') >= 0 && CSS.indexOf('.hs-go') >= 0 && CSS.indexOf('.ss-note') >= 0, '词量徽标、切换入口与学段说明有独立样式');
 ok(CSS.indexOf('.pl-check.on{background:var(--accent-deep)') >= 0 && CSS.indexOf('.heat i.l1{background:var(--accent-tint)}') >= 0, '打卡与热力图配色随学段主题变化');
+ok(CSS.indexOf('--accent-soft:#6ee7b7') >= 0 && CSS.indexOf('--accent-soft:#5eead4') >= 0 && CSS.indexOf('--accent-soft:#fdba74') >= 0, '三学段各有 accent-soft（深色底上的强调色）');
+ok(/\.cd-track i\{[^}]*var\(--accent-soft\)/.test(CSS), '倒计时进度条随主题换色，不再写死绿色渐变');
+ok(/\.hk-btn\{[^}]*background:var\(--accent\)/.test(CSS), '小学星卡按钮取主题色');
+ok(APP.indexOf('#10b981') < 0 && APP.indexOf('#34d399') < 0, '成效图例 / 甜甜圈 / 撒花不再写死品牌绿');
+{
+  /* 结构守卫：CSS 里每个 var(--x) 都要有定义，否则声明被静默丢弃（--deep 就踩过） */
+  const used = [...new Set([...CSS.matchAll(/var\((--[\w-]+)/g)].map(m => m[1]))];
+  const defs = new Set([...CSS.matchAll(/(--[\w-]+)\s*:/g)].map(m => m[1]));
+  const dangling = used.filter(v => !defs.has(v) && v !== '--bx' && v !== '--by');
+  ok(dangling.length === 0, 'CSS 引用的变量都有定义（悬空：' + (dangling.join(',') || '无') + '）');
+}
 
 console.log('\n=== 2. 统一主键 w 与包数据 ===');
 const C = makeCtx();

@@ -9,6 +9,7 @@
   --accent:#10b981;
   --accent-deep:#047857;
   --accent-tint:#ecfdf5;
+  --accent-soft:#6ee7b7;
   --danger:#f43f5e;
   --danger-tint:#fff1f3;
   --warn:#f59e0b;
@@ -30,19 +31,19 @@
 html[data-stage="gaokao"]{
   --canvas:#f4f6f5; --ink:#111c18; --ink-2:#42514c; --ink-3:#78857f;
   --line:#e4e8e3; --line-2:#eef1ed;
-  --accent:#10b981; --accent-deep:#047857; --accent-tint:#ecfdf5;
+  --accent:#10b981; --accent-deep:#047857; --accent-tint:#ecfdf5; --accent-soft:#6ee7b7;
   --stage-hero-1:#16211c; --stage-hero-2:#0b120f;
 }
 html[data-stage="junior"]{
   --canvas:#f1f7f6; --ink:#0c1f1d; --ink-2:#3a514e; --ink-3:#748a86;
   --line:#dfeae8; --line-2:#edf5f3;
-  --accent:#14b8a6; --accent-deep:#0f766e; --accent-tint:#effcfa;
+  --accent:#14b8a6; --accent-deep:#0f766e; --accent-tint:#effcfa; --accent-soft:#5eead4;
   --stage-hero-1:#0d3b38; --stage-hero-2:#061e1c;
 }
 html[data-stage="primary"]{
   --canvas:#fdf8f2; --ink:#241a10; --ink-2:#5b4634; --ink-3:#96816c;
   --line:#f2e6d8; --line-2:#f9f1e7;
-  --accent:#f97316; --accent-deep:#c2410c; --accent-tint:#fff6ec;
+  --accent:#f97316; --accent-deep:#c2410c; --accent-tint:#fff6ec; --accent-soft:#fdba74;
   --stage-hero-1:#3b2415; --stage-hero-2:#211209;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -266,9 +267,9 @@ svg{display:block}
 .cd-mrow{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:5px}
 .cd-mrow .t{font-size:10.5px;opacity:.7}
 .cd-mrow .v{font-family:'Outfit',sans-serif;font-size:11.5px;font-weight:600}
-.cd-mrow .v b{color:#6ee7b7;font-size:14px}
+.cd-mrow .v b{color:var(--accent-soft);font-size:14px}
 .cd-track{height:7px;background:rgba(255,255,255,.13);border-radius:99px;overflow:hidden}
-.cd-track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#34d399,#a7f3d0);transition:width .8s cubic-bezier(.4,0,.2,1);box-shadow:0 0 10px rgba(52,211,153,.6)}
+.cd-track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-soft));transition:width .8s cubic-bezier(.4,0,.2,1);box-shadow:0 0 10px rgba(255,255,255,.22)}
 /* 危机感数据行 */
 .cd-stats{display:flex;gap:7px;margin-top:11px}
 .cd-stat{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:7px 6px;text-align:center}
@@ -279,7 +280,7 @@ svg{display:block}
 .cd-urgent{margin-top:9px;font-size:10.5px;line-height:1.5;opacity:.9;display:flex;align-items:flex-start;gap:5px}
 .cd-urgent .fire{flex:none}
 .cd-urgent b{color:#fca5a5;font-weight:700}
-.cd-urgent.good b{color:#6ee7b7}
+.cd-urgent.good b{color:var(--accent-soft)}
 
 .today-card{padding:17px;display:flex;gap:16px;align-items:center}
 .ring{width:78px;height:78px;border-radius:50%;flex:none;display:grid;place-items:center;position:relative}
@@ -1054,7 +1055,7 @@ svg{display:block}
 .lr-row .btn{white-space:nowrap;min-height:42px}
 .lr-hint{font-size:10.5px;color:var(--ink-3);line-height:1.6;margin-top:8px}
 .sid-card{background:linear-gradient(135deg,var(--accent-tint),var(--card));border:1px solid var(--accent);border-radius:12px;padding:14px 16px;margin-bottom:14px}
-.sid-card .lb{font-size:11px;color:var(--deep);font-weight:600}
+.sid-card .lb{font-size:11px;color:var(--accent-deep);font-weight:600}
 .sid-card .code{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:600;letter-spacing:1px;color:var(--ink);margin:3px 0}
 .sid-card .mt{font-size:10.5px;color:var(--ink-3)}
 
@@ -1207,13 +1208,13 @@ svg{display:block}
 .hk-top{display:flex;align-items:center;justify-content:space-between}
 .hk-stars{display:flex;gap:4px}
 .hk-stars span{font-size:16px;line-height:1;color:#eadbc9;transition:color .2s,transform .2s}
-.hk-stars span.on{color:#f97316;text-shadow:0 2px 7px rgba(249,115,22,.45);transform:scale(1.06)}
+.hk-stars span.on{color:var(--accent);text-shadow:0 2px 7px rgba(0,0,0,.18);transform:scale(1.06)}
 .hk-count{font-family:'Outfit',sans-serif;color:#9a3412}
 .hk-count b{font-size:23px;font-weight:700}
 .hk-count small{font-size:11.5px;opacity:.75;margin-left:2px}
 .hk-title{font-size:14px;font-weight:700;color:#3b2415;margin-top:10px;line-height:1.4}
 .hk-sub{font-size:11.5px;color:#9a7355;margin-top:4px}
-.hk-btn{display:inline-flex;align-items:center;gap:5px;margin-top:11px;background:#f97316;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 8px 18px -10px rgba(249,115,22,.9);transition:transform .16s}
+.hk-btn{display:inline-flex;align-items:center;gap:5px;margin-top:11px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 8px 18px -10px rgba(0,0,0,.45);transition:transform .16s}
 .hk-btn:active{transform:scale(.97)}
 
 /* 初中：课本同步卡 */
@@ -1235,7 +1236,7 @@ svg{display:block}
 .bp-row{display:grid;grid-template-columns:42px 1fr 52px;gap:9px;align-items:center;font-size:11.5px}
 .bp-row .bk{color:var(--ink-2);font-weight:600}
 .bp-row .tr{height:6px;background:var(--line-2);border-radius:99px;overflow:hidden}
-.bp-row .tr i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#fbbf24,#f97316)}
+.bp-row .tr i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent-soft),var(--accent))}
 .bp-row .vv{text-align:right;color:var(--ink-3);font-variant-numeric:tabular-nums}
 
 /* 「我的」页：学习阶段选择 */
@@ -1244,9 +1245,9 @@ svg{display:block}
 .stage-card:hover{border-color:var(--accent)}
 .stage-card.on{border-color:var(--accent-deep);background:var(--accent-tint)}
 .stage-card .dot{width:27px;height:27px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex:0 0 auto}
-.stage-card[data-stage="gaokao"] .dot{background:linear-gradient(140deg,#6366f1,#4338ca)}
-.stage-card[data-stage="junior"] .dot{background:linear-gradient(140deg,#2dd4bf,#0f766e)}
-.stage-card[data-stage="primary"] .dot{background:linear-gradient(140deg,#fbbf24,#f97316)}
+.stage-card[data-stage="gaokao"] .dot{background:linear-gradient(140deg,#6ee7b7,#047857)}
+.stage-card[data-stage="junior"] .dot{background:linear-gradient(140deg,#5eead4,#0f766e)}
+.stage-card[data-stage="primary"] .dot{background:linear-gradient(140deg,#fdba74,#c2410c)}
 .stage-card .tx{flex:1;min-width:0}
 .stage-card .tx b{display:block;font-size:13.5px;font-weight:700}
 .stage-card .tx span{font-size:11px;color:var(--ink-3)}

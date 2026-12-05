@@ -2699,7 +2699,8 @@ function renderTypeDist(){
     box.innerHTML='<div style="font-size:12.5px;color:var(--ink-3);padding:8px 0;line-height:1.6">还没有题型数据。题库给每道题标注「题型」后，这里会按你的真实作答出分布——不会预填任何百分比。</div>';
     return;
   }
-  const cols=['#10b981','#34d399','#7fe0bd','#c9f2e2'];
+  /* 图例与甜甜圈取主题令牌，随学段换肤；写死绿色会在初中/小学页与主题打架 */
+  const cols=['var(--accent-deep)','var(--accent)','var(--accent-soft)','var(--accent-tint)'];
   let acc=0;
   const stops=rows.slice(0,4).map((r,i)=>{
     const from=Math.round(acc/total*100), to=Math.round((acc+r.v)/total*100); acc+=r.v;
@@ -3021,7 +3022,7 @@ function renderEffect(){
       lg.innerHTML='<div class="eff-empty" style="width:100%">还没有已学的词。每学一个词，这里就会出现你的第一份成果。</div>';
     }else{
       lg.innerHTML=
-        '<div><i style="background:#10b981"></i>牢固掌握 <b>'+md.solid+'</b></div>'+
+        '<div><i style="background:var(--accent)"></i>牢固掌握 <b>'+md.solid+'</b></div>'+
         '<div><i style="background:#fbbf24"></i>巩固中 <b>'+md.learning+'</b></div>'+
         '<div><i style="background:#fda4af"></i>刚学过 <b>'+md.fresh+'</b></div>';
     }
@@ -3091,7 +3092,7 @@ function showReward(title, sub, gold){
 }
 function burstConfetti(gold){
   const layer=document.getElementById('rewardLayer'); if(!layer) return;
-  const colors=gold?['#fcd34d','#f59e0b','#fbbf24','#fef3c7']:['#34d399','#10b981','#a7f3d0','#fbbf24'];
+  const colors=gold?['#fcd34d','#f59e0b','#fbbf24','#fef3c7']:['var(--accent)','var(--accent-deep)','var(--accent-soft)','#fbbf24'];
   for(let i=0;i<10;i++){
     const b=document.createElement('i');
     b.className='rw-burst';

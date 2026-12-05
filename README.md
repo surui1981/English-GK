@@ -36,7 +36,7 @@
 | 账号与云端 | 手机号 OTP / 微信登录；学习状态、权益云端同步；游客可免费体验全部学习功能，进度本地暂存、登录后自动上云合并 |
 | 商业化 | 兑换码 = 学号，一码一号终身绑定，分全包 ¥9.9 / 资料包 ¥2.9 两档；服务端 `redeem_code()` 按档位权威发放（前端支付按钮不再本地发权益）；管理员后台走邮箱+密码登录（短信未接入的临时方案，密码不落前端），支持批次生成/作废/筛选/CSV 导出/统计 |
 | 多学段资料包 | 资料按学段解耦为可插拔包（`data/packs/<stage>/`）：高考为默认包（4110 词），初中为**自建词表正式包 1410 词**（5 册 142 单元，释义与例句全部教研自研），小学为**外研版教材词包 1226 词**（三年级起点 1011 掌握 / 一年级起点独有 215 了解，覆盖 20 册教材、123 个单元计划（每单元 10 词））；**资料商店页**「学段资料：高考 / 初中 / 小学」三个学段均可切换，切换后仍停留资料页，词表与题型数据整体重绑定，学习进度按学段隔离，权益仍为账号级共享；首页标识条显示当前学段词量并可一键回到资料页切换，资料页切换条同步显示当前学段与词量（小学含掌握/了解） |
-| 学段首页布局 | 学段不只是换数据，首页也分三套：<br>· **高考**（翠绿 `#10b981`）倒计时置顶 → 今日任务 → 成长 → 成效 → 推荐，冲刺压迫感优先<br>· **初中**（青绿 `#14b8a6`）课本单元同步卡置顶 → 今日任务 → 倒计时降为次位，节奏跟着单元走<br>· **小学**（暖橙 `#f97316`）星星卡置顶 → 今日任务 → 按册课本进度 → 成长，**不显示倒计时**，只给鼓励<br>实现方式：`stage.js` 的 `HOME_ORDER` 布局表 + `boot.js` 按表重排/显隐 + `<html data-stage>` 换整套配色令牌，一套 DOM 三套外观，无重复结构；备份分支的整站换肤思路已并入，打卡、热力图、成长看板、商品卡等残留硬编码绿色全部改为主题变量 |
+| 学段首页布局 | 学段不只是换数据，首页也分三套：<br>· **高考**（翠绿 `#10b981`）倒计时置顶 → 今日任务 → 成长 → 成效 → 推荐，冲刺压迫感优先<br>· **初中**（青绿 `#14b8a6`）课本单元同步卡置顶 → 今日任务 → 倒计时降为次位，节奏跟着单元走<br>· **小学**（暖橙 `#f97316`）星星卡置顶 → 今日任务 → 按册课本进度 → 成长，**不显示倒计时**，只给鼓励<br>实现方式：`stage.js` 的 `HOME_ORDER` 布局表 + `boot.js` 按表重排/显隐 + `<html data-stage>` 换整套配色令牌，一套 DOM 三套外观，无重复结构；备份分支的整站换肤思路已并入，打卡、热力图、倒计时进度条、成效图例与甜甜圈、成长撒花、小学星卡、姓名卡等残留硬编码绿色/橙色全部改为主题变量，三学段各有一套 `--accent` / `--accent-deep` / `--accent-tint` / `--accent-soft`（深色底上的强调色）；「我的」页学段卡的色点也改为与各学段主题同色（高考原为靛蓝，与翠绿主题不符） |
 | 发布状态 | **已上线**，线上主应用 / 后台 / 静态资源均 200 |
 
 ---
@@ -50,7 +50,7 @@
 | `data/product/` | 商品级数据源：`word_coverage.json`（4110 词）、`ai_paraphrase.json`（443 词自研释义）、`context_book.json`（4110 词全量补全版）、`context_examples_extra.txt`（224 词新增仿真例句源文件）、`context_ipa_autofill.json`（1000 词规则音标）、`colloc_book.json`（443 词 / 2302 搭配）、`quiz_book.json`（100 题）、`highfreq688.json`（688 高频词 / 考频排序）、`trap_variants.json`（1007 词 / 6991 条变体提示，三层：100 精修 + 564 高频688新词 + 343 必考）、`plan_book.json` |
 | `data/packs/` | 多学段资料包：`manifest.json` 声明学段与启用状态；每包含 `profile.json`（考试日期/词数/分层/文案/数据文件表）与统一 `w` 主键的 words / traps / collocations / quizzes / highfreq / coverage / paraphrases / plans；当前 `gaokao` 正式、`junior` 正式（自建 1410 词）、`primary` 外研版教材词包（含 lex，按教材册次分掌握 / 了解） |
 | `data/corpus/` | 教研语料源，按学段分目录：**小学** `fltrp_primary.json`（外研版 20 册归一化词料：拼写 / 音标 / 版本 / 册次）+ `senses/*.txt`（`单词\|词性\|义项\|例句\|例句中文\|主题`）；**初中** `junior/words_<册次>.txt`（自建词表 `word\|unit\|theme`，五册 1410 词）+ `junior/senses/*.txt`（`单词\|音标\|词性\|释义\|例句\|译文`）+ `junior/examples/*.txt`（例句补丁 `单词\|例句\|译文`，只补例句不改义项）；`_raw_fltrp/` 为源 xlsx，不入库 |
-| `tools/` | 构建与校验流水线：`build_*.py` 生成数据/产物；`extract_fltrp_corpus.py` 抽取外研版词料、`migrate_to_pack.py` 迁移旧数据、`validate_pack.js` 校验新包、`build_junior_corpus.py` 合并初中五册词表、`build_junior_pack.py` 生成初中词包、`build_primary_pack.py` 生成小学外研版词包；`build_prototype.py` 内联多文件为单文件；`test_progress.js` / `test_cloud.js` / `test_daily.js` / `test_alpha.js` / `test_answerflow.js` / `test_pricing.js` / `test_orders.js` / `test_sticky.js` / `test_context.js` / `test_nav.js` / `test_daily_rounds.js` / `test_books.js` / `test_review.js` / `test_trap_access.js` / `test_weekly_export.js` / `test_pricing_v2.js` / `test_notices.js` / `test_highfreq_book.js` / `test_downloads.js` / `test_article_study.js` / `test_article_slot.js` / `test_article_rotation.js` / `test_article_offline.js` / `test_admin_auth.js` / `test_greeting.js` / `test_stage_pack.js` / `test_stage_home.js` / `test_build_sync.js` 为回归测试（共 28 组 1162 项） |
+| `tools/` | 构建与校验流水线：`build_*.py` 生成数据/产物；`extract_fltrp_corpus.py` 抽取外研版词料、`migrate_to_pack.py` 迁移旧数据、`validate_pack.js` 校验新包、`build_junior_corpus.py` 合并初中五册词表、`build_junior_pack.py` 生成初中词包、`build_primary_pack.py` 生成小学外研版词包；`build_prototype.py` 内联多文件为单文件；`test_progress.js` / `test_cloud.js` / `test_daily.js` / `test_alpha.js` / `test_answerflow.js` / `test_pricing.js` / `test_orders.js` / `test_sticky.js` / `test_context.js` / `test_nav.js` / `test_daily_rounds.js` / `test_books.js` / `test_review.js` / `test_trap_access.js` / `test_weekly_export.js` / `test_pricing_v2.js` / `test_notices.js` / `test_highfreq_book.js` / `test_downloads.js` / `test_article_study.js` / `test_article_slot.js` / `test_article_rotation.js` / `test_article_offline.js` / `test_admin_auth.js` / `test_greeting.js` / `test_stage_pack.js` / `test_stage_home.js` / `test_build_sync.js` 为回归测试（共 28 组 1167 项） |
 | `docs/` | 教研、商品化与变更说明文档（含变更说明的 Markdown 源与 Word 交付版） |
 | `output/` | 成品 PDF：训练册与体验样张 |
 | `data/`（根目录） | 素材库与教材原件（内部使用，见「版权与合规红线」） |
@@ -113,7 +113,7 @@ node tools/test_article_rotation.js # 选词轮转/近期词避开/每篇换新�
 node tools/test_article_offline.js # 离线语境包四结构/多例句/b0引导句空位：78 项
 node tools/test_admin_auth.js    # 后台邮箱+密码登录/两档兑换码/P0服务端权威发放：26 项
 node tools/test_greeting.js      # 首页时段问候/手机号脱敏/游客与登录态：24 项
-node tools/test_stage_pack.js    # 多学段资料包：清单/profile/w主键/切换/文案/LEX重绑定/进度隔离/资料页入口/小学包/词量提示：120 项
+node tools/test_stage_pack.js    # 多学段资料包：清单/profile/w主键/切换/文案/LEX重绑定/进度隔离/资料页入口/小学包/词量提示/主题令牌：125 项
 node tools/test_build_sync.js     # 产物一致性：prototype 与 app/ 逐字节一致、data.js 与各包计数一致：14 项
 node tools/test_stage_home.js    # 学段首页：三套布局表/真实重排与显隐/配色令牌/我的页阶段卡/星星卡与课本进度/词量提示：69 项
 node tools/validate_pack.js      # 资料包结构校验（主键统一、文件齐备，含小学）：92 项
