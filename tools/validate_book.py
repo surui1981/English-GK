@@ -257,6 +257,20 @@ def validate_book(words):
     word_index = {w["id"]: w for w in words}
     for q in qs:
         check_question(q, word_index, tag="册题")
+    # 单元内嵌题必须与顶层同题号题目逐字一致：units 是装配快照，精修只改顶层，
+    # 一旦两处漂移，PDF 正文印旧选项、答案速查表印新答案键。
+    qmap = {q["book_no"]: q for q in qs}
+    for u in book.get("units", []):
+        for q in u.get("questions", []):
+            top = qmap.get(q.get("book_no"))
+            if not top:
+                err("A结构", f"单元 {u.get('title')} 含未知题号 {q.get('book_no')}")
+                continue
+            if [o.get("text") for o in q.get("options", [])] != \
+               [o.get("text") for o in top.get("options", [])]:
+                err("D分布", f"单元 {u.get('title')} 第 {q['book_no']} 题选项与顶层不一致（精修未同步 units）")
+            if q.get("answer_key") != top.get("answer_key"):
+                err("D分布", f"单元 {u.get('title')} 第 {q['book_no']} 题答案键与顶层不一致")
     # 每词 1 题
     byword = Counter(q["word_id"] for q in qs)
     dup = [w for w, c in byword.items() if c > 1]

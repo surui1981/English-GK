@@ -69,7 +69,12 @@ def apply_fixes(book, qs, fixes):
             if len(hit) > 1:
                 raise SystemExit(f"第 {no} 题（{word}）选项 {old_text} 重复")
             o = hit[0]
-            applied.append(f"Q{no} {word}.{o['key']} {old_text} → {patch['text']}")
+            if patch["text"] == old_text:
+                # 只改干扰理由、不换词：语法/搭配本来就排得掉，只是原说明写得
+                # 太像「也说得通」，需要改成明确的排除依据。
+                applied.append(f"Q{no} {word}.{o['key']} {old_text}（仅改干扰理由）")
+            else:
+                applied.append(f"Q{no} {word}.{o['key']} {old_text} → {patch['text']}")
             o["text"] = patch["text"]
             if "distractor_reason" in patch:
                 o["distractor_reason"] = patch["distractor_reason"]
@@ -171,7 +176,13 @@ def retitle_explanation(qs):
 
 
 def rebuild_derived(book, qs):
-    """答案速查表与义项速查表里的 answer 字段跟着洗牌更新。"""
+    """答案速查表、义项速查表、单元内嵌题目跟着洗牌更新。
+
+    注意 units[].questions：json 落盘会把对象拆成两份，精修进程重新 load 后
+    单元里那份是装配时的旧快照。只改顶层 questions 的话，PDF 正文（按单元
+    渲染）会印旧选项，而答案速查表印新答案键——印刷级不一致。这里按
+    question_nos 把单元里的引用指回顶层对象，保证一份数据只有一个真相。
+    """
     by_no = {q["book_no"]: q for q in qs}
     for a in book["answers"]:
         q = by_no[a["book_no"]]
@@ -181,6 +192,9 @@ def rebuild_derived(book, qs):
         q = by_no.get(w["book_no"])
         if q:
             w["answer"] = q["answer_key"]
+    for u in book.get("units", []):
+        nos = u.get("question_nos") or [q["book_no"] for q in u.get("questions", [])]
+        u["questions"] = [by_no[n] for n in nos if n in by_no]
 
 
 def verify(qs, book):

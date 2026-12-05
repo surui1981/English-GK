@@ -335,10 +335,12 @@ def question_block(q, styles, with_answer_box=True):
     parts.append(Paragraph(meta, styles["meta"]))
     if with_answer_box:
         parts.append(Spacer(1, 5))
+        # 留白用全角下划线（U+FF3F）拼成实线，宽度随字数走：
+        # 原写法用一个白色句点撑出 1 字符，纸面上根本没法落笔。
         parts.append(Paragraph(
-            '我的答案：<font color="#ffffff">.</font>　　'
-            '对答案用：<font color="#ffffff">.</font>　'
-            '订正笔记：<font color="#ffffff">____________________________</font>',
+            '我的答案：＿＿＿＿＿＿＿＿　　'
+            '对答案用：＿＿＿＿＿＿　'
+            '订正笔记：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿',
             styles["meta"]))
     return KeepTogether(parts)
 
@@ -640,6 +642,11 @@ def build():
     # ── 单元与题目 ────────────────────────────────────────────────────
     # 单元之间连续排版（不强制换页）：强制换页会在单元末尾留下大面积空白页，
     # 单元标题用 KeepTogether 锁住，避免标题与「考场动作」卡被拆到两页。
+    #
+    # 题目一律按 question_nos 从顶层 questions 取：units[].questions 是装配时
+    # 的快照副本，精修（换干扰项、洗牌）只改顶层，两份会漂移——正文印旧选项、
+    # 速查表印新答案键，是印刷级错误。
+    qmap = {q["book_no"]: q for q in book["questions"]}
     for u in book["units"]:
         card = Table([[Paragraph(f'<b>考场动作</b><br/>{esc(u["action"])}', styles["body"])]],
                      colWidths=[CONTENT_W])
@@ -657,8 +664,8 @@ def build():
             card,
         ]))
         story.append(Spacer(1, 7))
-        for q in u["questions"]:
-            q = dict(q)
+        for no in u["question_nos"]:
+            q = dict(qmap[no])
             q["sense_level"] = q.get("sense_level", "")
             story.append(question_block(q, styles))
             story.append(Spacer(1, 7))
