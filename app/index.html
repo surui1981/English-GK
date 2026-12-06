@@ -467,6 +467,23 @@
               <p class="scr-sub">配合学习进度使用，效果最好</p>
               <!-- 学段切换：资料页集中管理高考 / 初中 / 小学资料包 -->
               <div class="stage-switch" id="stageSwitch"></div>
+
+              <!-- 导购总览：先看两档差多少，再决定买哪一档 -->
+              <div class="shop-guide">
+                <div class="sg-head"><b>怎么选？</b><span>一次买断，没有续费</span></div>
+                <div class="sg-row sg-best" onclick="openPay('all')">
+                  <div class="sg-radio on"></div>
+                  <div class="sg-main"><b>全包 · 最划算 <span class="sg-rec">推荐</span></b><span>四本资料 + 附赠 688 词表 + 云端账号 + 全部分析</span></div>
+                  <div class="sg-price">¥9.9</div>
+                </div>
+                <div class="sg-row" onclick="openPay('materials')">
+                  <div class="sg-radio"></div>
+                  <div class="sg-main"><b>单买资料</b><span>仅四本资料下载，不含云端与分析</span></div>
+                  <div class="sg-price">¥2.9</div>
+                </div>
+                <div class="sg-foot">只想下载资料 → ¥2.9；要用云端进度和全部分析 → ¥9.9</div>
+              </div>
+
               <div class="shoptop">
                 <button class="chip on">全部</button>
                 <button class="chip">词书</button>
@@ -474,27 +491,29 @@
                 <button class="chip">打卡表</button>
               </div>
 
-              <div class="mcard">
-                <span class="k">全包 · 一次买断</span>
-                <h4>拾词全包</h4>
-                <p style="font-size:12px;color:var(--ink-3)">四本资料下载 + 云端账号服务 + 全部分析能力激活；一次买断，永久可用</p>
+              <div class="mcard mcard-best">
+                <span class="k">推荐 · 一次买断</span>
+                <h4>拾词全包 ¥9.9</h4>
+                <p style="font-size:12px;color:var(--ink-3)">四本资料下载 + 附赠 688 高频词表 + 云端账号服务 + 全部分析能力激活；一次买断，永久可用</p>
                 <div id="fullpackStats" style="font-size:11.5px;color:var(--ink-3);line-height:1.6;margin:8px 0 2px"></div>
                 <div class="price" id="shopPrice">
                   <b>¥9.9</b><em>资料包 + 云端账号 + 全部分析</em>
                 </div>
                 <div class="mlist">
+                  <div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>四本资料包全部下载（含 688 高频词表附赠）</div>
+                  <div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>云端账号：进度同步、换设备继续</div>
                   <div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>完整 100 题专项训练册 PDF</div>
-                  <div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>全部专项训练题库 + 解析</div>
-                  <div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>仿真语境例句库</div>
+                  <div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>全部专项训练题库 + 仿真语境例句库</div>
                   <div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>错词自动复习 + 完整失分地图</div>
                   <div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>完整学习周报 · 深度归因与下周计划</div>
                 </div>
-                <button class="btn btn-primary" id="shopAllBtn" onclick="openFullPack()">查看详情试读词库</button>
+                <button class="btn btn-primary" id="shopBuyBtn" onclick="openPay('all')">开通全包 ¥9.9</button>
+                <button class="btn btn-ghost" id="shopAllBtn" onclick="openFullPack()" style="margin-top:8px">查看详情试读词库</button>
               </div>
 
-              <div class="sec-head"><h3>资料下载包</h3><span class="more">四本打包 ¥2.9</span></div>
-              <div class="mcard" style="margin-bottom:12px">
-                <span class="k">资料下载 · 一次买断</span>
+              <div class="sec-head"><h3>只想下载资料？</h3><span class="more">四本打包 ¥2.9</span></div>
+              <div class="mcard mcard-lite" style="margin-bottom:12px">
+                <span class="k">单买资料 · 一次买断</span>
                 <h4>四本资料包</h4>
                 <p style="font-size:12px;color:var(--ink-3)">仿真语境版 + 高频搭配手册 + 熟词僻义100题 + 30天计划表，一次下载、永久可读。仅含资料本身，不含云端账号服务与数据分析。</p>
                 <div class="price"><b>¥2.9</b><em>四本全含 · 下单后免费下载</em></div>
@@ -504,13 +523,13 @@
               <div class="sec-head"><h3>四本资料目录</h3><span class="more">已包含在资料包内</span></div>
               <div id="goodsList"></div>
 
-              <div class="sec-head"><h3>附赠词表</h3><span class="more">资料包内可解锁</span></div>
+              <div class="sec-head"><h3>附赠词表 · 全包内已含</h3><span class="more">全包 / 资料包均可解锁</span></div>
               <div class="card goods" id="highfreqCard">
                 <div class="gcover" style="background:linear-gradient(150deg,#7c3aed,#5b21b6)">高频688<br>词表<span class="badge">附赠</span></div>
                 <div class="ginfo">
                   <h5>《高考核心高频 688 词》</h5>
                   <div class="desc">按真题复现考频排序，考频越高越靠前；逐词配音标、义项拆分与变体词卡</div>
-                  <div class="gbot"><div><div class="gprice"><b>含于 ¥2.9</b></div><div style="font-size:10.5px;color:var(--ink-3)">资料包解锁 688 词 · 免费试读前 20 词</div></div>
+                  <div class="gbot"><div><div class="gprice"><b>全包附赠</b></div><div style="font-size:10.5px;color:var(--ink-3)">全包直接含 · 资料包同享 · 免费试读前 20 词</div></div>
                   <button class="buy-btn" onclick="openBook5()">查看详情试读</button></div></div>
               </div>
 

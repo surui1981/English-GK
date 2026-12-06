@@ -700,6 +700,27 @@ svg{display:block}
 .errrow .c{font-size:11px;font-weight:600;color:var(--danger);background:var(--danger-tint);padding:2px 7px;border-radius:6px;flex:none}
 
 /* ---------- shop ---------- */
+/* 导购总览：两档并排对比，先讲清差异再放卡片，避免用户分不清 ¥9.9 / ¥2.9 */
+.shop-guide{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:13px;margin-bottom:14px}
+.sg-head{display:flex;align-items:baseline;gap:8px;margin-bottom:9px}
+.sg-head b{font-size:13px}
+.sg-head span{font-size:10.5px;color:var(--ink-3)}
+.sg-row{display:flex;align-items:center;gap:10px;padding:10px 11px;border:1px solid var(--line);border-radius:12px;margin-bottom:7px;cursor:pointer;transition:.15s}
+.sg-row:hover{border-color:var(--accent)}
+.sg-row.sg-best{border-color:var(--accent-deep);background:var(--accent-tint)}
+.sg-radio{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--line);flex:none;position:relative}
+.sg-radio.on{border-color:var(--accent-deep)}
+.sg-radio.on::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--accent-deep)}
+.sg-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sg-main b{font-size:12.5px}
+.sg-main span{font-size:10.5px;color:var(--ink-3);line-height:1.45}
+.sg-rec{font-size:9.5px;font-weight:700;color:#fff;background:var(--accent-deep);padding:1px 5px;border-radius:99px;margin-left:3px;vertical-align:1px}
+.sg-price{font-family:'Outfit',sans-serif;font-size:17px;font-weight:700;color:var(--ink);flex:none}
+.sg-best .sg-price{color:var(--accent-deep)}
+.sg-foot{font-size:10.5px;color:var(--ink-3);line-height:1.5;margin-top:2px}
+.mcard-best{border-width:1.5px}
+.mcard-lite{background:var(--card);border-color:var(--line)}
+.mcard-lite .k{background:var(--line-2);color:var(--ink-2)}
 .shoptop{display:flex;gap:8px;margin-bottom:14px}
 .chip{font-size:12.5px;padding:7px 13px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--ink-2);font-weight:500;transition:all .16s}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -714,7 +735,7 @@ svg{display:block}
 .gprice b{font-family:'Outfit',sans-serif;font-size:18px;font-weight:700;color:var(--danger);letter-spacing:-.02em}
 .gprice s{font-size:10.5px;color:var(--ink-3)}
 .vip-tag{font-size:10px;font-weight:700;color:#a16207;background:var(--warn-tint);padding:1.5px 6px;border-radius:5px}
-.buy-btn{background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;padding:8px 15px;border-radius:10px;transition:background .16s}
+.buy-btn{background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;padding:8px 15px;border-radius:10px;transition:background .16s;white-space:nowrap;flex:none}
 .buy-btn:hover{background:var(--accent-deep)}
 .mcard{background:linear-gradient(150deg,#fff 0%,var(--accent-tint) 100%);border:1px solid var(--accent);border-radius:var(--r-l);padding:16px;margin-bottom:10px;position:relative;overflow:hidden}
 .mcard::after{content:"";position:absolute;right:-30px;bottom:-40px;width:120px;height:120px;border-radius:50%;background:rgba(16,185,129,.08)}

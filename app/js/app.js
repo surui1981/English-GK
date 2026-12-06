@@ -2572,10 +2572,20 @@ function refreshEntitlementUI(){
     }
   }
   // 资料商店全包卡：已解锁则隐藏价格、标注已解锁（仍可点进词库详情）
-  const shopBtn=$('shopAllBtn'),shopPrice=$('shopPrice');
+  const shopBtn=$('shopAllBtn'),shopPrice=$('shopPrice'),shopBuy=$('shopBuyBtn');
   if(shopBtn){
     shopBtn.textContent=owned?'已解锁 · 查看词库':'查看详情试读词库';
     shopBtn.style.opacity=owned?'.72':'';
+  }
+  if(shopBuy){
+    if(owned){
+      shopBuy.textContent='全包已生效';
+      shopBuy.disabled=true; shopBuy.style.opacity='.66'; shopBuy.style.cursor='default';
+    }else{
+      shopBuy.textContent='开通全包 ¥9.9';
+      shopBuy.disabled=false; shopBuy.style.opacity=''; shopBuy.style.cursor='';
+      shopBuy.onclick=function(){openPay('all');};
+    }
   }
   if(shopPrice){
     shopPrice.innerHTML=owned?'<b style="font-size:15px;color:var(--accent-deep)">已解锁</b><em>资料 + 云端账号 + 全部分析</em>':'<b>¥9.9</b><em>资料包 + 云端账号 + 全部分析</em>';
