@@ -45,7 +45,7 @@
               <div class="hero-kid hmod" id="homePrimaryHero" data-only="primary">
                 <div class="hk-top">
                   <div class="hk-stars" id="hkStars"></div>
-                  <div class="hk-count"><b id="hkDone">0</b><small>/<span id="hkGoal">10</span> 词</small></div>
+                  <div class="hk-count"><b id="hkDone" class="num-tap" data-detail="kid" role="button" tabindex="0" title="查看今日认词明细" onclick="openHomeDetail('kid')">0</b><small>/<span id="hkGoal">10</span> 词</small></div>
                 </div>
                 <div class="hk-title" id="hkTitle">今天还没开始，先认 3 个词热热身</div>
                 <div class="hk-sub" id="hkSub">连续打卡 0 天 · 一起把星星点亮</div>
@@ -58,7 +58,7 @@
                 <div class="hj-unit" id="hjUnit">Unit 1 · 名词与冠词</div>
                 <div class="hj-track"><i id="hjBar" style="width:0%"></i></div>
                 <div class="hj-row">
-                  <span id="hjLearned">0 / 20 词</span>
+                  <span id="hjLearned" class="num-tap" data-detail="junior" role="button" tabindex="0" title="查看本单元词进度" onclick="openHomeDetail('junior')">0 / 20 词</span>
                   <span id="hjNext">下一单元 · 待解锁</span>
                 </div>
                 <button class="hj-btn" onclick="startDailyPlan()">继续本单元</button>
@@ -69,29 +69,30 @@
                 <div class="cd-top">
                   <div>
                     <div class="lbl" id="cdLabel">距 2027 高考</div>
-                    <div class="num"><span id="cdDays">203</span><small>天</small></div>
+                    <div class="num"><span id="cdDays" class="num-tap" data-detail="days" role="button" tabindex="0" title="查看倒计时与每日词量怎么算" onclick="openHomeDetail('days')">203</span><small>天</small></div>
                   </div>
                   <div class="r">
                     <div class="streak">
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4-3 5-3 9a4 4 0 0 0 7 2.6C18 11 15 6 12 2Z" opacity=".9"/></svg>
-                      连续打卡 <span id="kpiStreak">0</span> 天
+                      连续打卡 <span id="kpiStreak" class="num-tap" data-detail="streak" role="button" tabindex="0" title="查看连续打卡明细" onclick="openHomeDetail('streak')">0</span> 天
                     </div>
                     <div class="cd-greet" id="cdGreet">你好，同学</div>
                   </div>
                 </div>
                 <div class="cd-meter">
-                  <div class="cd-mrow"><span class="t" id="cdProgressLabel">备考词库掌握进度</span><span class="v"><b id="cdLearned">0</b> / <span id="cdTotal">4110</span> 词</span></div>
+                  <div class="cd-mrow"><span class="t" id="cdProgressLabel">备考词库掌握进度</span><span class="v"><b id="cdLearned" class="num-tap" data-detail="learned" role="button" tabindex="0" title="查看已学词明细" onclick="openHomeDetail('learned')">0</b> / <span id="cdTotal" class="num-tap" data-detail="total" role="button" tabindex="0" title="查看词库总量明细" onclick="openHomeDetail('total')">4110</span> 词</span></div>
                   <div class="cd-track"><i id="cdBar"></i></div>
                 </div>
-                <div class="cd-stats">
-                  <div class="cd-stat warn"><b id="cdRemain">4110</b><span>词还没学</span></div>
-                  <div class="cd-stat hot"><b id="cdPerDay">21</b><span>每天要拿下</span></div>
-                  <div class="cd-stat"><b id="cdToday">0</b><span>今天已学</span></div>
-                </div>
-                <div class="cd-urgent" id="cdUrgent">
-                  <svg class="fire" width="12" height="12" viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2c1 4-3 5-3 9a4 4 0 0 0 7 2.6C18 11 15 6 12 2Z"/></svg>
-                  <span id="cdUrgentText">按这个节奏，每天得背 21 词才来得及</span>
-                </div>
+                  <div class="cd-stats">
+                    <div class="cd-stat warn"><b id="cdRemain" class="num-tap" data-detail="remain" role="button" tabindex="0" title="查看未学词明细" onclick="openHomeDetail('remain')">4110</b><span>词还没学</span></div>
+                    <div class="cd-stat hot"><b id="cdPerDay" class="num-tap" data-detail="pace" role="button" tabindex="0" title="查看每日词量怎么算" onclick="openHomeDetail('pace')">21</b><span>每天要拿下</span></div>
+                    <div class="cd-stat"><b id="cdToday" class="num-tap" data-detail="today" role="button" tabindex="0" title="查看今日已学明细" onclick="openHomeDetail('today')">0</b><span>今天已学</span></div>
+                  </div>
+                  <div class="cd-urgent" id="cdUrgent">
+                    <svg class="fire" width="12" height="12" viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2c1 4-3 5-3 9a4 4 0 0 0 7 2.6C18 11 15 6 12 2Z"/></svg>
+                    <span id="cdUrgentText">按这个节奏，每天得背 21 词才来得及</span>
+                    <button class="cd-cta" id="cdTrainBtn" onclick="homeTrain('pace')">按此训练</button>
+                  </div>
               </div>
 
               <!-- 遗忘预警卡：由真实 FSRS 到期/断更状态派生，无到期词时不显示 -->
@@ -100,7 +101,7 @@
               <!-- 今日任务：首屏解决「今天该学什么」 -->
               <div class="card today-card hmod" id="homeToday" style="display:block">
                 <div class="today-top">
-                  <div class="ring" id="ring">
+                  <div class="ring num-tap" id="ring" role="button" tabindex="0" title="查看今日任务明细" data-detail="plan" onclick="openHomeDetail('plan')">
                     <div class="ring-in"><b id="ringp">0</b><span id="ringSub">今日 0/20</span></div>
                   </div>
                   <div class="today-meta">
@@ -123,11 +124,11 @@
               <div class="growth hmod" id="homeGrowth">
                 <div class="gc-top">
                   <div class="gc-kicker"><span class="spark"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.2 6.3 6.6.5-5.1 4.3 1.6 6.4L12 16.3l-5.3 3.2 1.6-6.4L3.2 8.8l6.6-.5L12 2Z"/></svg></span>我的学习成长</div>
-                  <div class="gc-num"><span id="gcLearned">0</span><small>词已学</small></div>
+                  <div class="gc-num"><span id="gcLearned" class="num-tap" data-detail="learned" role="button" tabindex="0" title="查看已学词明细" onclick="openHomeDetail('learned')">0</span><small>词已学</small></div>
                   <div class="gc-sub" id="gcMotivation">开始你的第一个词吧</div>
                   <div class="gc-lvl"><span class="star">★</span><span id="gcLevel">Lv.1 起步</span><em id="gcLevelHint">距离下一级还差 10 词</em></div>
                   <div class="gc-progress">
-                    <div class="lab"><span id="gcNextName">下一等级 · 初识</span><span id="gcLevelPct">0%</span></div>
+                    <div class="lab"><span id="gcNextName">下一等级 · 初识</span><span id="gcLevelPct" class="num-tap" data-detail="level" role="button" tabindex="0" title="查看等级进度明细" onclick="openHomeDetail('level')">0%</span></div>
                     <div class="gc-track"><i id="gcLevelBar"></i></div>
                   </div>
                 </div>
@@ -154,12 +155,12 @@
               <div class="effect hmod" id="homeEffect">
                 <div class="sec-head"><h3>学习成效</h3><span class="more" style="color:var(--ink-3);font-weight:500">看得见的进步 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></div>
                 <div class="eff-card">
-                  <div class="eff-hd"><h4>近 7 天新学词</h4><span class="v" id="effWeekTotal">0 词</span></div>
+                  <div class="eff-hd"><h4>近 7 天新学词</h4><span class="v num-tap" id="effWeekTotal" data-detail="week" role="button" tabindex="0" title="查看近 7 天逐日明细" onclick="openHomeDetail('week')">0 词</span></div>
                   <div class="eff-sub" id="effTrend">坚持每天学一点，进步会自己说话</div>
                   <div class="eff-bars" id="effBars"></div>
                 </div>
                 <div class="eff-card">
-                  <div class="eff-hd"><h4>已学词熟练度分布</h4><span class="v" id="effMasteredPct">0% 牢固</span></div>
+                  <div class="eff-hd"><h4>已学词熟练度分布</h4><span class="v num-tap" id="effMasteredPct" data-detail="mastery" role="button" tabindex="0" title="查看熟练度分布明细" onclick="openHomeDetail('mastery')">0% 牢固</span></div>
                   <div class="eff-sub">按每个词的真实掌握度统计，不注水</div>
                   <div class="eff-seg" id="effSeg">
                     <i class="s1" id="effS1"></i><i class="s2" id="effS2"></i><i class="s3" id="effS3"></i>

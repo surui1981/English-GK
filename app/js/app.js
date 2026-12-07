@@ -295,9 +295,9 @@ function renderDailyCard(){
   const plan=getDailyPlan(), c=plan.counts;
   const seg=document.getElementById('dpSeg');
   if(seg) seg.innerHTML=
-    '<div class="seg s-new"><b>'+c.new+'</b><span>新学 · 装入新知</span></div>'+
-    '<div class="seg s-review"><b>'+c.review+'</b><span>复习 · 到期优先</span></div>'+
-    '<div class="seg s-consolidate"><b>'+c.consolidate+'</b><span>巩固 · 防止回落</span></div>';
+    '<div class="seg s-new num-tap" data-detail="seg-new" role="button" tabindex="0" title="查看新学词明细并只练这一段" onclick="openHomeDetail(\'seg-new\')"><b>'+c.new+'</b><span>新学 · 装入新知</span></div>'+
+    '<div class="seg s-review num-tap" data-detail="seg-review" role="button" tabindex="0" title="查看复习词明细并只练这一段" onclick="openHomeDetail(\'seg-review\')"><b>'+c.review+'</b><span>复习 · 到期优先</span></div>'+
+    '<div class="seg s-consolidate num-tap" data-detail="seg-consolidate" role="button" tabindex="0" title="查看巩固词明细并只练这一段" onclick="openHomeDetail(\'seg-consolidate\')"><b>'+c.consolidate+'</b><span>巩固 · 防止回落</span></div>';
   const name=document.getElementById('dpModeName');
   if(name) name.textContent=DAILY_MODE_NAME[plan.mode]||'主题聚类';
   const sub=document.getElementById('dpSub');
@@ -354,6 +354,173 @@ function startDailyPlan(kind){
   dailyRoundKind=kind||'normal';
   resetStudy();
   go('s-study');
+}
+
+/* ==================== 首页数字详情 → 按此训练 ====================
+ * 用户点首页任一数字，看到的不是静态说明，而是同一份 Store / 今日组卷现算出的
+ * 计算口径、真实词例和下一步动作。训练全部复用已有组卷入口，不改 FSRS、不新增付费点。 */
+function homePaceData(){
+  const days=daysToGaokao();
+  const total=(typeof pgAll==='function')?pgAll().length:4110;
+  const learned=Store.learnedCount();
+  const remain=Math.max(0,total-learned);
+  const todayNew=Store.newWordsToday();
+  const perDay=days>0?Math.max(1,Math.ceil(remain/days)):remain;
+  return {days:days,total:total,learned:learned,remain:remain,todayNew:todayNew,
+    perDay:perDay,pct:total?Math.round(learned/total*100):0,
+    gap:Math.max(0,perDay-todayNew)};
+}
+function homeDetailRows(rows){
+  return rows.map(r=>'<div class="dt-row"><span>'+escHtml(r[0])+'</span><b>'+escHtml(r[1])+'</b></div>').join('');
+}
+function homeWordChips(list){
+  const arr=(list||[]).slice(0,10);
+  if(!arr.length)return '<div class="dt-empty">还没有符合条件的词，学几个词后这里会出现真实词例。</div>';
+  return '<div class="dt-words-title">真实词例 · 前 '+arr.length+' 个</div><div class="dt-words">'+
+    arr.map(x=>'<span class="dt-chip">'+escHtml(typeof x==='string'?x:(x&&x.w)||'')+'</span>').join('')+'</div>';
+}
+function homeDetailActions(actions){
+  return '<div class="dt-actions">'+actions.map(a=>
+    '<button class="btn '+(a[2]?'btn-primary':'btn-ghost')+'" onclick="homeTrain(\''+a[1]+'\')">'+escHtml(a[0])+'</button>'
+  ).join('')+'<button class="btn btn-ghost" onclick="closeMask()">关闭</button></div>';
+}
+function homeDetailData(kind){
+  const m=homePaceData(), plan=getDailyPlan(), st=Store.stats();
+  const md=Store.masteryDistribution(), fc=Store.reviewForecast(), lv=Store.levelInfo();
+  const prof=(typeof Stage!=='undefined'&&Stage.profile)?(Stage.profile()||{}):{};
+  const exam=prof.examDate||'2027-06-07';
+  const tiers=prof.tiers||{};
+  const unlearned=pgAll().filter(x=>!Store.wordProgress(x.w).learned).slice(0,10).map(x=>x.w);
+  const learnedWords=pgAll().filter(x=>Store.wordProgress(x.w).learned).slice(0,10).map(x=>x.w);
+  const week=Store.newWordsLast7Days();
+  const activeDays=week.filter(d=>d.count>0).length;
+  switch(kind){
+    case 'days':
+      return {title:'倒计时怎么算',sub:'时间与词量决定每天要拿下多少词',
+        rows:[['考试日期',exam],['剩余天数',m.days+' 天'],['未学词',m.remain+' 词'],['建议每天',m.perDay+' 词']],
+        words:unlearned,note:'剩余天数按今天 0 点起算；未学词 = 当前学段词库总量 − 已学词。',
+        actions:[['按此训练 '+m.perDay+' 词','pace',true],['看全部词表','progress']]};
+    case 'streak':
+      return {title:'连续打卡',sub:'今天有学习记录，这段连续天数就会延续',
+        rows:[['连续打卡',st.streak+' 天'],['近 7 天活跃',activeDays+' 天'],['累计学习',st.minutes+' 分钟']],
+        words:[],note:'打卡来自真实学习记录：当天有背词或复习动作才算数，不靠签到虚构。',
+        actions:[['开始今日任务','daily',true],['看学习进度','progress']]};
+    case 'learned':
+      return {title:'已学词明细',sub:'点开数字，看看这些词处在什么掌握阶段',
+        rows:[['已学词',m.learned+' / '+m.total],['掌握进度',m.pct+'%'],['牢固掌握',md.solid+' 词'],
+          ['当前等级','Lv.'+lv.idx+' '+lv.name]],
+        words:learnedWords,note:'「已学」按词级首次学习时间统计；牢固 / 巩固中 / 刚学过按每个词的真实熟练度拆分。',
+        actions:[['继续学新词','new',true],['看词表','progress']]};
+    case 'total':
+      return {title:'当前学段词库',sub:'词库总量来自已导入的学段资料包',
+        rows:[['当前学段',(prof.label||'当前资料包')],['词库总量',m.total+' 词'],
+          ['免费层',(tiers.free||0)+' 词'],['资料包层',(tiers.materials||0)+' 词'],['全包层',(tiers.all||0)+' 词']],
+        words:pgAll().filter(x=>x.tier==='required').slice(0,10).map(x=>x.w),
+        note:'切换学段后，这里的总量与明细会同步换成对应资料包，不会混入其他学段词。',
+        actions:[['学必考层','new',true],['看词表','progress']]};
+    case 'remain':
+      return {title:'还有多少词没学',sub:'剩余词量与剩余天数一起决定节奏',
+        rows:[['未学词',m.remain+' 词'],['剩余天数',m.days+' 天'],['每天需拿下',m.perDay+' 词'],['今日已学',m.todayNew+' 词']],
+        words:unlearned,note:'未学词 = 词库总量 − 已学词；「按此训练」只装未学词，按每天需完成的量组卷。',
+        actions:[['按此训练 '+m.perDay+' 词','pace',true],['看词表','progress']]};
+    case 'pace':
+      return {title:'每天要拿下多少词',sub:'按这个节奏，刚好在考试前把词库走完',
+        rows:[['未学词',m.remain+' 词'],['剩余天数',m.days+' 天'],['每天需拿下',m.perDay+' 词'],
+          ['今日已学',m.todayNew+' 词'],['今天还差',m.gap+' 词']],
+        words:unlearned,note:'每天需拿下 = 未学词 ÷ 剩余天数（向上取整，至少 1）。点「按此训练」直接按这个数量组卷。',
+        actions:[['按此训练 '+m.perDay+' 词','pace',true],['看今日任务','daily']]};
+    case 'today':
+      return {title:'今天已学',sub:'今日新学来自真实学习时间，不是任务勾选',
+        rows:[['今日新学',m.todayNew+' 词'],['今日目标',Store.DAILY_TOTAL+' 词'],
+          ['今天还差',m.gap+' 词'],['今日到期',fc.dueToday+' 义项']],
+        words:[],note:'新学按当天首次学习时间统计；到期义项来自 FSRS 的真实到期时间，两者分开算。',
+        actions:[['复习到期词','due',true],['开始今日任务','daily']]};
+    case 'plan':
+      return {title:'今日任务明细',sub:'新学 → 复习 → 巩固，三段闭环由真实记忆状态组卷',
+        rows:[['今日组卷',plan.total+' 词'],['新学',plan.counts.new+' 词'],['复习',plan.counts.review+' 词'],
+          ['巩固',plan.counts.consolidate+' 词'],['排序方式',DAILY_MODE_NAME[plan.mode]||'主题聚类']],
+        words:plan.items,note:'组卷会排除近期重复、优先昨日错词；点击任一段数字可以只练那一段。',
+        actions:[['开始今日任务','daily',true],['只练新学段','seg-new']]};
+    case 'seg-new': case 'seg-review': case 'seg-consolidate':{
+      const k=kind.split('-')[1];
+      const items=plan.items.filter(it=>it.stage===k);
+      const desc={new:'未学过的词，按必考层与精修层优先装入',
+        review:'已学但到期 / 熟练度偏低 / 有失误记录的词',
+        consolidate:'已学且状态稳固的词，用于防止回落'}[k];
+      return {title:DAILY_STAGE_NAME[k]+'段明细',sub:desc,
+        rows:[['本段词数',items.length+' 词'],['全日计划',plan.total+' 词'],['排序方式',DAILY_MODE_NAME[plan.mode]||'主题聚类']],
+        words:items,note:'「只练这一段」直接使用当前今日任务里的这些词，不会重新抽成别批。',
+        actions:[['只练这 '+items.length+' 词',kind,true],['练完整今日任务','daily']]};
+    }
+    case 'level':
+      return {title:'等级进度怎么算',sub:'等级只由已学词数推进，不靠做题次数注水',
+        rows:[['当前等级','Lv.'+lv.idx+' '+lv.name],['已学词',lv.cur+' 词'],
+          ['距下一等级',lv.toNext+' 词'],['本段进度',lv.pct+'%']],
+        words:[],note:'每到一个词数门槛升一级；「距下一等级」= 下一级门槛 − 当前已学词。',
+        actions:[['继续学新词','new',true],['复习到期词','due']]};
+    case 'week':
+      return {title:'近 7 天新学词',sub:'逐日统计，每一天都能对回真实记录',
+        rows:week.map(d=>[d.label+(d.isToday?'（今天）':''),d.count+' 词']),
+        words:[],note:'活跃天数 = 近 7 天中有新学记录的天数；未学习的日子如实显示 0。',
+        actions:[['继续学新词','new',true],['看学习进度','progress']]};
+    case 'mastery':
+      return {title:'熟练度分布明细',sub:'按每个已学词的真实掌握度拆分',
+        rows:[['牢固掌握',md.solid+' 词'],['巩固中',md.learning+' 词'],['刚学过',md.fresh+' 词'],
+          ['今日到期',fc.dueToday+' 义项'],['高风险词',fc.atRisk+' 义项']],
+        words:fc.weakWords,note:'牢固 ≥ 80 分；巩固中 40–79 分；刚学过 < 40 分。高风险词按可提取性 R < 0.75 现算。',
+        actions:[['练薄弱词','weak',true],['复习到期词','due']]};
+    case 'kid':
+      return {title:'今天认了几个词',sub:'小学阶段先看今天的星星点亮了多少',
+        rows:[['今日已认',m.todayNew+' 词'],['今日目标','10 词'],['连续打卡',st.streak+' 天']],
+        words:unlearned,note:'星星按当天真实新学词数点亮；「按此训练」从当前小学词包里装未学词。',
+        actions:[['按此训练','pace',true],['看今日任务','daily']]};
+    case 'junior':{
+      const unitEl=document.getElementById('hjUnit'), learnedEl=document.getElementById('hjLearned');
+      const nextEl=document.getElementById('hjNext');
+      return {title:'本单元词进度',sub:'初中阶段先看课本同步到哪，再看时间',
+        rows:[['当前单元',(unitEl&&unitEl.textContent)||'当前单元'],
+          ['单元词进度',(learnedEl&&learnedEl.textContent)||'0 / 20 词'],
+          ['下一单元',(nextEl&&nextEl.textContent)||'待解锁'],['今日新学',m.todayNew+' 词']],
+        words:unlearned,note:'单元进度来自当前初中词包的课本同步数据；训练沿用同一份资料的今日组卷。',
+        actions:[['继续本单元','daily',true],['学新词','new']]};
+    }
+  }
+  return null;
+}
+function openHomeDetail(kind){
+  const d=homeDetailData(kind); if(!d)return;
+  const html='<div class="handle"></div>'+
+    '<div class="dt-head"><h3>'+escHtml(d.title)+'</h3><p class="sub">'+escHtml(d.sub)+'</p></div>'+
+    '<div class="dt-rows">'+homeDetailRows(d.rows)+'</div>'+
+    (d.note?'<p class="dt-note">'+escHtml(d.note)+'</p>':'')+
+    homeWordChips(d.words)+homeDetailActions(d.actions||[]);
+  openMask(html);
+}
+function startHomeDrill(items){
+  if(!items||!items.length){showReward('暂时没有符合条件的词','先换个训练入口，或稍后再来',false);return;}
+  studyMode='daily'; dailyRoundKind='normal';
+  resetStudy(items);
+  go('s-study');
+}
+function homeTrain(action){
+  closeMask();
+  if(action==='progress'){go('s-progress');return;}
+  if(action==='daily'){startDailyPlan();return;}
+  if(action==='new'||action==='due'||action==='weak'){setStudyMode(action);go('s-study');return;}
+  if(action==='pace'||action==='remain'){
+    const m=homePaceData();
+    if(!m.remain){showReward('词库已学完','接下来按复习节奏稳住记忆就好',false);return;}
+    const quota={new:m.perDay,review:0,consolidate:0};
+    const items=Store.dailyPlan(dailyOrder,undefined,
+      {limit:m.perDay,quota:quota,seedExtra:'-home-pace'}).items;
+    startHomeDrill(items);
+    return;
+  }
+  if(action.indexOf('seg-')===0){
+    const k=action.split('-')[1];
+    const items=getDailyPlan().items.filter(it=>it.stage===k);
+    startHomeDrill(items);
+  }
 }
 
 /* ==================== STUDY CARD · 记忆专项训练 ====================
@@ -584,11 +751,11 @@ function setStudyMode(mode){
   document.querySelectorAll('.smodes button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
   resetStudy();
 }
-function resetStudy(){
+function resetStudy(forceItems){
   if(dailyAutoAdvanceTimer){clearTimeout(dailyAutoAdvanceTimer);dailyAutoAdvanceTimer=null;}
   dailyAutoAdvanceFn=null;dailyFlipped=false;dailyPrevWrongFixed=0;
   if(studyMode==='daily'){
-    dailyRoundItems=dailyRoundWords(dailyRoundKind);
+    dailyRoundItems=forceItems||dailyRoundWords(dailyRoundKind);
     Store.startDailyRound(dailyRoundItems.map(x=>x.w));
   }
   studyQueue=buildStudyQueue(studyMode);
