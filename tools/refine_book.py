@@ -6,12 +6,17 @@
 build_book.py 产出 data/product/shici_book.json 之后运行，做三件事：
 
 1. 应用逐题校正（data/product/book_fixes.json）
-   支持四类覆盖，全部锚在 headword 上（题号装配后会重排，只有词稳定）：
-   题干重设（stem / stem_cn）、选项文本与理由、陷阱来源、解析整体重写或串替换。
-   源题库不动，校正独立可审计。
+   支持五类覆盖，全部锚在 headword 上（题号装配后会重排，只有词稳定）：
+   题干重设（stem / stem_cn）、选项文本与理由、陷阱来源、义项切换（sense）、
+   解析整体重写或串替换。源题库不动，校正独立可审计。
 
    题干重设专治「四个选项在该句里都成立」的题：这类题换干扰项只会再踩另一个
    真词，必须换语境让正确项成为唯一解（Q20 shift 即此例）。
+
+   义项切换专治另一种无解题：目标义与近义词在句法上完全对等，换语境也排不掉
+   （settle / resolve a dispute 都是固定块）。唯一出路是改考同一个词的另一个
+   义项；题目、词表与答案速查表的 sense 必须一起改，否则学生查表会看到对不上
+   的释义。
 
 2. 解析去重
    原 explanation 是三段式：考场动作 / 为什么选 X / 其他选项。
@@ -60,6 +65,8 @@ def apply_fixes(book, qs, fixes):
       stem / stem_cn                        题干整体重写，必须成对给
       options[{old,text,distractor_reason}] 按原选项文本定位，换词或只改理由
       trap_note                             陷阱来源整段重写
+      sense{sense_id,sense_text,sense_level,collocations}
+                                            换考同词另一义项，题目/词表/速查表同步
       explanation                           解析整段重写，与 explanation_replaces 互斥
       explanation_replaces[[旧串,新串]]     解析局部替换，用于清理旧词残留
     """
@@ -105,6 +112,44 @@ def apply_fixes(book, qs, fixes):
 
         if rule.get("trap_note"):
             q["trap_note"] = rule["trap_note"]
+
+        # ── 义项切换 ────────────────────────────────────────────────
+        # 有一类「四个选项都成立」不是干扰项选得不好，而是目标义在句法上与近义词
+        # 完全对等（settle a dispute / resolve a dispute 都是固定块），换语境也救不
+        # 回来，只能改考同词的另一个义项。义项一改，词表与答案速查表必须同步，
+        # 否则学生翻速查表会看到跟题目对不上的释义。
+        if rule.get("sense"):
+            sn = rule["sense"]
+            sid, stext = sn.get("sense_id"), sn.get("sense_text")
+            if not sid or not stext:
+                raise SystemExit(
+                    f"第 {no} 题（{word}）换义项必须同时给 sense_id 与 sense_text："
+                    f"只改 id 会留下旧释义，只改释义则 id 对不上词表")
+            root = q.get("word_id", "w_%s" % word).replace("w_", "", 1).lower()
+            if not sid.lower().startswith("s_%s_" % root):
+                raise SystemExit(
+                    f"第 {no} 题（{word}）的 sense_id {sid} 与词根 {root} 不匹配")
+            lv = sn.get("sense_level")
+            if lv and lv not in ("S1", "S2", "S3", "S4"):
+                raise SystemExit(f"第 {no} 题（{word}）的 sense_level {lv} 非法")
+            q["sense_id"] = sid
+            q["sense_text"] = stext
+            if lv:
+                q["sense_level"] = lv
+            for holder in book.get("wordlist") or []:
+                if holder.get("book_no") == no:
+                    holder["sense_id"] = sid
+                    holder["sense_text"] = stext
+                    if lv:
+                        holder["sense_level"] = lv
+                    if sn.get("collocations"):
+                        holder["collocations"] = list(sn["collocations"])
+            for a in book.get("answers") or []:
+                if a.get("book_no") == no:
+                    a["sense_text"] = stext
+                    if lv:
+                        a["sense_level"] = lv
+            applied.append(f"Q{no} {word} 义项 → {sid}")
 
         # ── 解析 ────────────────────────────────────────────────────
         # 整体覆盖与串替换互斥：先覆盖再替换，等于去一段已经不存在的原文里找串。
@@ -253,6 +298,7 @@ def rebuild_derived(book, qs):
 def verify(qs, book):
     errs = []
     from collections import Counter
+    wl = {w["book_no"]: w for w in book.get("wordlist", [])}
     dist = Counter(q["answer_key"] for q in qs)
     if set(dist.values()) != {len(qs) // 4}:
         errs.append(f"答案分布不均衡：{dict(dist)}")
@@ -268,6 +314,11 @@ def verify(qs, book):
             errs.append(f"第 {q['book_no']} 题解析仍含重复段")
         if "【为什么选 %s】" % q["answer_key"] not in q["explanation"]:
             errs.append(f"第 {q['book_no']} 题解析标题与答案键不一致")
+        # 换过义项的题必须与词表、速查表三处一致，否则学生查表对不上题
+        w = wl.get(q["book_no"])
+        if w and q.get("sense_id") and w.get("sense_id") != q["sense_id"]:
+            errs.append(f"第 {q['book_no']} 题义项与词表不一致"
+                        f"（{q['sense_id']} vs {w['sense_id']}）")
     return errs, dist
 
 
