@@ -1135,36 +1135,36 @@
       0.35,
       0.75
      ],
-     "stem": "After more and more customers began to order online, the company ______ its focus from its city stores to its website, and several shops were closed.",
-     "stem_cn": "越来越多的顾客开始网上下单之后，公司把重心从城市门店转向了网站，几家店随之关闭。",
+     "stem": "When the project fell behind schedule, the manager tried to ______ the blame onto his team, though the delay had nothing to do with them.",
+     "stem_cn": "项目进度落后时，经理试图把责任推给团队，尽管延误与他们无关。",
      "options": [
       {
        "key": "A",
-       "text": "switched",
+       "text": "switch",
        "correct": false,
-       "distractor_reason": "与 shift 同族，也能接 from A to B，字面上无法排除，纯语感绝对排不掉；只能靠 shift focus from A to B 的整块记忆来定输赢。测 E3 同族词形近对比加 E4 搭配缺失。"
+       "distractor_reason": "switch 的及物用法要求两个可互换的对象（switch the two shifts / switch A and B），或直接 switch to + 目标；the blame 不属于可互换对象，switch the blame onto sb 不成立。测 E4 搭配缺失叠加 E3 形近音近（shift / switch）。"
       },
       {
        "key": "B",
-       "text": "shifted",
+       "text": "shift",
        "correct": true,
        "distractor_reason": null
       },
       {
        "key": "C",
-       "text": "moved",
+       "text": "move",
        "correct": false,
-       "distractor_reason": "对应 shift 的「搬动、挪动」义，学生看到 focus 仍按「搬」去理解，moved its focus 勉强说得通，却不是「改换方向」的固定搭配。测 E1 熟词僻义误判加 E4 搭配缺失。"
+       "distractor_reason": "move 表位置移动，宾语通常是物品、会议、日期（move the meeting to Friday）；把责任当成能搬动的东西就会写成 move the blame onto sb，这不是英语。学生正是按 shift＝「搬动」这一熟悉义去理解才被带走。测 E2 一词多义混淆。"
       },
       {
        "key": "D",
-       "text": "changed",
+       "text": "change",
        "correct": false,
-       "distractor_reason": "对应 shift 的「转变、转移」义，changed its focus from A to B 字面完全通顺，语感排不掉；它强调状态改变，而这一栏考的是 shift from A to B 这一整块搭配的熟度。测 E2 一词多义混淆。"
+       "distractor_reason": "change 的宾语是「被改变的事物本身」，change the blame 读作「改变责备的内容或性质」；要表达「换个对象承担」，英语得说 change who is blamed。方向反了，整句不成立。测 E1 熟词僻义误判。"
       }
      ],
-     "explanation": "【考场动作】先看框架：______ + its focus + from A to B。凡「转向、改换」义，动词后必现 from A to B 这个「起点→终点」标记，宾语是 focus、attention 这类抽象对象；宾语若为实物，就查「搬动」那一栏。\n【为什么选 B】shift ... from A to B 是本词条固定块，讲的是把重心、方向换到另一个对象上。语境说公司把重点从城市门店转向网站，是方向的变化，不是把东西挪走。",
-     "trap_note": "陷阱来源：学生把 shift 读成「搬动、挪动」或「转变（名词义）」，于是被 moved、changed 带走；或被同族词 switched 误导，没有认出 shift focus from A to B 这整块。",
+     "explanation": "【考场动作】先看空后：______ + the blame + onto sb。blame 是抽象名词，能带它的动词有限；onto sb 是「转移」的方向标记，说明责任换了一个承担者。把责任、过错从自己身上转到别人身上，英语固定说 shift the blame onto sb。\n【为什么选 B】shift 在本句取「转移、转嫁」义，就是义项速查表里「转向、改换（从…转到…）」那一条，只是转的是责任。后半句 though the delay had nothing to do with them 是逻辑证据——延误与团队无关，责任却被转了过去，正是推卸。switch 要求宾语可互换，move 只能挪实物，change 改的是责备的内容，三者在这个框架里都不成立。",
+     "trap_note": "陷阱来源：学生把 shift 一律读成「搬动、挪动」，看到 blame 这种拿不动的抽象宾语，就顺手改选 move 或 change；也有人被 switch 的「切换」感带走。真正的锚点是 shift the blame onto sb 这一整块——责任从自己转到别人，与 shift from A to B 同属「从…转到…」这一条义项。",
      "tags": [
       "E1",
       "E2",
@@ -1174,7 +1174,7 @@
      "unit_no": 1,
      "source": "首批200题",
      "answer_key": "B",
-     "answer_text": "shifted",
+     "answer_text": "shift",
      "sense_level": "S2"
     },
     {
@@ -6683,36 +6683,36 @@
     0.35,
     0.75
    ],
-   "stem": "After more and more customers began to order online, the company ______ its focus from its city stores to its website, and several shops were closed.",
-   "stem_cn": "越来越多的顾客开始网上下单之后，公司把重心从城市门店转向了网站，几家店随之关闭。",
+   "stem": "When the project fell behind schedule, the manager tried to ______ the blame onto his team, though the delay had nothing to do with them.",
+   "stem_cn": "项目进度落后时，经理试图把责任推给团队，尽管延误与他们无关。",
    "options": [
     {
      "key": "A",
-     "text": "switched",
+     "text": "switch",
      "correct": false,
-     "distractor_reason": "与 shift 同族，也能接 from A to B，字面上无法排除，纯语感绝对排不掉；只能靠 shift focus from A to B 的整块记忆来定输赢。测 E3 同族词形近对比加 E4 搭配缺失。"
+     "distractor_reason": "switch 的及物用法要求两个可互换的对象（switch the two shifts / switch A and B），或直接 switch to + 目标；the blame 不属于可互换对象，switch the blame onto sb 不成立。测 E4 搭配缺失叠加 E3 形近音近（shift / switch）。"
     },
     {
      "key": "B",
-     "text": "shifted",
+     "text": "shift",
      "correct": true,
      "distractor_reason": null
     },
     {
      "key": "C",
-     "text": "moved",
+     "text": "move",
      "correct": false,
-     "distractor_reason": "对应 shift 的「搬动、挪动」义，学生看到 focus 仍按「搬」去理解，moved its focus 勉强说得通，却不是「改换方向」的固定搭配。测 E1 熟词僻义误判加 E4 搭配缺失。"
+     "distractor_reason": "move 表位置移动，宾语通常是物品、会议、日期（move the meeting to Friday）；把责任当成能搬动的东西就会写成 move the blame onto sb，这不是英语。学生正是按 shift＝「搬动」这一熟悉义去理解才被带走。测 E2 一词多义混淆。"
     },
     {
      "key": "D",
-     "text": "changed",
+     "text": "change",
      "correct": false,
-     "distractor_reason": "对应 shift 的「转变、转移」义，changed its focus from A to B 字面完全通顺，语感排不掉；它强调状态改变，而这一栏考的是 shift from A to B 这一整块搭配的熟度。测 E2 一词多义混淆。"
+     "distractor_reason": "change 的宾语是「被改变的事物本身」，change the blame 读作「改变责备的内容或性质」；要表达「换个对象承担」，英语得说 change who is blamed。方向反了，整句不成立。测 E1 熟词僻义误判。"
     }
    ],
-   "explanation": "【考场动作】先看框架：______ + its focus + from A to B。凡「转向、改换」义，动词后必现 from A to B 这个「起点→终点」标记，宾语是 focus、attention 这类抽象对象；宾语若为实物，就查「搬动」那一栏。\n【为什么选 B】shift ... from A to B 是本词条固定块，讲的是把重心、方向换到另一个对象上。语境说公司把重点从城市门店转向网站，是方向的变化，不是把东西挪走。",
-   "trap_note": "陷阱来源：学生把 shift 读成「搬动、挪动」或「转变（名词义）」，于是被 moved、changed 带走；或被同族词 switched 误导，没有认出 shift focus from A to B 这整块。",
+   "explanation": "【考场动作】先看空后：______ + the blame + onto sb。blame 是抽象名词，能带它的动词有限；onto sb 是「转移」的方向标记，说明责任换了一个承担者。把责任、过错从自己身上转到别人身上，英语固定说 shift the blame onto sb。\n【为什么选 B】shift 在本句取「转移、转嫁」义，就是义项速查表里「转向、改换（从…转到…）」那一条，只是转的是责任。后半句 though the delay had nothing to do with them 是逻辑证据——延误与团队无关，责任却被转了过去，正是推卸。switch 要求宾语可互换，move 只能挪实物，change 改的是责备的内容，三者在这个框架里都不成立。",
+   "trap_note": "陷阱来源：学生把 shift 一律读成「搬动、挪动」，看到 blame 这种拿不动的抽象宾语，就顺手改选 move 或 change；也有人被 switch 的「切换」感带走。真正的锚点是 shift the blame onto sb 这一整块——责任从自己转到别人，与 shift from A to B 同属「从…转到…」这一条义项。",
    "tags": [
     "E1",
     "E2",
@@ -6722,7 +6722,7 @@
    "unit_no": 1,
    "source": "首批200题",
    "answer_key": "B",
-   "answer_text": "shifted",
+   "answer_text": "shift",
    "sense_level": "S2"
   },
   {
@@ -11281,7 +11281,7 @@
    "qid": "q_066",
    "word": "shift",
    "answer": "B",
-   "answer_text": "shifted",
+   "answer_text": "shift",
    "sense_text": "转向、改换（从…转到…）",
    "sense_level": "S2",
    "carrier": "C1",
@@ -12703,7 +12703,8 @@
    "collocations": [
     "shift from A to B",
     "shift focus to",
-    "shift to a new approach"
+    "shift to a new approach",
+    "shift the blame onto sb"
    ],
    "answer": "B",
    "notes": "考场判断法：① 出现 a shift in / a shift towards → 名词「转变、转移」，这是社会类文章的核心表达；② 宾语是实物（machine / furniture）→ 动词「搬动、挪动」；③ 出现 shift from A to B → 动词「转向、改换」；④ 跟 night / day / work 连用 → 名词「轮班、班次」。",

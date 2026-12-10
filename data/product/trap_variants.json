@@ -3199,7 +3199,8 @@
       "patterns": [
         "shift from A to B",
         "shift focus to",
-        "shift to a new approach"
+        "shift to a new approach",
+        "shift the blame onto sb"
       ],
       "variants": [
         {
@@ -3243,6 +3244,12 @@
           "kind": "collocation",
           "label": "搭配变体",
           "note": "高考高频语境，建议整块记忆"
+        },
+        {
+          "form": "shift the blame onto sb",
+          "kind": "collocation",
+          "label": "搭配变体",
+          "note": "责任、过错从自己转到别人身上，只能整块记；宾语是 blame 这类抽象名词时不能用 move / change"
         },
         {
           "form": "搬动、挪动（把物品移开）",

@@ -1,6 +1,6 @@
 {
  "note": "训练册逐题校正层。build_book.py 装配后由 refine_book.py 应用，源题库不动，保证可审计、可回滚。定位用 headword（100 词一书内唯一）；干扰项用「原选项文本」匹配，不用 A/B/C/D——选项键在洗牌后会变，题号在装配后会重排，只有词和原文是稳定的。",
- "scope": "两轮内容修复：第一轮换掉 11 处「同义词级」双解；第二轮按 docs/训练册干扰项待修清单.md 的甲类清单，换掉 54 题 57 处「选它就是对的」双解干扰项，同时把 3 处「语法已排除、但自述讲得通」的干扰项改成写清排除依据（power.ability / replace.change / observe 的另两层义）。",
+ "scope": "两轮内容修复：第一轮换掉 11 处「同义词级」双解；第二轮按 docs/训练册干扰项待修清单.md 的甲类清单，换掉 54 题 57 处「选它就是对的」双解干扰项，同时把 3 处「语法已排除、但自述讲得通」的干扰项改成写清排除依据（power.ability / replace.change / observe 的另两层义）。 第三轮不换干扰项而是重设题干：Q20 shift 的四个选项在原句里都成立（switch / move / change 都能接 its focus from A to B），改用 shift the blame onto sb 让三个干扰项在框架上不成立；同时在义项速查表补 shift the blame onto sb 这条搭配。",
  "sample": [
   "account",
   "bond",
@@ -812,10 +812,39 @@
     }
    ],
    "trap_note": "陷阱来源：学生把 assumption 一律读成「假定、假设」，于是被 view、presumption 这类表示「想法」的词带走；「分摊到的那份责任」也像答案，容易选 share。忽略 assumption of responsibility / of power 这一层「接管、承担」的义项。"
+  },
+  "shift": {
+   "issue": "四个选项 switch / shift / move / change 都能接 its focus + from A to B，且都是地道英语——换干扰项只会再踩另一个真词。改语境到 shift the blame onto sb：switch 要求宾语可互换、move 只能挪实物、change 改的是内容，三者在框架上就不成立。",
+   "stem": "When the project fell behind schedule, the manager tried to ______ the blame onto his team, though the delay had nothing to do with them.",
+   "stem_cn": "项目进度落后时，经理试图把责任推给团队，尽管延误与他们无关。",
+   "options": [
+    {
+     "old": "switched",
+     "text": "switch",
+     "distractor_reason": "switch 的及物用法要求两个可互换的对象（switch the two shifts / switch A and B），或直接 switch to + 目标；the blame 不属于可互换对象，switch the blame onto sb 不成立。测 E4 搭配缺失叠加 E3 形近音近（shift / switch）。"
+    },
+    {
+     "old": "shifted",
+     "text": "shift"
+    },
+    {
+     "old": "moved",
+     "text": "move",
+     "distractor_reason": "move 表位置移动，宾语通常是物品、会议、日期（move the meeting to Friday）；把责任当成能搬动的东西就会写成 move the blame onto sb，这不是英语。学生正是按 shift＝「搬动」这一熟悉义去理解才被带走。测 E2 一词多义混淆。"
+    },
+    {
+     "old": "changed",
+     "text": "change",
+     "distractor_reason": "change 的宾语是「被改变的事物本身」，change the blame 读作「改变责备的内容或性质」；要表达「换个对象承担」，英语得说 change who is blamed。方向反了，整句不成立。测 E1 熟词僻义误判。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生把 shift 一律读成「搬动、挪动」，看到 blame 这种拿不动的抽象宾语，就顺手改选 move 或 change；也有人被 switch 的「切换」感带走。真正的锚点是 shift the blame onto sb 这一整块——责任从自己转到别人，与 shift from A to B 同属「从…转到…」这一条义项。",
+   "explanation": "【考场动作】先看空后：______ + the blame + onto sb。blame 是抽象名词，能带它的动词有限；onto sb 是「转移」的方向标记，说明责任换了一个承担者。把责任、过错从自己身上转到别人身上，英语固定说 shift the blame onto sb。\n【为什么选 B】shift 在本句取「转移、转嫁」义，就是义项速查表里「转向、改换（从…转到…）」那一条，只是转的是责任。后半句 though the delay had nothing to do with them 是逻辑证据——延误与团队无关，责任却被转了过去，正是推卸。switch 要求宾语可互换，move 只能挪实物，change 改的是责备的内容，三者在这个框架里都不成立。"
   }
  },
  "rounds": {
   "r1": "同义词级 11 处",
-  "r2": "甲类 57 处 / 54 题"
+  "r2": "甲类 57 处 / 54 题",
+  "r3": "题干重设 1 题（Q20 shift）+ 词表补 1 条搭配"
  }
 }
