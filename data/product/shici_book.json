@@ -429,20 +429,20 @@
       0.42,
       0.7
      ],
-     "stem": "Outside the gym the two rivals stopped and ______ warm greetings, and by the time the bus arrived they were walking home together.",
-     "stem_cn": "在体育馆外，两位对手停下脚步，______了热情的问候；等公交到来时，他们已经一起走回家了。",
+     "stem": "The two rivals had never spoken to each other before the match, but outside the gym they ______ warm greetings, and by the time the bus arrived they were walking home together.",
+     "stem_cn": "这两位对手赛前从未与对方说过话，但在体育馆外他们______了热情的问候；等公交到来时，他们已经一起走回家了。",
      "options": [
       {
        "key": "A",
-       "text": "traded",
+       "text": "shared",
        "correct": false,
-       "distractor_reason": "语义近：trade 的本义就是「交换、做交易」，学生按 exchange＝「互换、交换（礼物、号码、意见）」这个熟义去理解时，会顺手找一个「交换」近义词顶上。测「熟词僻义误判」（E1）——trade greetings 讲不出「互致问候」这层意思，属词能用但搭配错（E4）。"
+       "distractor_reason": "share 的用法是 share sth (with sb) 或 share sth（共同拥有某物），宾语必须是能被共同占有或分摊的东西；greetings 是一次性的言语行为，不能被「共有」，shared warm greetings 不成立。测 E4 搭配缺失：share 与 exchange 的宾语范围不同。"
       },
       {
        "key": "B",
        "text": "switched",
        "correct": false,
-       "distractor_reason": "形近音近干扰：switch 是 confusable 列表里的词，与 exchange 语义场相近，容易凭字形与联想一起被选上。测「形近音近误判」（E3）——switched greetings 不构成任何搭配，属纯字形误选。"
+       "distractor_reason": "switch 的及物用法要求两个可互换的对象（switch A and B）或直接 switch to + 目标；switched greetings 不构成任何搭配，属纯字形误选。测 E3 形近音近（shift / switch 系列）。"
       },
       {
        "key": "C",
@@ -454,11 +454,11 @@
        "key": "D",
        "text": "returned",
        "correct": false,
-       "distractor_reason": "语义近、语感几乎排不掉：returned a greeting（回应问候）是地道英文，学生读到「回了招呼」很顺。测「一词多义混淆」（E2）——return 是「一方回应另一方」，句中主语是两位对手、动作发生在两人之间，方向是「互致」而不是「回应」。"
+       "distractor_reason": "returned a greeting 单看是地道英语（回应别人先给的问候），但 return 要求对方先开口；题干已说明两人赛前从未与对方说过话，场上也没有谁先打招呼，没有可回应的对象。测 E2 一词多义——学生只记住 return＝「回、返还」，见 greetings 就往「回应」上靠。"
       }
      ],
-     "explanation": "【考场动作】先判断这个动作是单向还是双向：句中主语是 the two rivals，动作发生在两人之间，这是「互致」；凡是两人之间交换言语、目光、问候的固定块，动词只能是 exchange（exchange words／glances／greetings），不要写成表示「交换东西」的 swap、trade。\n【为什么选 C】exchanged warm greetings 是「互致热情的问候」，与后文「两人一起走回家」的和解情节完全吻合；greetings 本身就是互惠动作，只有 exchange 能把它和「互致」锁死，句中两个「对方」的关系是双向的。",
-     "trap_note": "陷阱来源：学生按 exchange＝「互换、交换（礼物、号码、意见）」这一熟义去理解，把「互致几句、互致问候」当成「交换东西」，于是去找 trade、swap 一类的近义词，忽略了 exchange greetings＝互致问候这一整块。",
+     "explanation": "【考场动作】先看关系的变化：had never spoken to each other before the match → walking home together，中间这一步是两人「互相」打了招呼。英语里两人之间互致言语、目光、问候，固定用 exchange（exchange greetings / words / glances），它表示双方同时给出，不是一方给、一方收。再逐项排除：returned 要求对方先开口，与「赛前从未交谈」冲突；shared 需要 share sth with sb；switched 不构成搭配。\n【为什么选 C】exchange 在本句取「互致、互相做同一动作」义，与「交换礼物、交换号码」属同一义项，只是宾语换成了问候——greetings 天然双向，所以是 exchange 而不是单向的 return。",
+     "trap_note": "陷阱来源：学生按 exchange＝「交换（礼物、号码、意见）」这一熟义去理解，觉得「问候」不是能拿来交换的东西，于是转去找 return、trade 这类「给／回」动词。returned a greeting 单看确实地道，但它要求对方先问候，与「赛前从未交谈」冲突；traded 也属同一义场，两个都是真词。真正的锚点是 exchange greetings＝互致问候这一整块。",
      "tags": [
       "E1",
       "E2",
@@ -2199,7 +2199,7 @@
     },
     {
      "id": "q_192",
-     "sense_id": "s_nation_n_citizens",
+     "sense_id": "s_nation_n_people",
      "word_id": "w_nation",
      "carrier": "C1",
      "module": "E1_熟词僻义",
@@ -2208,8 +2208,8 @@
       0.35,
       0.75
      ],
-     "stem": "The government hopes that the whole ______ will join the campaign, because a river can only be cleaned by those who live beside it.",
-     "stem_cn": "政府希望全国人民都加入这次行动，因为一条河只能靠住在河边的人来清理。",
+     "stem": "For centuries they had neither a capital nor an army, yet they remained a ______, held together by a single language and a shared history.",
+     "stem_cn": "几个世纪以来，他们既没有首都也没有军队，却始终是一个______，靠同一种语言和共同的历史维系在一起。",
      "options": [
       {
        "key": "A",
@@ -2219,25 +2219,25 @@
       },
       {
        "key": "B",
-       "text": "society",
+       "text": "republic",
        "correct": false,
-       "distractor_reason": "语义近、语法通：the whole society will join the campaign 语感也成立；测 E1：society 说的是「社会」这个整体，不是「这个国家的全体国民」，所指层级不同。"
+       "distractor_reason": "republic 是一种政体（共和国），前提是有宪法、有政府机构与权力划分；一个连首都和军队都没有的群体谈不上政体，属范畴错位。测 E1 义项辨析叠加 E4 搭配记忆：a republic 不能说成「一个民族」。"
       },
       {
        "key": "C",
        "text": "country",
        "correct": false,
-       "distractor_reason": "语义近、语法成立：the whole country will join the campaign 也能表示「全国」，语感完全说得通；测 E1：the nation 指「全体国民」这一群人，the country 侧重国土与政权，后半句 those who live beside it 提示的是住在河边的国民。"
+       "distractor_reason": "country 指有领土、有政府的国家（the country's borders / the country's government）；题干用 neither a capital nor an army 把「有首都、有军队」的国家形态直接排掉。测 E1 义项混淆：country 说的是地理与政权，本句说的是人群。"
       },
       {
        "key": "D",
        "text": "state",
        "correct": false,
-       "distractor_reason": "语义偏差：state 指国家或州政权（a Western state），the whole state will join 指国家机器参与行动，不是国民自己参与。测 E1 义项辨析。"
+       "distractor_reason": "state 指政权、国家机器（state control / a Western state），no army 这一条就直接排掉了「有政权机器」这层；the state 参与行动说的是政府行为，不是一群人靠语言与历史结成共同体。测 E1 义项辨析。"
       }
      ],
-     "explanation": "【考场动作】先看后半句的线索：because a river can only be cleaned by those who live beside it —— 强调「住在河边的人」，也就是「国民」。再判断 the whole ___ 的所指：是一个人群整体，而不是国土或政权。\n【为什么选 A】the nation 单独作主语时指「全国国民」（the nation as a whole / the whole nation），与后半句 those who live beside it 正好对上。",
-     "trap_note": "陷阱来源：学生把 nation 一律译成「国家」，于是写 the whole country、the whole state，忽略了 the nation 单独作主语时指「全国国民」这一层，也没有抓住 those who live beside it 的提示。",
+     "explanation": "【考场动作】先抓两个否定线索：neither a capital nor an army。这两条把「有领土、有政权」的名词全排掉——country 要国土与政府，state 要政权机器，republic 要宪法与政体。再看后半句 held together by a single language and a shared history：靠语言与共同历史维系在一起的是「人群」，不是地理或制度。\n【为什么选 A】nation 在这里取「民族」义：一群人因共同的语言、历史与身份结成共同体，可以没有自己的国家。它与 country（国土）、state（政权）、republic（政体）分属不同层次——nation 说的是人，其余三个说的是领土与制度。",
+     "trap_note": "陷阱来源：学生把 nation 一律译成「国家」，看到 neither a capital nor an army 就认为「没有首都和军队不算国家」，把正确项排除，转去选 republic 或 state；也有人顺着「国家」的语感写 country。真正的考点是 nation 的「民族」义——一群人靠语言和历史结成共同体，不必然拥有国家，这正是它与 country（国土）、state（政权）的分界。",
      "tags": [
       "E1",
       "P2",
@@ -2248,7 +2248,8 @@
      "source": "首批200题",
      "answer_key": "A",
      "answer_text": "nation",
-     "sense_level": "S3"
+     "sense_level": "S2",
+     "sense_text": "民族（共享身份与文化的人群）"
     },
     {
      "id": "q_e1_015",
@@ -5977,20 +5978,20 @@
     0.42,
     0.7
    ],
-   "stem": "Outside the gym the two rivals stopped and ______ warm greetings, and by the time the bus arrived they were walking home together.",
-   "stem_cn": "在体育馆外，两位对手停下脚步，______了热情的问候；等公交到来时，他们已经一起走回家了。",
+   "stem": "The two rivals had never spoken to each other before the match, but outside the gym they ______ warm greetings, and by the time the bus arrived they were walking home together.",
+   "stem_cn": "这两位对手赛前从未与对方说过话，但在体育馆外他们______了热情的问候；等公交到来时，他们已经一起走回家了。",
    "options": [
     {
      "key": "A",
-     "text": "traded",
+     "text": "shared",
      "correct": false,
-     "distractor_reason": "语义近：trade 的本义就是「交换、做交易」，学生按 exchange＝「互换、交换（礼物、号码、意见）」这个熟义去理解时，会顺手找一个「交换」近义词顶上。测「熟词僻义误判」（E1）——trade greetings 讲不出「互致问候」这层意思，属词能用但搭配错（E4）。"
+     "distractor_reason": "share 的用法是 share sth (with sb) 或 share sth（共同拥有某物），宾语必须是能被共同占有或分摊的东西；greetings 是一次性的言语行为，不能被「共有」，shared warm greetings 不成立。测 E4 搭配缺失：share 与 exchange 的宾语范围不同。"
     },
     {
      "key": "B",
      "text": "switched",
      "correct": false,
-     "distractor_reason": "形近音近干扰：switch 是 confusable 列表里的词，与 exchange 语义场相近，容易凭字形与联想一起被选上。测「形近音近误判」（E3）——switched greetings 不构成任何搭配，属纯字形误选。"
+     "distractor_reason": "switch 的及物用法要求两个可互换的对象（switch A and B）或直接 switch to + 目标；switched greetings 不构成任何搭配，属纯字形误选。测 E3 形近音近（shift / switch 系列）。"
     },
     {
      "key": "C",
@@ -6002,11 +6003,11 @@
      "key": "D",
      "text": "returned",
      "correct": false,
-     "distractor_reason": "语义近、语感几乎排不掉：returned a greeting（回应问候）是地道英文，学生读到「回了招呼」很顺。测「一词多义混淆」（E2）——return 是「一方回应另一方」，句中主语是两位对手、动作发生在两人之间，方向是「互致」而不是「回应」。"
+     "distractor_reason": "returned a greeting 单看是地道英语（回应别人先给的问候），但 return 要求对方先开口；题干已说明两人赛前从未与对方说过话，场上也没有谁先打招呼，没有可回应的对象。测 E2 一词多义——学生只记住 return＝「回、返还」，见 greetings 就往「回应」上靠。"
     }
    ],
-   "explanation": "【考场动作】先判断这个动作是单向还是双向：句中主语是 the two rivals，动作发生在两人之间，这是「互致」；凡是两人之间交换言语、目光、问候的固定块，动词只能是 exchange（exchange words／glances／greetings），不要写成表示「交换东西」的 swap、trade。\n【为什么选 C】exchanged warm greetings 是「互致热情的问候」，与后文「两人一起走回家」的和解情节完全吻合；greetings 本身就是互惠动作，只有 exchange 能把它和「互致」锁死，句中两个「对方」的关系是双向的。",
-   "trap_note": "陷阱来源：学生按 exchange＝「互换、交换（礼物、号码、意见）」这一熟义去理解，把「互致几句、互致问候」当成「交换东西」，于是去找 trade、swap 一类的近义词，忽略了 exchange greetings＝互致问候这一整块。",
+   "explanation": "【考场动作】先看关系的变化：had never spoken to each other before the match → walking home together，中间这一步是两人「互相」打了招呼。英语里两人之间互致言语、目光、问候，固定用 exchange（exchange greetings / words / glances），它表示双方同时给出，不是一方给、一方收。再逐项排除：returned 要求对方先开口，与「赛前从未交谈」冲突；shared 需要 share sth with sb；switched 不构成搭配。\n【为什么选 C】exchange 在本句取「互致、互相做同一动作」义，与「交换礼物、交换号码」属同一义项，只是宾语换成了问候——greetings 天然双向，所以是 exchange 而不是单向的 return。",
+   "trap_note": "陷阱来源：学生按 exchange＝「交换（礼物、号码、意见）」这一熟义去理解，觉得「问候」不是能拿来交换的东西，于是转去找 return、trade 这类「给／回」动词。returned a greeting 单看确实地道，但它要求对方先问候，与「赛前从未交谈」冲突；traded 也属同一义场，两个都是真词。真正的锚点是 exchange greetings＝互致问候这一整块。",
    "tags": [
     "E1",
     "E2",
@@ -7706,7 +7707,7 @@
   },
   {
    "id": "q_192",
-   "sense_id": "s_nation_n_citizens",
+   "sense_id": "s_nation_n_people",
    "word_id": "w_nation",
    "carrier": "C1",
    "module": "E1_熟词僻义",
@@ -7715,8 +7716,8 @@
     0.35,
     0.75
    ],
-   "stem": "The government hopes that the whole ______ will join the campaign, because a river can only be cleaned by those who live beside it.",
-   "stem_cn": "政府希望全国人民都加入这次行动，因为一条河只能靠住在河边的人来清理。",
+   "stem": "For centuries they had neither a capital nor an army, yet they remained a ______, held together by a single language and a shared history.",
+   "stem_cn": "几个世纪以来，他们既没有首都也没有军队，却始终是一个______，靠同一种语言和共同的历史维系在一起。",
    "options": [
     {
      "key": "A",
@@ -7726,25 +7727,25 @@
     },
     {
      "key": "B",
-     "text": "society",
+     "text": "republic",
      "correct": false,
-     "distractor_reason": "语义近、语法通：the whole society will join the campaign 语感也成立；测 E1：society 说的是「社会」这个整体，不是「这个国家的全体国民」，所指层级不同。"
+     "distractor_reason": "republic 是一种政体（共和国），前提是有宪法、有政府机构与权力划分；一个连首都和军队都没有的群体谈不上政体，属范畴错位。测 E1 义项辨析叠加 E4 搭配记忆：a republic 不能说成「一个民族」。"
     },
     {
      "key": "C",
      "text": "country",
      "correct": false,
-     "distractor_reason": "语义近、语法成立：the whole country will join the campaign 也能表示「全国」，语感完全说得通；测 E1：the nation 指「全体国民」这一群人，the country 侧重国土与政权，后半句 those who live beside it 提示的是住在河边的国民。"
+     "distractor_reason": "country 指有领土、有政府的国家（the country's borders / the country's government）；题干用 neither a capital nor an army 把「有首都、有军队」的国家形态直接排掉。测 E1 义项混淆：country 说的是地理与政权，本句说的是人群。"
     },
     {
      "key": "D",
      "text": "state",
      "correct": false,
-     "distractor_reason": "语义偏差：state 指国家或州政权（a Western state），the whole state will join 指国家机器参与行动，不是国民自己参与。测 E1 义项辨析。"
+     "distractor_reason": "state 指政权、国家机器（state control / a Western state），no army 这一条就直接排掉了「有政权机器」这层；the state 参与行动说的是政府行为，不是一群人靠语言与历史结成共同体。测 E1 义项辨析。"
     }
    ],
-   "explanation": "【考场动作】先看后半句的线索：because a river can only be cleaned by those who live beside it —— 强调「住在河边的人」，也就是「国民」。再判断 the whole ___ 的所指：是一个人群整体，而不是国土或政权。\n【为什么选 A】the nation 单独作主语时指「全国国民」（the nation as a whole / the whole nation），与后半句 those who live beside it 正好对上。",
-   "trap_note": "陷阱来源：学生把 nation 一律译成「国家」，于是写 the whole country、the whole state，忽略了 the nation 单独作主语时指「全国国民」这一层，也没有抓住 those who live beside it 的提示。",
+   "explanation": "【考场动作】先抓两个否定线索：neither a capital nor an army。这两条把「有领土、有政权」的名词全排掉——country 要国土与政府，state 要政权机器，republic 要宪法与政体。再看后半句 held together by a single language and a shared history：靠语言与共同历史维系在一起的是「人群」，不是地理或制度。\n【为什么选 A】nation 在这里取「民族」义：一群人因共同的语言、历史与身份结成共同体，可以没有自己的国家。它与 country（国土）、state（政权）、republic（政体）分属不同层次——nation 说的是人，其余三个说的是领土与制度。",
+   "trap_note": "陷阱来源：学生把 nation 一律译成「国家」，看到 neither a capital nor an army 就认为「没有首都和军队不算国家」，把正确项排除，转去选 republic 或 state；也有人顺着「国家」的语感写 country。真正的考点是 nation 的「民族」义——一群人靠语言和历史结成共同体，不必然拥有国家，这正是它与 country（国土）、state（政权）的分界。",
    "tags": [
     "E1",
     "P2",
@@ -7755,7 +7756,8 @@
    "source": "首批200题",
    "answer_key": "A",
    "answer_text": "nation",
-   "sense_level": "S3"
+   "sense_level": "S2",
+   "sense_text": "民族（共享身份与文化的人群）"
   },
   {
    "id": "q_e1_015",
@@ -11510,8 +11512,8 @@
    "word": "nation",
    "answer": "A",
    "answer_text": "nation",
-   "sense_text": "国民、民众（the nation 指全体国民）",
-   "sense_level": "S3",
+   "sense_text": "民族（共享身份与文化的人群）",
+   "sense_level": "S2",
    "carrier": "C1",
    "difficulty": "mid",
    "source": "首批200题"
@@ -13130,18 +13132,18 @@
    "ipa": "/ˈneɪʃn/",
    "level": "T2",
    "pos": "n/phrase",
-   "sense_id": "s_nation_n_citizens",
-   "sense_text": "国民、民众（the nation 指全体国民）",
-   "sense_level": "S3",
+   "sense_id": "s_nation_n_people",
+   "sense_text": "民族（共享身份与文化的人群）",
+   "sense_level": "S2",
    "is_trap": true,
    "trap_of": [
     "国家（政治意义上的独立国家）"
    ],
    "collocations": [
-    "the nation as a whole",
+    "a nation of readers",
+    "a proud nation",
     "the whole nation",
-    "the nation should",
-    "serve the nation"
+    "one nation"
    ],
    "answer": "A",
    "notes": "考场判断法：① 先看后置修饰：修饰国家、地理（an island nation / a wealthy nation）→ 「国家」；修饰人群、共同身份（a nation of readers / a proud nation）→ 「民族、群体」；② the nation 单独作主语时指「全国国民」，译成「全国人民」，不要译成「这个国家」；③ 看到 United Nations 必须整块记，译「联合国」，是大写专名，不是「联合的国家们」；④ country 侧重国土与政权，nation 侧重「有共同身份与文化的人群」，所以一个国家可以是一个不大的民族。",

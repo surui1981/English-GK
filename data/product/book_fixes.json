@@ -1,6 +1,6 @@
 {
  "note": "训练册逐题校正层。build_book.py 装配后由 refine_book.py 应用，源题库不动，保证可审计、可回滚。定位用 headword（100 词一书内唯一）；干扰项用「原选项文本」匹配，不用 A/B/C/D——选项键在洗牌后会变，题号在装配后会重排，只有词和原文是稳定的。",
- "scope": "两轮内容修复：第一轮换掉 11 处「同义词级」双解；第二轮按 docs/训练册干扰项待修清单.md 的甲类清单，换掉 54 题 57 处「选它就是对的」双解干扰项，同时把 3 处「语法已排除、但自述讲得通」的干扰项改成写清排除依据（power.ability / replace.change / observe 的另两层义）。 第三轮不换干扰项而是重设题干：Q20 shift 的四个选项在原句里都成立（switch / move / change 都能接 its focus from A to B），改用 shift the blame onto sb 让三个干扰项在框架上不成立；同时在义项速查表补 shift the blame onto sb 这条搭配。",
+ "scope": "两轮内容修复：第一轮换掉 11 处「同义词级」双解；第二轮按 docs/训练册干扰项待修清单.md 的甲类清单，换掉 54 题 57 处「选它就是对的」双解干扰项，同时把 3 处「语法已排除、但自述讲得通」的干扰项改成写清排除依据（power.ability / replace.change / observe 的另两层义）。 第三轮不换干扰项而是重设题干：Q20 shift 的四个选项在原句里都成立（switch / move / change 都能接 its focus from A to B），改用 shift the blame onto sb 让三个干扰项在框架上不成立；同时在义项速查表补 shift the blame onto sb 这条搭配。 第四轮处理乙类里的「假·近义」：Q39 nation 换考「民族」义（the whole nation 与 the whole country 等价，换干扰项无效），Q7 exchange 锁语境到「赛前从未交谈」并换掉 traded。",
  "sample": [
   "account",
   "bond",
@@ -840,11 +840,71 @@
    ],
    "trap_note": "陷阱来源：学生把 shift 一律读成「搬动、挪动」，看到 blame 这种拿不动的抽象宾语，就顺手改选 move 或 change；也有人被 switch 的「切换」感带走。真正的锚点是 shift the blame onto sb 这一整块——责任从自己转到别人，与 shift from A to B 同属「从…转到…」这一条义项。",
    "explanation": "【考场动作】先看空后：______ + the blame + onto sb。blame 是抽象名词，能带它的动词有限；onto sb 是「转移」的方向标记，说明责任换了一个承担者。把责任、过错从自己身上转到别人身上，英语固定说 shift the blame onto sb。\n【为什么选 B】shift 在本句取「转移、转嫁」义，就是义项速查表里「转向、改换（从…转到…）」那一条，只是转的是责任。后半句 though the delay had nothing to do with them 是逻辑证据——延误与团队无关，责任却被转了过去，正是推卸。switch 要求宾语可互换，move 只能挪实物，change 改的是责备的内容，三者在这个框架里都不成立。"
+  },
+  "nation": {
+   "issue": "the whole nation 与 the whole country 在英语里完全等价（the whole country will join the campaign 成立），原题无论换哪个干扰项都做不出唯一解。改考 nation 的「民族」义：neither a capital nor an army 把 country（国土与政府）、state（政权机器）、republic（政体）同时排掉，只剩 nation 这个「人群共同体」。",
+   "stem": "For centuries they had neither a capital nor an army, yet they remained a ______, held together by a single language and a shared history.",
+   "stem_cn": "几个世纪以来，他们既没有首都也没有军队，却始终是一个______，靠同一种语言和共同的历史维系在一起。",
+   "sense": {
+    "sense_id": "s_nation_n_people",
+    "sense_text": "民族（共享身份与文化的人群）",
+    "sense_level": "S2",
+    "collocations": [
+     "a nation of readers",
+     "a proud nation",
+     "the whole nation",
+     "one nation"
+    ]
+   },
+   "options": [
+    {
+     "old": "country",
+     "text": "country",
+     "distractor_reason": "country 指有领土、有政府的国家（the country's borders / the country's government）；题干用 neither a capital nor an army 把「有首都、有军队」的国家形态直接排掉。测 E1 义项混淆：country 说的是地理与政权，本句说的是人群。"
+    },
+    {
+     "old": "society",
+     "text": "republic",
+     "distractor_reason": "republic 是一种政体（共和国），前提是有宪法、有政府机构与权力划分；一个连首都和军队都没有的群体谈不上政体，属范畴错位。测 E1 义项辨析叠加 E4 搭配记忆：a republic 不能说成「一个民族」。"
+    },
+    {
+     "old": "state",
+     "text": "state",
+     "distractor_reason": "state 指政权、国家机器（state control / a Western state），no army 这一条就直接排掉了「有政权机器」这层；the state 参与行动说的是政府行为，不是一群人靠语言与历史结成共同体。测 E1 义项辨析。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生把 nation 一律译成「国家」，看到 neither a capital nor an army 就认为「没有首都和军队不算国家」，把正确项排除，转去选 republic 或 state；也有人顺着「国家」的语感写 country。真正的考点是 nation 的「民族」义——一群人靠语言和历史结成共同体，不必然拥有国家，这正是它与 country（国土）、state（政权）的分界。",
+   "explanation": "【考场动作】先抓两个否定线索：neither a capital nor an army。这两条把「有领土、有政权」的名词全排掉——country 要国土与政府，state 要政权机器，republic 要宪法与政体。再看后半句 held together by a single language and a shared history：靠语言与共同历史维系在一起的是「人群」，不是地理或制度。\n【为什么选 C】nation 在这里取「民族」义：一群人因共同的语言、历史与身份结成共同体，可以没有自己的国家。它与 country（国土）、state（政权）、republic（政体）分属不同层次——nation 说的是人，其余三个说的是领土与制度。"
+  },
+  "exchange": {
+   "issue": "returned a greeting 是地道英语，traded 与 exchange 也同属「互相给予」义场，原题实际是三解。改法是把语境锁到「赛前从未与对方说过话」：returned 失去可回应的前一个问候，再把 traded 换成 shared（share 需 share sth with sb）。",
+   "stem": "The two rivals had never spoken to each other before the match, but outside the gym they ______ warm greetings, and by the time the bus arrived they were walking home together.",
+   "stem_cn": "这两位对手赛前从未与对方说过话，但在体育馆外他们______了热情的问候；等公交到来时，他们已经一起走回家了。",
+   "options": [
+    {
+     "old": "traded",
+     "text": "shared",
+     "distractor_reason": "share 的用法是 share sth (with sb) 或 share sth（共同拥有某物），宾语必须是能被共同占有或分摊的东西；greetings 是一次性的言语行为，不能被「共有」，shared warm greetings 不成立。测 E4 搭配缺失：share 与 exchange 的宾语范围不同。"
+    },
+    {
+     "old": "returned",
+     "text": "returned",
+     "distractor_reason": "returned a greeting 单看是地道英语（回应别人先给的问候），但 return 要求对方先开口；题干已说明两人赛前从未与对方说过话，场上也没有谁先打招呼，没有可回应的对象。测 E2 一词多义——学生只记住 return＝「回、返还」，见 greetings 就往「回应」上靠。"
+    },
+    {
+     "old": "switched",
+     "text": "switched",
+     "distractor_reason": "switch 的及物用法要求两个可互换的对象（switch A and B）或直接 switch to + 目标；switched greetings 不构成任何搭配，属纯字形误选。测 E3 形近音近（shift / switch 系列）。"
+    }
+   ],
+   "trap_note": "陷阱来源：学生按 exchange＝「交换（礼物、号码、意见）」这一熟义去理解，觉得「问候」不是能拿来交换的东西，于是转去找 return、trade 这类「给／回」动词。returned a greeting 单看确实地道，但它要求对方先问候，与「赛前从未交谈」冲突；traded 也属同一义场，两个都是真词。真正的锚点是 exchange greetings＝互致问候这一整块。",
+   "explanation": "【考场动作】先看关系的变化：had never spoken to each other before the match → walking home together，中间这一步是两人「互相」打了招呼。英语里两人之间互致言语、目光、问候，固定用 exchange（exchange greetings / words / glances），它表示双方同时给出，不是一方给、一方收。再逐项排除：returned 要求对方先开口，与「赛前从未交谈」冲突；shared 需要 share sth with sb；switched 不构成搭配。\n【为什么选 B】exchange 在本句取「互致、互相做同一动作」义，与「交换礼物、交换号码」属同一义项，只是宾语换成了问候——greetings 天然双向，所以是 exchange 而不是单向的 return。"
   }
  },
  "rounds": {
   "r1": "同义词级 11 处",
   "r2": "甲类 57 处 / 54 题",
-  "r3": "题干重设 1 题（Q20 shift）+ 词表补 1 条搭配"
+  "r3": "题干重设 1 题（Q20 shift）+ 词表补 1 条搭配",
+  "r4": "义项切换 1 题（Q39 nation）+ 语境锁定 1 题（Q7 exchange）"
  }
 }
