@@ -6,7 +6,12 @@
 build_book.py 产出 data/product/shici_book.json 之后运行，做三件事：
 
 1. 应用逐题校正（data/product/book_fixes.json）
-   替换解析自认「也说得通」的干扰项。源题库不动，校正独立可审计。
+   支持四类覆盖，全部锚在 headword 上（题号装配后会重排，只有词稳定）：
+   题干重设（stem / stem_cn）、选项文本与理由、陷阱来源、解析整体重写或串替换。
+   源题库不动，校正独立可审计。
+
+   题干重设专治「四个选项在该句里都成立」的题：这类题换干扰项只会再踩另一个
+   真词，必须换语境让正确项成为唯一解（Q20 shift 即此例）。
 
 2. 解析去重
    原 explanation 是三段式：考场动作 / 为什么选 X / 其他选项。
@@ -46,10 +51,17 @@ def load(path):
 
 
 def apply_fixes(book, qs, fixes):
-    """按 headword 应用校正：选项文本 / 干扰项原因 / 陷阱来源 / 解析串替换。
+    """按 headword 应用校正：题干重设 / 选项 / 干扰理由 / 陷阱来源 / 解析。
 
     不用 book_no 定位——装配时题号会随单元结构与难度排序重排，
     校正层必须锚在不会变的东西上。100 词一书内唯一，word 够用。
+
+    rule 支持以下键（都可选，按实现顺序生效）：
+      stem / stem_cn                        题干整体重写，必须成对给
+      options[{old,text,distractor_reason}] 按原选项文本定位，换词或只改理由
+      trap_note                             陷阱来源整段重写
+      explanation                           解析整段重写，与 explanation_replaces 互斥
+      explanation_replaces[[旧串,新串]]     解析局部替换，用于清理旧词残留
     """
     word_to_no = {a["word"].lower(): a["book_no"] for a in book["answers"]}
     by_no = {q["book_no"]: q for q in qs}
@@ -59,6 +71,18 @@ def apply_fixes(book, qs, fixes):
         if no is None:
             raise SystemExit(f"校正指向书里没有的词：{word}")
         q = by_no[no]
+
+        # ── 题干重设 ────────────────────────────────────────────────
+        # 只给 stem 不给 stem_cn 就等于中文还指着旧语境，学生对着译文做不出题，
+        # 所以两者必须成对；真要只改英文，就把 stem_cn 也照原样抄一遍。
+        if rule.get("stem") is not None:
+            if not rule.get("stem_cn"):
+                raise SystemExit(
+                    f"第 {no} 题（{word}）重设了题干却没给 stem_cn：中英会脱节")
+            q["stem"] = rule["stem"]
+            q["stem_cn"] = rule["stem_cn"]
+            applied.append(f"Q{no} {word} 题干重设")
+
         for patch in rule.get("options") or []:
             # 按原选项文本匹配，不按 A/B/C/D：选项键在洗牌后会变，
             # 校正层必须能在「洗牌前」和「洗牌后」两种状态下都找对目标。
@@ -78,16 +102,45 @@ def apply_fixes(book, qs, fixes):
             o["text"] = patch["text"]
             if "distractor_reason" in patch:
                 o["distractor_reason"] = patch["distractor_reason"]
+
         if rule.get("trap_note"):
             q["trap_note"] = rule["trap_note"]
+
+        # ── 解析 ────────────────────────────────────────────────────
+        # 整体覆盖与串替换互斥：先覆盖再替换，等于去一段已经不存在的原文里找串。
+        if rule.get("explanation") and rule.get("explanation_replaces"):
+            raise SystemExit(
+                f"第 {no} 题（{word}）解析既要整体覆盖又要串替换，二者只取其一")
+        if rule.get("explanation"):
+            exp = rule["explanation"]
+            # 必须留一段「【为什么选 X】」给 retitle_explanation 按洗牌后的答案键
+            # 改写；字母写 A–D 里哪个都行，最终以 answer_key 为准。
+            if not re.search(r"【为什么选 [A-D]】", exp):
+                raise SystemExit(
+                    f"第 {no} 题（{word}）覆盖的解析缺少「【为什么选 X】」段"
+                    f"（X 用 A–D 占位，洗牌后会重写）")
+            q["explanation"] = exp
+            applied.append(f"Q{no} {word} 解析重写")
         for old_s, new_s in rule.get("explanation_replaces") or []:
             if old_s not in q["explanation"]:
                 raise SystemExit(f"第 {no} 题（{word}）解析里找不到待替换串：{old_s}")
             q["explanation"] = q["explanation"].replace(old_s, new_s)
+
         ans = [o for o in q["options"] if o["correct"]]
         if len(ans) != 1:
             raise SystemExit(f"第 {no} 题正确答案数 {len(ans)} ≠ 1")
         q["answer_text"] = ans[0]["text"]
+
+        # 题干重设后做一次终态检查：选项原文不能出现在题干里。正确答案出现在
+        # 题干里等于直接给答案，干扰项出现等于提前提示，两种都要拦。
+        # 只在重设题上检查，避免词形辨析类题（选项与题干同词根）被误伤。
+        if rule.get("stem") is not None:
+            leak = [o["text"] for o in q["options"]
+                    if re.search(r"\b%s\b" % re.escape(o["text"]), q["stem"], re.I)]
+            if leak:
+                raise SystemExit(
+                    f"第 {no} 题（{word}）新题干里出现了选项原文 {leak}："
+                    f"会把答案或干扰项直接印给考生")
     return applied
 
 
