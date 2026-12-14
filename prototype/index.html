@@ -1181,6 +1181,11 @@ svg{display:block}
 .pay-trigger p{font-size:12px;line-height:1.65;color:var(--ink-2);margin:8px 0 11px}
 .pt-acts{display:flex;gap:8px;flex-wrap:wrap}
 .pt-note{font-size:10.5px;color:var(--ink-3);margin-top:9px}
+.home-legal{text-align:center;font-size:10.5px;line-height:1.7;color:var(--ink-3);margin:16px 0 6px}
+.home-legal a,.about-card a{color:var(--accent-deep);text-decoration:none}
+.about-card{text-align:center;font-size:11px;line-height:1.75;color:var(--ink-3);margin-top:18px;padding:13px 12px;border:1px solid var(--line-2);border-radius:12px;background:var(--canvas)}
+.about-line b{color:var(--ink-2);font-weight:600}
+.about-sub{margin-top:3px;opacity:.85}
 
 /* ============ 打印：30 天计划打卡表（A4） ============ */
 @media print{
@@ -1536,6 +1541,8 @@ html[data-stage="junior"] .countdown{background:linear-gradient(135deg,#12433f 0
                 </div>
               </div>
               </div>
+
+              <div class="home-legal" id="homeLegal">© 2026 拾词 · 应用咨询：王女士 <a href="tel:17743059156">17743059156</a></div>
 
             </div>
           </section>
@@ -1991,7 +1998,11 @@ html[data-stage="junior"] .countdown{background:linear-gradient(135deg,#12433f 0
                 <span class="r">切换账号 <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
               </button>
 
-              <div style="text-align:center;font-size:11px;color:var(--ink-3);margin-top:18px">拾词 v1.0.0 · 例句为仿真例句</div>
+              <div class="about-card">
+                <div class="about-line"><b>© 2026 拾词</b> · 保留所有权利</div>
+                <div class="about-line">应用咨询：<a href="tel:17743059156">王女士 17743059156</a></div>
+                <div class="about-sub">版本 v1.0.0 · 例句为仿真例句</div>
+              </div>
             </div>
           </section>
 
@@ -16926,9 +16937,9 @@ var Stage = (function () {
    * 再给 <html> 打上 data-stage，由 styles.css 换整套配色令牌。
    * 未列出的模块保持在原位（如学段标识条）。 */
   var HOME_ORDER = {
-    gaokao: ['homeCountdown', 'forgetAlert', 'homeToday', 'homeGrowth', 'homeEffect', 'homeRec'],
-    junior: ['homeJuniorHero', 'homeToday', 'homeCountdown', 'forgetAlert', 'homeGrowth', 'homeEffect', 'homeRec'],
-    primary: ['homePrimaryHero', 'homeToday', 'forgetAlert', 'homeBooks', 'homeGrowth', 'homeEffect', 'homeRec']
+    gaokao: ['homeCountdown', 'forgetAlert', 'homeToday', 'homeGrowth', 'homeEffect', 'homeRec', 'homeLegal'],
+    junior: ['homeJuniorHero', 'homeToday', 'homeCountdown', 'forgetAlert', 'homeGrowth', 'homeEffect', 'homeRec', 'homeLegal'],
+    primary: ['homePrimaryHero', 'homeToday', 'forgetAlert', 'homeBooks', 'homeGrowth', 'homeEffect', 'homeRec', 'homeLegal']
   };
   /* 首页全部可重排模块：不在当前布局表里的一律隐藏（如小学不显示倒计时） */
   var HOME_MODULES = ['homeCountdown', 'forgetAlert', 'homeToday', 'homeGrowth', 'homeEffect',
@@ -21872,7 +21883,10 @@ var Article = (function () {
       var hid = byId(mods[n]);
       if (hid && hid.parentNode === ptop && ptop.appendChild) ptop.appendChild(hid);
     }
-    /* 4) 标识条：说明当前首页是哪套布局 */
+    /* 4) 版权行固定在最底部：隐藏模块沉到末尾后，再把版权行压到最后 */
+    var legal = byId('homeLegal');
+    if (legal && legal.parentNode === ptop && ptop.appendChild) ptop.appendChild(legal);
+    /* 5) 标识条：说明当前首页是哪套布局 */
     var meta = Stage.layoutMeta(cur);
     var p = Stage.profile(cur) || {}, tiers = p.tiers || {};
     var chip = byId('hsChip'), text = byId('hsText'), count = byId('hsCount');

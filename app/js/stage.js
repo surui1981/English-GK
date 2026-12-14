@@ -114,9 +114,9 @@ var Stage = (function () {
    * 再给 <html> 打上 data-stage，由 styles.css 换整套配色令牌。
    * 未列出的模块保持在原位（如学段标识条）。 */
   var HOME_ORDER = {
-    gaokao: ['homeCountdown', 'forgetAlert', 'homeToday', 'homeGrowth', 'homeEffect', 'homeRec'],
-    junior: ['homeJuniorHero', 'homeToday', 'homeCountdown', 'forgetAlert', 'homeGrowth', 'homeEffect', 'homeRec'],
-    primary: ['homePrimaryHero', 'homeToday', 'forgetAlert', 'homeBooks', 'homeGrowth', 'homeEffect', 'homeRec']
+    gaokao: ['homeCountdown', 'forgetAlert', 'homeToday', 'homeGrowth', 'homeEffect', 'homeRec', 'homeLegal'],
+    junior: ['homeJuniorHero', 'homeToday', 'homeCountdown', 'forgetAlert', 'homeGrowth', 'homeEffect', 'homeRec', 'homeLegal'],
+    primary: ['homePrimaryHero', 'homeToday', 'forgetAlert', 'homeBooks', 'homeGrowth', 'homeEffect', 'homeRec', 'homeLegal']
   };
   /* 首页全部可重排模块：不在当前布局表里的一律隐藏（如小学不显示倒计时） */
   var HOME_MODULES = ['homeCountdown', 'forgetAlert', 'homeToday', 'homeGrowth', 'homeEffect',

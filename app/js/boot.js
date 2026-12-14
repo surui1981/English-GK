@@ -439,7 +439,10 @@
       var hid = byId(mods[n]);
       if (hid && hid.parentNode === ptop && ptop.appendChild) ptop.appendChild(hid);
     }
-    /* 4) 标识条：说明当前首页是哪套布局 */
+    /* 4) 版权行固定在最底部：隐藏模块沉到末尾后，再把版权行压到最后 */
+    var legal = byId('homeLegal');
+    if (legal && legal.parentNode === ptop && ptop.appendChild) ptop.appendChild(legal);
+    /* 5) 标识条：说明当前首页是哪套布局 */
     var meta = Stage.layoutMeta(cur);
     var p = Stage.profile(cur) || {}, tiers = p.tiers || {};
     var chip = byId('hsChip'), text = byId('hsText'), count = byId('hsCount');

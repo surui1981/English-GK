@@ -1171,6 +1171,11 @@ svg{display:block}
 .pay-trigger p{font-size:12px;line-height:1.65;color:var(--ink-2);margin:8px 0 11px}
 .pt-acts{display:flex;gap:8px;flex-wrap:wrap}
 .pt-note{font-size:10.5px;color:var(--ink-3);margin-top:9px}
+.home-legal{text-align:center;font-size:10.5px;line-height:1.7;color:var(--ink-3);margin:16px 0 6px}
+.home-legal a,.about-card a{color:var(--accent-deep);text-decoration:none}
+.about-card{text-align:center;font-size:11px;line-height:1.75;color:var(--ink-3);margin-top:18px;padding:13px 12px;border:1px solid var(--line-2);border-radius:12px;background:var(--canvas)}
+.about-line b{color:var(--ink-2);font-weight:600}
+.about-sub{margin-top:3px;opacity:.85}
 
 /* ============ 打印：30 天计划打卡表（A4） ============ */
 @media print{

@@ -51,7 +51,7 @@ function makeDom() {
   const els = {};
   const ptop = mkd('ptop');
   ['homeStageLine', 'homePrimaryHero', 'homeJuniorHero', 'homeCountdown', 'forgetAlert',
-    'homeToday', 'homeGrowth', 'homeBooks', 'homeEffect', 'homeRec'].forEach(id => {
+    'homeToday', 'homeGrowth', 'homeBooks', 'homeEffect', 'homeRec', 'homeLegal'].forEach(id => {
     const attrs = {};
     if (id === 'homePrimaryHero' || id === 'homeBooks') attrs['data-only'] = 'primary';
     if (id === 'homeJuniorHero') attrs['data-only'] = 'junior';
@@ -150,13 +150,21 @@ ok(C.ev('window.__stage.layout') !== undefined && C.ev('typeof window.__stage.pi
 
 console.log('\n=== 4. 真实重排与显隐 ===');
 const D = makeCtx();
+/* 隐藏模块会按布局规则沉到末尾；版权行最后再压底。
+ * 因此这里只看布局表列出的可见模块顺序，并单独校验版权行确实是末位。 */
+const listedOrder = (ctx, order) => {
+  const set = new Set(order);
+  return ids(ctx.dom.ptop).filter(id => set.has(id));
+};
+const legalLast = ctx => ids(ctx.dom.ptop).slice(-1)[0] === 'homeLegal';
 const before = ids(D.dom.ptop);
 ok(before[0] === 'homeStageLine', '初始顺序：学段标识条在最前');
 D.ev("Stage.select('junior')");
 D.ev('window.__stage.layout()');
 const jOrder = ids(D.dom.ptop);
 ok(jOrder[0] === 'homeStageLine', '重排不影响标识条位置');
-ok(jOrder.slice(1, 1 + orderJ.length).join(',') === orderJ.join(','), '初中首页顺序等于布局表（实测 DOM 顺序）');
+ok(listedOrder(D, orderJ).join(',') === orderJ.join(',') && legalLast(D),
+  '初中首页可见顺序等于布局表且版权行沉底');
 ok(D.el('homeJuniorHero').style.display === '', '初中显示单元同步卡');
 ok(D.el('homePrimaryHero').style.display === 'none', '初中隐藏小学星星卡');
 ok(D.el('homeBooks').style.display === 'none', '初中隐藏课本进度');
@@ -167,7 +175,8 @@ ok(D.ev('document.documentElement.getAttribute("data-stage")') === 'junior', '<h
 D.ev("Stage.select('primary')");
 D.ev('window.__stage.layout()');
 const pOrder = ids(D.dom.ptop);
-ok(pOrder.slice(1, 1 + orderP.length).join(',') === orderP.join(','), '小学首页顺序等于布局表（实测 DOM 顺序）');
+ok(listedOrder(D, orderP).join(',') === orderP.join(',') && legalLast(D),
+  '小学首页可见顺序等于布局表且版权行沉底');
 ok(D.el('homeCountdown').style.display === 'none', '小学把倒计时整块隐藏');
 ok(D.el('homePrimaryHero').style.display === '' && D.el('homeBooks').style.display === '', '小学显示星星卡与课本进度');
 ok(D.ev('document.documentElement.getAttribute("data-stage")') === 'primary', '<html data-stage> 切为小学');
@@ -176,7 +185,8 @@ ok(D.el('hsCount').textContent.indexOf('掌握 1011 / 了解 215') >= 0, '小学
 
 D.ev("Stage.select('gaokao')");
 D.ev('window.__stage.layout()');
-ok(ids(D.dom.ptop).slice(1, 1 + orderG.length).join(',') === orderG.join(','), '切回高考恢复默认顺序');
+ok(listedOrder(D, orderG).join(',') === orderG.join(',') && legalLast(D),
+  '切回高考恢复默认顺序且版权行沉底');
 ok(D.el('homeCountdown').style.display === '' && D.el('homePrimaryHero').style.display === 'none', '高考恢复倒计时并隐藏小学卡');
 
 console.log('\n=== 5. 「我的」页阶段选择卡 ===');
