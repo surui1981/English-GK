@@ -224,7 +224,7 @@ td.code{font-family:'JetBrains Mono',monospace;font-weight:600;letter-spacing:.3
 <script src="../js/fsrs.js"></script>
 <script src="../js/cloud.js"></script>
 <script>
-var isAdminFlag=false, curFilter='all', curCodes=[];
+var isAdminFlag=false, curFilter='all', curCodes=[], lastGeneratedCodes=[];
 function $(id){return document.getElementById(id);}
 function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},2600);}
 function lmsg(m,err){var e=$('loginMsg');e.textContent=m||'';e.style.color=err?'var(--danger)':'var(--deep)';}
@@ -326,11 +326,31 @@ function genBatch(){
   CloudStore.createBatch(name,n,note,ent).then(function(r){
     $('btnGen').disabled=false;$('btnGen').textContent='生成兑换码';
     if(!r||!r.codes){toast('生成失败');return;}
+    lastGeneratedCodes=r.codes.slice();
     var box=$('codesBox');box.style.display='block';
     var tier=(r&&r.entitlement==='materials')?'资料包 ¥2.9':'全包 ¥9.9';
-    box.innerHTML='<b style="color:var(--deep)">已生成 '+r.codes.length+' 个码（'+tier+'，请复制保存）</b><br>'+r.codes.join('<br>');
+    box.innerHTML='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">'+
+      '<b style="color:var(--deep)">已生成 '+r.codes.length+' 个码（'+tier+'，请复制保存）</b>'+
+      '<button class="btn sm" onclick="copyGeneratedCodes(this)">复制全部兑换码</button></div>'+
+      r.codes.join('<br>');
     toast('成功生成 '+r.codes.length+' 个兑换码');refresh();
   }).catch(function(e){$('btnGen').disabled=false;$('btnGen').textContent='生成兑换码';toast(e.message);});
+}
+function copyGeneratedCodes(btn){
+  if(!lastGeneratedCodes.length){toast('暂无可复制的兑换码');return;}
+  var text=lastGeneratedCodes.join('\n');
+  var done=function(ok){
+    if(btn)btn.textContent=ok?'已复制全部':'请手动选择复制';
+    toast(ok?('已复制 '+lastGeneratedCodes.length+' 个兑换码'):'复制失败，请手动选择文本');
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){done(true);}).catch(function(){done(false);});
+  }else{
+    var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    var ok=false;try{ok=!!document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);done(ok);
+  }
 }
 function exportCsv(){
   if(!curCodes.length){toast('暂无数据');return;}

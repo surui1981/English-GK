@@ -128,6 +128,7 @@
       var tier = (r && r.entitlement) || 'all';
       var label = tier === 'materials' ? '资料包' : '全包';
       return CloudStore.applyFullEntitlement(tier).then(function () {
+        if (typeof clearPendingOrder === 'function') clearPendingOrder(tier);
         if (typeof recordRedeemOrder === 'function') recordRedeemOrder(r.code, tier);
         if (typeof refreshAppUI === 'function') refreshAppUI();
         renderAuthUI(CloudStore.getSession());
@@ -136,8 +137,11 @@
     });
   }
   function onRedeem() {
-    var code = ((byId('redeemInput') || {}).value || '').trim().toUpperCase();
+    var raw = ((byId('redeemInput') || {}).value || '').trim();
+    var code = (typeof normalizeRedeemCode === 'function')
+      ? normalizeRedeemCode(raw) : raw.toUpperCase();
     if (!code) { msg('请输入兑换码', true); return; }
+    var input = byId('redeemInput'); if (input) input.value = code;
     if (!CloudStore.getSession()) {
       rememberCode(code);
       msg('兑换码已记录，请先登录，登录后将自动兑换。', false);
@@ -333,6 +337,11 @@
     if ((b = byId('btnLoginPhone'))) b.addEventListener('click', onSubmitPhone);
     if ((b = byId('btnWechat'))) b.addEventListener('click', onWechat);
     if ((b = byId('btnRedeem'))) b.addEventListener('click', onRedeem);
+    if ((b = byId('redeemInput'))) b.addEventListener('input', function () {
+      var el = this, v = el.value || '';
+      var n = (typeof normalizeRedeemCode === 'function') ? normalizeRedeemCode(v) : '';
+      if (n && n !== v) el.value = n;
+    });
     if ((b = byId('btnSignOut'))) b.addEventListener('click', onSignOut);
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'hidden' && CloudStore.isReady()) CloudStore.flush();

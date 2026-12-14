@@ -97,6 +97,8 @@
 
               <!-- 遗忘预警卡：由真实 FSRS 到期/断更状态派生，无到期词时不显示 -->
               <div id="forgetAlert"></div>
+              <!-- 付费触发卡：只在本地学习出现断点且非全包时出现，可关闭 -->
+              <div id="payTrigger"></div>
 
               <!-- 今日任务：首屏解决「今天该学什么」 -->
               <div class="card today-card hmod" id="homeToday" style="display:block">
@@ -576,13 +578,14 @@
               </div>
 
               <div id="studentIdBox"></div>
+              <div id="redeemPending"></div>
               <div class="card" style="padding:14px 16px;margin-bottom:14px">
                 <div style="font-size:12.5px;font-weight:600;margin-bottom:9px">有兑换码？输入后立即解锁全包</div>
                 <div class="lr-row">
                   <input id="redeemInput" class="login-input" type="text" maxlength="16" placeholder="兑换码 SC-2026-XXXXXXXX" style="margin-bottom:0;text-transform:uppercase">
                   <button class="btn btn-ghost btn-sm" id="btnRedeem" type="button">兑换</button>
                 </div>
-                <div class="lr-hint">兑换码即你的学号 · 一码一号终身绑定 · 兑换需先登录</div>
+                <div class="lr-hint">兑换码即你的学号 · 整句粘贴可自动识别 · 兑换需先登录</div>
               </div>
 
               <div class="card" id="upgradeCard" style="padding:16px;margin-bottom:14px;background:linear-gradient(150deg,#fff,#f6fdf9);border-color:#bbf0d9">

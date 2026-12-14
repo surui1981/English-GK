@@ -1146,6 +1146,31 @@ svg{display:block}
 .pay-qr-box img{width:100%;height:auto;display:block;border-radius:6px}
 .pay-qr-tip{text-align:center;font-size:12px;line-height:1.7;color:var(--ink-2);margin-top:12px}
 .pay-qr-tip b{color:var(--accent-deep)}
+.pay-order{margin-top:13px;border:1px dashed var(--accent-soft);background:var(--accent-tint);border-radius:12px;padding:10px 12px}
+.pay-order>span{display:block;font-size:11px;color:var(--ink-3);margin-bottom:5px}
+.pay-order>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pay-order b{font-family:'Outfit',sans-serif;font-size:14px;color:var(--accent-deep);letter-spacing:.02em;word-break:break-all}
+.pay-copy{flex:none;border:1px solid var(--accent-deep);color:var(--accent-deep);background:transparent;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700;cursor:pointer}
+.pay-copy:hover{background:var(--accent-deep);color:#fff}
+.pending-card{margin-bottom:14px;border-color:var(--accent-soft);background:var(--accent-tint)}
+.pc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.pc-top b{font-size:13px;color:var(--accent-deep)}
+.pc-top span{font-size:11px;color:var(--ink-3)}
+.pc-no{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-3)}
+.pc-no b{font-family:'Outfit',sans-serif;font-size:13px;color:var(--ink);word-break:break-all}
+.pc-copy{border:1px solid var(--accent-deep);background:transparent;color:var(--accent-deep);border-radius:999px;padding:3px 9px;font-size:11px;cursor:pointer}
+.pc-tip{font-size:11.5px;line-height:1.6;color:var(--ink-2);margin:7px 0 10px}
+.pc-acts{display:flex;gap:8px;flex-wrap:wrap}
+.pay-trigger{margin-bottom:14px;border-color:var(--accent-soft);background:var(--card)}
+.pay-trigger.pt-risk{border-color:var(--danger);background:var(--danger-tint)}
+.pay-trigger.pt-comeback{border-color:var(--accent-soft);background:var(--accent-tint)}
+.pt-head{display:flex;align-items:center;gap:8px}
+.pt-ic{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:var(--accent-tint);color:var(--accent-deep);flex:none}
+.pt-head b{flex:1;font-size:13px;color:var(--ink)}
+.pt-x{border:none;background:transparent;color:var(--ink-3);font-size:18px;line-height:1;cursor:pointer;padding:2px 4px}
+.pay-trigger p{font-size:12px;line-height:1.65;color:var(--ink-2);margin:8px 0 11px}
+.pt-acts{display:flex;gap:8px;flex-wrap:wrap}
+.pt-note{font-size:10.5px;color:var(--ink-3);margin-top:9px}
 
 /* ============ 打印：30 天计划打卡表（A4） ============ */
 @media print{

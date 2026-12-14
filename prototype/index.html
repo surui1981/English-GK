@@ -1156,6 +1156,31 @@ svg{display:block}
 .pay-qr-box img{width:100%;height:auto;display:block;border-radius:6px}
 .pay-qr-tip{text-align:center;font-size:12px;line-height:1.7;color:var(--ink-2);margin-top:12px}
 .pay-qr-tip b{color:var(--accent-deep)}
+.pay-order{margin-top:13px;border:1px dashed var(--accent-soft);background:var(--accent-tint);border-radius:12px;padding:10px 12px}
+.pay-order>span{display:block;font-size:11px;color:var(--ink-3);margin-bottom:5px}
+.pay-order>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pay-order b{font-family:'Outfit',sans-serif;font-size:14px;color:var(--accent-deep);letter-spacing:.02em;word-break:break-all}
+.pay-copy{flex:none;border:1px solid var(--accent-deep);color:var(--accent-deep);background:transparent;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700;cursor:pointer}
+.pay-copy:hover{background:var(--accent-deep);color:#fff}
+.pending-card{margin-bottom:14px;border-color:var(--accent-soft);background:var(--accent-tint)}
+.pc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.pc-top b{font-size:13px;color:var(--accent-deep)}
+.pc-top span{font-size:11px;color:var(--ink-3)}
+.pc-no{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-3)}
+.pc-no b{font-family:'Outfit',sans-serif;font-size:13px;color:var(--ink);word-break:break-all}
+.pc-copy{border:1px solid var(--accent-deep);background:transparent;color:var(--accent-deep);border-radius:999px;padding:3px 9px;font-size:11px;cursor:pointer}
+.pc-tip{font-size:11.5px;line-height:1.6;color:var(--ink-2);margin:7px 0 10px}
+.pc-acts{display:flex;gap:8px;flex-wrap:wrap}
+.pay-trigger{margin-bottom:14px;border-color:var(--accent-soft);background:var(--card)}
+.pay-trigger.pt-risk{border-color:var(--danger);background:var(--danger-tint)}
+.pay-trigger.pt-comeback{border-color:var(--accent-soft);background:var(--accent-tint)}
+.pt-head{display:flex;align-items:center;gap:8px}
+.pt-ic{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:var(--accent-tint);color:var(--accent-deep);flex:none}
+.pt-head b{flex:1;font-size:13px;color:var(--ink)}
+.pt-x{border:none;background:transparent;color:var(--ink-3);font-size:18px;line-height:1;cursor:pointer;padding:2px 4px}
+.pay-trigger p{font-size:12px;line-height:1.65;color:var(--ink-2);margin:8px 0 11px}
+.pt-acts{display:flex;gap:8px;flex-wrap:wrap}
+.pt-note{font-size:10.5px;color:var(--ink-3);margin-top:9px}
 
 /* ============ 打印：30 天计划打卡表（A4） ============ */
 @media print{
@@ -1408,6 +1433,8 @@ html[data-stage="junior"] .countdown{background:linear-gradient(135deg,#12433f 0
 
               <!-- 遗忘预警卡：由真实 FSRS 到期/断更状态派生，无到期词时不显示 -->
               <div id="forgetAlert"></div>
+              <!-- 付费触发卡：只在本地学习出现断点且非全包时出现，可关闭 -->
+              <div id="payTrigger"></div>
 
               <!-- 今日任务：首屏解决「今天该学什么」 -->
               <div class="card today-card hmod" id="homeToday" style="display:block">
@@ -1887,13 +1914,14 @@ html[data-stage="junior"] .countdown{background:linear-gradient(135deg,#12433f 0
               </div>
 
               <div id="studentIdBox"></div>
+              <div id="redeemPending"></div>
               <div class="card" style="padding:14px 16px;margin-bottom:14px">
                 <div style="font-size:12.5px;font-weight:600;margin-bottom:9px">有兑换码？输入后立即解锁全包</div>
                 <div class="lr-row">
                   <input id="redeemInput" class="login-input" type="text" maxlength="16" placeholder="兑换码 SC-2026-XXXXXXXX" style="margin-bottom:0;text-transform:uppercase">
                   <button class="btn btn-ghost btn-sm" id="btnRedeem" type="button">兑换</button>
                 </div>
-                <div class="lr-hint">兑换码即你的学号 · 一码一号终身绑定 · 兑换需先登录</div>
+                <div class="lr-hint">兑换码即你的学号 · 整句粘贴可自动识别 · 兑换需先登录</div>
               </div>
 
               <div class="card" id="upgradeCard" style="padding:16px;margin-bottom:14px;background:linear-gradient(150deg,#fff,#f6fdf9);border-color:#bbf0d9">
@@ -17154,6 +17182,7 @@ function examDateFromProfile(){
 let qIdx=0, qAnswered=false, qScore=0, qRight=0, qWrong=0, quizReflow=false;
 let twFilter='all', twQuery='', twShown=40, twLastWord='';
 let payPlan='year', payStage='plan', buyItem=null, couponUsed=false;
+let payOrderNo=''; // 本轮收款码对应的转账备注号，仅用于管理员核对与用户复制，不代表已开通
 
 /* ==================== NAV ==================== */
 const SCREENS=['s-home','s-study','s-article','s-fam','s-progress','s-quiz','s-trapwords','s-review','s-shop','s-book','s-book2','s-book3','s-book4','s-book5','s-fullpack','s-me'];
@@ -19569,12 +19598,107 @@ function openOrders(){
   openMask(s);
 }
 refreshOrderUI();
+if(typeof renderPendingOrder==='function') renderPendingOrder();
 
 /* ==================== MODALS ==================== */
 function openMask(html){document.getElementById('sheet').innerHTML=html;document.getElementById('mask').classList.add('on');}
 function closeMask(){document.getElementById('mask').classList.remove('on');}
+
+/* ---------- 支付核销提速：订单备注 / 复制 / 粘贴识别 / 待开通 ----------
+ * 这里只降低用户操作成本，绝不替代服务端 redeem_code：
+ * 订单备注仅给管理员核对收款；待开通状态只是本地 UI；权益仍由兑换码服务端核销。 */
+const PENDING_ORDER_KEY='shici_pending_order_v1';
+function makePayOrderNo(plan){
+  const d=new Date();
+  const ymd=String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+  const rand=Math.random().toString(36).slice(2,6).toUpperCase();
+  const tag=plan==='materials'?'MAT':(plan==='upgrade'?'UPG':'ALL');
+  return 'SC-'+ymd+'-'+rand+'-'+tag;
+}
+function loadPendingOrder(){
+  try{
+    const raw=localStorage.getItem(PENDING_ORDER_KEY);
+    if(!raw)return null;
+    const p=JSON.parse(raw);
+    return (p&&p.no)?p:null;
+  }catch(e){return null;}
+}
+function savePendingOrder(p){
+  try{localStorage.setItem(PENDING_ORDER_KEY,JSON.stringify(p));}catch(e){}
+  renderPendingOrder();
+}
+function clearPendingOrder(tier){
+  const p=loadPendingOrder();
+  if(!p)return;
+  if(tier){
+    /* 补差价升级最终发的也是全包兑换码，必须能清掉 UPG 待开通卡 */
+    const match=(tier==='all')?(p.plan==='all'||p.plan==='upgrade'):(p.plan===tier);
+    if(!match)return;
+  }
+  try{localStorage.removeItem(PENDING_ORDER_KEY);}catch(e){}
+  renderPendingOrder();
+}
+function copyText(text){
+  try{
+    if(typeof navigator!=='undefined'&&navigator&&navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(String(text));
+      return true;
+    }
+  }catch(e){}
+  try{
+    const ta=document.createElement('textarea');
+    ta.value=String(text);ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    const ok=!!document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){return false;}
+}
+function copyPayOrder(btn){
+  const ok=copyText(payOrderNo);
+  if(btn)btn.textContent=ok?'已复制':'请手动复制';
+  return ok;
+}
+function copyPendingOrderNo(btn){
+  const p=loadPendingOrder();
+  if(!p)return false;
+  const ok=copyText(p.no);
+  if(btn)btn.textContent=ok?'已复制':'请手动复制';
+  return ok;
+}
+/* 用户常从聊天里整句复制「兑换码：SC-2026-ABCD1234，谢谢」；
+ * 这里只做识别与规范化，真正的校验与开通仍在云端 RPC。 */
+function normalizeRedeemCode(raw){
+  const s=String(raw==null?'':raw).toUpperCase();
+  const m=s.match(/SC[\s-]*20\d{2}[\s-]*[A-Z0-9]{4,}/);
+  if(!m)return '';
+  return m[0].replace(/[\s-]+/g,'-');
+}
+function renderPendingOrder(){
+  const box=document.getElementById('redeemPending');
+  if(!box)return;
+  const p=loadPendingOrder();
+  if(!p||p.status==='done'){box.innerHTML='';return;}
+  const paid=p.status==='paid_await_code';
+  const tier=p.plan==='materials'?'资料包 ¥2.9':(p.plan==='upgrade'?'补差价升级 ¥7':'全包 ¥9.9');
+  box.innerHTML='<div class="card pending-card">'+
+    '<div class="pc-top"><b>待开通 · '+tier+'</b><span>'+(paid?'已付款，等兑换码':'转账备注已生成')+'</span></div>'+
+    '<div class="pc-no"><span>转账备注</span><b>'+escHtml(p.no)+'</b>'+
+      '<button class="pc-copy" onclick="copyPendingOrderNo(this)">复制</button></div>'+
+    '<div class="pc-tip">'+(paid
+      ? '管理员核收款后会发兑换码；整句粘贴到下方输入框即可自动识别，不用手敲。'
+      : '扫码转账时把这段备注填进转账说明，管理员能更快配对并发码。')+'</div>'+
+    '<div class="pc-acts"><button class="btn btn-ghost btn-sm" onclick="window.__openRedeem&&window.__openRedeem()">去粘贴兑换码</button>'+
+      '<button class="btn btn-ghost btn-sm" onclick="clearPendingOrder();renderPendingOrder()">清除</button></div>'+
+  '</div>';
+}
 function openPay(plan){
   plan=plan||'all';
+  /* 资料包用户补差价升级：只有已购资料包、且还没全包时才走 ¥7 通道 */
+  if(plan==='upgrade'){
+    if(Store.hasAll()){ closeMask(); return; }
+    if(!Store.hasMaterials()) plan='all';
+  }
   if(plan==='materials'&&Store.hasMaterials()){ closeMask(); return; }
   if(plan==='all'&&Store.hasAll()){ closeMask(); return; }
   if(!needLogin(function(){openPay(plan);},'购买后订单与资料会保存在你的账号，请先登录或注册。')) return;
@@ -19586,10 +19710,19 @@ function openPay(plan){
  * 静态站点没有微信支付回调，权益发放必须由服务端权威完成：
  * 管理员核对收款后在后台生成对应档位兑换码，用户输入后由 redeem_code RPC 写权益。
  * 前端绝不自行发放权益（P0 安全修复）。 */
-function gotoQR(){ payStage='qr'; renderPay(); openMask(document.getElementById('sheet').innerHTML); }
-function payAmount(){ return payPlan==='materials'?'2.90':'9.90'; }
-/* 付款后引导到兑换码核销，不再本地自发放 */
+function gotoQR(){
+  payOrderNo=makePayOrderNo(payPlan);
+  savePendingOrder({no:payOrderNo,plan:payPlan,amount:payAmount(),at:Date.now(),status:'awaiting_code'});
+  payStage='qr'; renderPay(); openMask(document.getElementById('sheet').innerHTML);
+}
+function payAmount(){ return payPlan==='upgrade'?'7.00':(payPlan==='materials'?'2.90':'9.90'); }
+/* 付款后只记录「已付款待码」状态，引导到兑换码核销；不本地发权益 */
 function confirmPay(){
+  const p=loadPendingOrder();
+  if(p&&p.no===payOrderNo){
+    p.status='paid_await_code';p.paidAt=Date.now();
+    savePendingOrder(p);
+  }
   closeMask();
   if(typeof window.__openRedeem==='function') window.__openRedeem();
 }
@@ -19612,27 +19745,34 @@ function renderPay(){
       '<div class="pay-qr-box"><img src="assets/pay-qr.jpg" alt="微信收款码"></div>'+
       '<div class="pay-qr-tip">长按识别二维码 / 微信扫一扫 → 转账 <b>¥'+amt+'</b><br>'+
         '<span style="color:var(--ink-3)">付款时请确认金额为 ¥'+amt+'，两档共用此码，务必按所选档位转账</span></div>'+
+      '<div class="pay-order"><span>转账备注 · 复制后填进微信转账说明</span>'+
+        '<div><b id="payOrderNo">'+escHtml(payOrderNo)+'</b>'+
+        '<button class="pay-copy" id="btnCopyPayOrder" onclick="copyPayOrder(this)">复制备注</button></div></div>'+
       '<button class="btn btn-primary" style="margin-top:14px" onclick="confirmPay()">已付款 · 输入兑换码解锁</button>'+
       '<button class="btn btn-ghost" style="margin-top:8px" onclick="payStage=\'plan\';renderPay()">返回选择方案</button>'+
       '<p style="text-align:center;font-size:11px;color:var(--ink-3);margin-top:10px;line-height:1.6">'+
-        '转账后联系管理员领取兑换码（微信：见收款方），在「我的 → 兑换码」输入即可解锁<br>'+
-        '权益由服务端核销发放，安全可追溯 · 订单与资料永久可下载</p>';
+        '复制上面的转账备注，连同付款截图发给管理员（微信：见收款方），发码更快<br>'+
+        '拿到码后整句粘贴也行，系统会自动识别 · 权益仍由服务端核销发放，安全可追溯</p>';
   }else{
-    s+='<h3>选择方案</h3><p class="sub">资料下载与云端分析分开购买，一次买断、永久可用</p>'+
-      '<div class="plan">'+
-        '<button class="plan-c'+(payPlan==='materials'?' on':'')+'" onclick="payPlan=\'materials\';renderPay()"><b>¥2.9</b><span>四本资料包 · 下载</span></button>'+
-        '<button class="plan-c'+(payPlan==='all'?' on':'')+'" onclick="payPlan=\'all\';renderPay()"><b>¥9.9</b><span>资料 + 云端账号 + 全部分析</span></button>'+
-      '</div>'+
+    const upg=payPlan==='upgrade';
+    s+='<h3>'+(upg?'补差价升级全包':'选择方案')+'</h3>'+
+      '<p class="sub">'+(upg?'已购资料包，只需补齐云端账号与全部分析':'资料下载与云端分析分开购买，一次买断、永久可用')+'</p>'+
+      (upg
+        ? '<div class="plan"><button class="plan-c on"><b>¥7</b><span>补差价升级全包 · 资料不重复收费</span></button></div>'
+        : '<div class="plan">'+
+          '<button class="plan-c'+(payPlan==='materials'?' on':'')+'" onclick="payPlan=\'materials\';renderPay()"><b>¥2.9</b><span>四本资料包 · 下载</span></button>'+
+          '<button class="plan-c'+(payPlan==='all'?' on':'')+'" onclick="payPlan=\'all\';renderPay()"><b>¥9.9</b><span>资料 + 云端账号 + 全部分析</span></button>'+
+        '</div>')+
       '<div style="margin-bottom:12px">'+
         (payPlan==='materials'
           ? ['四本读本一次下载：仿真语境版 / 高频搭配 / 100题训练册 / 30天计划表','加送高考核心 688 高频词表（按真题考频排序，可查义项与变体）','每本全书可读，可打印、可离线使用','一次买断，永久可读','不含云端账号服务与数据分析'].map(p=>
               '<div class="perk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'+p+'</div>').join('')
-          : ['四本资料包全部内容 + 688 高频词表','云端账号服务：学习状态同步、换设备继续','全部分析：完整失分归因、下周计划、报告导出','全量 1007 高频词汇陷阱与 6991 条变体提示','全部专项训练题库 + 解析','一次买断 · 永久可用'].map(p=>
+          : [(upg?'已购资料与 688 词表不重复收费，补齐云端与分析':'四本资料包全部内容 + 688 高频词表'),'云端账号服务：学习状态同步、换设备继续','全部分析：完整失分归因、下周计划、报告导出','全量 1007 高频词汇陷阱与 6991 条变体提示','全部专项训练题库 + 解析','一次买断 · 永久可用'].map(p=>
               '<div class="perk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'+p+'</div>').join('')) +
       '</div>'+
-      '<div class="coupon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v3a2 2 0 0 0 0 6v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-6Z"/><path d="M12 6v2M12 16v2M12 11v2"/></svg>一次性买断，没有年卡月卡，也不需要续费</div>'+
-      '<button class="btn btn-primary" style="margin-top:14px" onclick="gotoQR()">'+(payPlan==='materials'?'微信支付 ¥2.9':'微信支付 ¥9.9')+'</button>'+
-      '<p style="text-align:center;font-size:11px;color:var(--ink-3);margin-top:10px">订单与资料永久可下载 · 一次买断无续费 · 7 天无理由退款<br>也可使用兑换码开通（见「我的」）</p>';
+      '<div class="coupon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v3a2 2 0 0 0 0 6v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-6Z"/><path d="M12 6v2M12 16v2M12 11v2"/></svg>'+(upg?'已付 ¥2.9 的资料包自动抵扣，不重复收费':'一次性买断，没有年卡月卡，也不需要续费')+'</div>'+
+      '<button class="btn btn-primary" style="margin-top:14px" onclick="gotoQR()">'+(upg?'微信支付 ¥7 · 补差价升级':(payPlan==='materials'?'微信支付 ¥2.9':'微信支付 ¥9.9'))+'</button>'+
+      '<p style="text-align:center;font-size:11px;color:var(--ink-3);margin-top:10px">'+(upg?'管理员核款后发全包兑换码，输入即用 · 权益由服务端核销':'订单与资料永久可下载 · 一次买断无续费 · 7 天无理由退款')+'<br>也可直接使用兑换码开通（见「我的」）</p>';
   }
   document.getElementById('sheet').innerHTML=s;
 }
@@ -19671,6 +19811,65 @@ function renderBuy(){
   document.getElementById('sheet').innerHTML=s;
 }
 
+/* ==================== 本地断点 → 付费触发卡 ====================
+ * 只在用户已经积累真实学习数据、且尚未开通全包时出现：
+ * 本地成果只存本机 / 断更导致记忆回落 / 高危词增多。
+ * 卡可关闭并冷却 3 天；基础数据始终免费，付费只承接云端保全与深度分析。 */
+const PAY_TRIGGER_KEY='shici_pay_trigger_v1';
+function payTriggerState(){
+  try{
+    const raw=localStorage.getItem(PAY_TRIGGER_KEY);
+    if(!raw)return null;
+    const s=JSON.parse(raw);
+    return (s&&s.at)?s:null;
+  }catch(e){return null;}
+}
+function dismissPayTrigger(){
+  try{localStorage.setItem(PAY_TRIGGER_KEY,JSON.stringify({at:Date.now()}));}catch(e){}
+  renderPayTrigger();
+}
+function payTriggerData(){
+  if(typeof Store==='undefined')return null;
+  if(typeof Store.hasAll==='function'&&Store.hasAll())return null;
+  const s=payTriggerState();
+  if(s&&Date.now()-s.at<3*86400000)return null;
+  const learned=Store.learnedCount?Store.learnedCount():0;
+  if(learned<30)return null;
+  const fc=(typeof Store.reviewForecast==='function')?Store.reviewForecast():{};
+  const st=(typeof Store.stats==='function')?Store.stats():{};
+  const materials=!!(typeof Store.hasMaterials==='function'&&Store.hasMaterials());
+  let d=null;
+  if((fc.atRisk||0)>=5){
+    d={type:'risk',title:'有 '+fc.atRisk+' 个词快忘了',
+      desc:'这些义项的可提取性已经掉到危险区。全包会按遗忘曲线自动生成抢救清单，帮你先救最危险的一批。'};
+  }else if((st.streak||0)===0&&(fc.dueToday||0)>0){
+    d={type:'comeback',title:'已经断更，'+fc.dueToday+' 个词在等复习',
+      desc:'你之前攒下的 '+learned+' 词还在这里，但节奏断了。全包会把学习状态存到云端，换设备也能接着练。'};
+  }else if(learned>=50){
+    d={type:'local',title:'已学 '+learned+' 词，目前只存在本机',
+      desc:'清缓存或换手机会打断这份积累。全包把进度存到云端，并解锁完整失分归因和下周行动计划。'};
+  }
+  if(!d)return null;
+  d.plan=materials?'upgrade':'all';
+  d.cta=materials?'补 ¥7 升级全包':'开通全包 ¥9.9';
+  d.note='基础数据永久免费 · 只为云端保全与深度分析付费';
+  return d;
+}
+function renderPayTrigger(){
+  const box=document.getElementById('payTrigger');
+  if(!box)return;
+  const d=payTriggerData();
+  if(!d){box.innerHTML='';return;}
+  box.innerHTML='<div class="card pay-trigger pt-'+d.type+'">'+
+    '<div class="pt-head"><span class="pt-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>'+
+      '<b>'+escHtml(d.title)+'</b><button class="pt-x" onclick="dismissPayTrigger()" title="今天先不提示">×</button></div>'+
+    '<p>'+escHtml(d.desc)+'</p>'+
+    '<div class="pt-acts"><button class="btn btn-primary btn-sm" onclick="openPay(\''+d.plan+'\')">'+escHtml(d.cta)+'</button>'+
+      '<button class="btn btn-ghost btn-sm" onclick="dismissPayTrigger()">以后再说</button></div>'+
+    '<div class="pt-note">'+escHtml(d.note)+'</div>'+
+  '</div>';
+}
+
 /* ==================== 购买解锁：全站付费信息统一刷新 ====================
  * 付款成功后写入 Store 权益，调用本函数把「购买/解锁/开通」类信息
  * 全部替换为「已解锁」状态；刷新后不再出现需要付费的提示。
@@ -19694,10 +19893,11 @@ function refreshEntitlementUI(){
       btn.textContent='已开通'; btn.disabled=true;
       btn.style.opacity='.6'; btn.style.cursor='default';
     }else{
-      title.textContent='升级全包，解锁云端与分析';
-      sub.textContent=materials?'已有资料包 · 全包 ¥9.9':'全包 ¥9.9 · 资料 + 云端账号 + 全部分析';
-      btn.textContent='开通'; btn.disabled=false;
+      title.textContent=materials?'补差价升级全包':'升级全包，解锁云端与分析';
+      sub.textContent=materials?'已购资料包 · 补 ¥7 开云端与全部分析':'全包 ¥9.9 · 资料 + 云端账号 + 全部分析';
+      btn.textContent=materials?'补 ¥7 升级':'开通'; btn.disabled=false;
       btn.style.opacity=''; btn.style.cursor='';
+      btn.onclick=function(){openPay(materials?'upgrade':'all');};
     }
   }
   // 资料商店全包卡：已解锁则隐藏价格、标注已解锁（仍可点进词库详情）
@@ -19711,13 +19911,14 @@ function refreshEntitlementUI(){
       shopBuy.textContent='全包已生效';
       shopBuy.disabled=true; shopBuy.style.opacity='.66'; shopBuy.style.cursor='default';
     }else{
-      shopBuy.textContent='开通全包 ¥9.9';
+      shopBuy.textContent=materials?'补 ¥7 升级全包':'开通全包 ¥9.9';
       shopBuy.disabled=false; shopBuy.style.opacity=''; shopBuy.style.cursor='';
-      shopBuy.onclick=function(){openPay('all');};
+      shopBuy.onclick=function(){openPay(materials?'upgrade':'all');};
     }
   }
   if(shopPrice){
-    shopPrice.innerHTML=owned?'<b style="font-size:15px;color:var(--accent-deep)">已解锁</b><em>资料 + 云端账号 + 全部分析</em>':'<b>¥9.9</b><em>资料包 + 云端账号 + 全部分析</em>';
+    shopPrice.innerHTML=owned?'<b style="font-size:15px;color:var(--accent-deep)">已解锁</b><em>资料 + 云端账号 + 全部分析</em>'
+      :(materials?'<b>补 ¥7</b><em>已购资料包 · 升级全包</em>':'<b>¥9.9</b><em>资料包 + 云端账号 + 全部分析</em>');
   }
   const matBtn=$('materialsBtn');
   if(matBtn){
@@ -19852,6 +20053,7 @@ function renderTypeDist(){
 }
 function syncStats(){
   const st=Store.stats();
+  if(typeof renderPayTrigger==='function') renderPayTrigger();
   const set=(id,v)=>{const el=document.getElementById(id); if(el) el.textContent=v;};
   set('kpiStreak',st.streak);
   set('kpiStreak2',st.streak);
@@ -20340,6 +20542,7 @@ function refreshAppUI(){
     if(typeof renderTrapWords==='function') renderTrapWords();
     if(typeof renderParentReport==='function') renderParentReport();
     if(typeof refreshOrderUI==='function') refreshOrderUI();
+    if(typeof renderPendingOrder==='function') renderPendingOrder();
     if(typeof renderGrowth==='function') renderGrowth();
     if(typeof syncStats==='function') syncStats();
   } catch(e) { console.error('[拾词] 云端状态重绘失败', e && e.message ? e.message : e); }
@@ -21358,6 +21561,7 @@ var Article = (function () {
       var tier = (r && r.entitlement) || 'all';
       var label = tier === 'materials' ? '资料包' : '全包';
       return CloudStore.applyFullEntitlement(tier).then(function () {
+        if (typeof clearPendingOrder === 'function') clearPendingOrder(tier);
         if (typeof recordRedeemOrder === 'function') recordRedeemOrder(r.code, tier);
         if (typeof refreshAppUI === 'function') refreshAppUI();
         renderAuthUI(CloudStore.getSession());
@@ -21366,8 +21570,11 @@ var Article = (function () {
     });
   }
   function onRedeem() {
-    var code = ((byId('redeemInput') || {}).value || '').trim().toUpperCase();
+    var raw = ((byId('redeemInput') || {}).value || '').trim();
+    var code = (typeof normalizeRedeemCode === 'function')
+      ? normalizeRedeemCode(raw) : raw.toUpperCase();
     if (!code) { msg('请输入兑换码', true); return; }
+    var input = byId('redeemInput'); if (input) input.value = code;
     if (!CloudStore.getSession()) {
       rememberCode(code);
       msg('兑换码已记录，请先登录，登录后将自动兑换。', false);
@@ -21563,6 +21770,11 @@ var Article = (function () {
     if ((b = byId('btnLoginPhone'))) b.addEventListener('click', onSubmitPhone);
     if ((b = byId('btnWechat'))) b.addEventListener('click', onWechat);
     if ((b = byId('btnRedeem'))) b.addEventListener('click', onRedeem);
+    if ((b = byId('redeemInput'))) b.addEventListener('input', function () {
+      var el = this, v = el.value || '';
+      var n = (typeof normalizeRedeemCode === 'function') ? normalizeRedeemCode(v) : '';
+      if (n && n !== v) el.value = n;
+    });
     if ((b = byId('btnSignOut'))) b.addEventListener('click', onSignOut);
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'hidden' && CloudStore.isReady()) CloudStore.flush();
