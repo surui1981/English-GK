@@ -701,17 +701,22 @@ def build():
                     f'<b>{esc(q["answer_key"])}</b>　{esc(q["answer_text"])}　'
                     f'<font color="#7c8b85">{CARRIER_LABEL.get(q["carrier"], "")} · '
                     f'{DIFF_LABEL.get(q["difficulty"], "")}</font>')
-            story.append(Paragraph(head, styles["exp"]))
-            story.append(Spacer(1, 2))
-            story.append(Paragraph(esc(q["explanation"]).replace("\n", "<br/>"), styles["exp"]))
-            story.append(Spacer(1, 2))
-            dis = []
+            # 标题、两段解析、三条干扰项锁成一整块：任何一处被页尾切开，学生都得
+            # 翻页才能把「为什么选它」和「其余三个错在哪」对上，而这正是本册最该
+            # 连续读的部分。块高不足一页，KeepTogether 不会退化。
+            block = [
+                Paragraph(head, styles["exp"]),
+                Spacer(1, 2),
+                Paragraph(esc(q["explanation"]).replace("\n", "<br/>"), styles["exp"]),
+                Spacer(1, 2),
+            ]
             for o in q["options"]:
                 if o.get("correct"):
                     continue
-                dis.append(f'<b>{o["key"]}. {esc(o["text"])}</b> —— {esc(o["distractor_reason"] or "")}')
-            if dis:
-                story.append(Paragraph("<br/>".join(dis), styles["exp"]))
+                block.append(Paragraph(
+                    f'<b>{o["key"]}. {esc(o["text"])}</b> —— {esc(o["distractor_reason"] or "")}',
+                    styles["exp"]))
+            story.append(KeepTogether(block))
             story.append(Spacer(1, 8))
 
     # ── 义项速查表 ────────────────────────────────────────────────────

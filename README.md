@@ -82,7 +82,9 @@ python tools/build_prototype.py
 # 训练册 PDF（reportlab 原生排版，输出正册 + 免费样张两份）
 # 三步顺序不可颠倒：改完题源必须重跑，漏第三步则答案不洗牌、解析仍在重复
 python tools/build_book.py        # → data/product/shici_book.json（装配 100 题 / 4 单元）
-python tools/refine_book.py       # → 同文件精修：应用 book_fixes.json 的干扰项校正、
+python tools/refine_book.py       # → 同文件精修：应用 book_fixes.json 的校正——
+                                  #   题干重设（stem + stem_cn 成对）/ 选项换词或只改理由 /
+                                  #   陷阱来源 / 解析整体重写或串替换；再
                                   #   去掉与 distractor_reason 重复的【其他选项】段、
                                   #   答案均衡洗牌到 A/B/C/D 各 25（种子固定，可复现）、
                                   #   把 units[].questions 指回顶层题目（两份不指回会漂移，
