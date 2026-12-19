@@ -11,7 +11,9 @@ const vm = require('vm');
 const path = require('path');
 
 const HTML = fs.readFileSync(path.join(__dirname, '..', 'prototype', 'index.html'), 'utf8');
-const script = HTML.match(/<script>([\s\S]*?)<\/script>/)[1];
+/* 单文件原型有两块内联脚本：先内联三个学段的数据包，再内联应用脚本。
+ * 两块都要加载 —— 数据包提供 STAGE_PACKS，应用脚本里的加载器才不会去请求分包。 */
+const script = Array.from(HTML.matchAll(/<script>([\s\S]*?)<\/script>/g)).map(m => m[1]).join('\n');
 
 let PASS = 0, FAIL = 0;
 function ok(cond, msg) {
@@ -53,6 +55,9 @@ const document = {
   querySelectorAll(){ return []; },
   createElement(tag){ return makeEl('new-'+tag); },
   addEventListener(){},
+  /* 学段分包加载器在「数据包未就位」时会同步注入 script；测试里数据包已内联，
+   * 正常不会走到这里，留一个空实现兜底。 */
+  write(){},
   body: makeEl('body'),
   documentElement: makeEl('html'),
 };

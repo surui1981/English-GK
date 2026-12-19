@@ -27,6 +27,7 @@
 | --- | --- |
 | 产品形态 | 多文件 Web App（`app/` 为唯一可维护源，`prototype/index.html` 为构建产物） |
 | 词库规模 | 高考 **4110 词**（必考 443 / 推荐 3667 / 深度精修 100，100 精修词含 **420 义项**）+ 初中 **1410 词**（5 册 142 单元）+ 小学 **1226 词** |
+| 首屏载荷 | 词条数据**按学段分包按需加载**：`data.js` 索引 4.3 KB + 当前学段分包（高考 8.1 MB / 初中 3.7 MB / 小学 2.9 MB）。分包前首屏要下 22.9 MB（三个学段全量 + 高考重复一份），现按学段降 **64% / 84% / 87%** |
 | 记忆引擎 | FSRS-5，义项级 + 词形网级双卡片，三档自评，三档评价驱动间隔；进度按学段分键隔离 |
 | 今日任务 | 按 FSRS 状态自动组卷：新学 → 复习 → 巩固闭环，20 词/轮；多轮差异化组卷（换一批 / 错题回炉），三种排序（字母/主题/随机），本轮与今日累计分母分开统计并云同步 |
 | 全量进度 | 当前学段全部词条逐一显示练习次数、熟练度、红绿状态；A–Z 字母索引与每字母学习统计（高考 4110 词 / 初中 1410 词 / 小学 1226 词） |
@@ -45,7 +46,9 @@
 
 | 路径 | 说明 |
 | --- | --- |
-| `app/` | **唯一可维护源**。`index.html` + `styles.css` + `js/`（config / cloud / fsrs / notices / lex / data / stage / app / article / boot）+ `admin/`（兑换码后台，含「产品说明 · 使用场景」折叠面板）。用户端打开即应用本体：桌面居中预览，手机端全屏铺满；产品方案与变现位介绍只在后台可见 |
+| `app/` | **唯一可维护源**。`index.html` + `styles.css` + `js/`（config / cloud / fsrs / notices / lex / data / stage / app / article / boot）+ `js/data/pack-*.js`（各学段词条分包）+ `admin/`（兑换码后台，含「产品说明 · 使用场景」折叠面板）。用户端打开即应用本体：桌面居中预览，手机端全屏铺满；产品方案与变现位介绍只在后台可见 |
+| `app/js/data.js` | 学段资料包**索引**（由 `build_prototype.py` 生成）：学段清单、各学段 profile、分包路径表、分包加载器。只有几 KB，**不含词条数据** |
+| `app/js/data/pack-<stage>.js` | 各学段词条分包（gaokao 8.1 MB / junior 3.7 MB / primary 2.9 MB）。首屏只下载当前学段那一份——加载器读 `localStorage.shici_stage_v1` 同步 `document.write` 注入当前学段的包，学段切换后整页重载会自动取新包 |
 | `prototype/` | 构建产物。`src/fsrs.js`、`src/lex.js` 是源文件副本；`index.html` 由 `tools/build_prototype.py` 内联生成，供轻量测试与离线预览 |
 | `data/product/` | 商品级数据源：`word_coverage.json`（4110 词）、`ai_paraphrase.json`（443 词自研释义）、`context_book.json`（4110 词全量补全版）、`context_examples_extra.txt`（224 词新增仿真例句源文件）、`context_ipa_autofill.json`（1000 词规则音标）、`colloc_book.json`（443 词 / 2302 搭配）、`quiz_book.json`（100 题）、`highfreq688.json`（688 高频词 / 考频排序）、`trap_variants.json`（1007 词 / 6991 条变体提示，三层：100 精修 + 564 高频688新词 + 343 必考）、`plan_book.json` |
 | `data/packs/` | 多学段资料包：`manifest.json` 声明学段与启用状态；每包含 `profile.json`（考试日期/词数/分层/文案/数据文件表）与统一 `w` 主键的 words / traps / collocations / quizzes / highfreq / coverage / paraphrases / plans；当前 `gaokao` 正式、`junior` 正式（自建 1410 词）、`primary` 外研版教材词包（含 lex，按教材册次分掌握 / 了解） |
@@ -55,7 +58,9 @@
 | `output/` | 成品 PDF：训练册与体验样张 |
 | `data/`（根目录） | 素材库与教材原件（内部使用，见「版权与合规红线」） |
 
-**重要约定**：改代码只改 `app/`，然后运行 `python tools/build_prototype.py` 重建单文件。直接修改 `prototype/index.html` 会被构建覆盖。改词包同理——先跑 `build_primary_pack.py`（或 `build_junior_pack.py`）重建 `data/packs/`，再跑 `build_prototype.py` 重建产物，两步必须成对执行；`node tools/test_build_sync.js` 会逐字节比对产物与源码、并核对 `data.js` 与各包词数，只改一边会直接失败。
+**重要约定**：改代码只改 `app/`，然后运行 `python tools/build_prototype.py` 重建单文件。直接修改 `prototype/index.html` 会被构建覆盖。改词包同理——先跑 `build_primary_pack.py`（或 `build_junior_pack.py`）重建 `data/packs/`，再跑 `build_prototype.py` 重建产物，两步必须成对执行；`node tools/test_build_sync.js` 会逐字节比对产物与源码、并核对各分包与 `data/packs` 的词数，只改一边会直接失败。
+
+**首屏只加载当前学段**：`build_prototype.py` 把词条数据拆到 `app/js/data/pack-<stage>.js`，`app/js/data.js` 只剩索引。`data.js` 里的加载器按 `localStorage.shici_stage_v1` 同步注入当前学段的包（`document.write`，保证后续脚本执行时数据已就位，链路保持全同步）。**新增学段或改分包结构时，`app/js/stage.js` 的 `bindAliases()` 必须在 `app.js` 之前完成绑定**——`app.js` 顶层有 `const QUIZ = buildTrapQuiz()` 这类在脚本执行期就读 `CTX_*` 的语句。
 
 ---
 

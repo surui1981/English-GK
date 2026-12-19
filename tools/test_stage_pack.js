@@ -13,7 +13,16 @@ const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const HTML = read('app/index.html');
 const SCRIPTS = Array.from(HTML.matchAll(/<script src="js\/([^"]+\.js)"><\/script>/g)).map(m => m[1]);
 if (!SCRIPTS.length) throw new Error('未从 app/index.html 解析到脚本加载顺序');
-const script = SCRIPTS.map(n => read('app/js/' + n)).join('\n\n');
+/* 词条数据已按学段拆到 js/data/pack-<stage>.js（首屏只下当前学段那一份）。
+ * 测试里把三个分包先加载进来，等价于「各学段包均已就位」，
+ * 这样 Stage.packs() 拿到的是完整数据，既有断言不必逐条改写。 */
+const CHUNK_DIR = path.join(ROOT, 'app', 'js', 'data');
+const CHUNKS = fs.existsSync(CHUNK_DIR)
+  ? fs.readdirSync(CHUNK_DIR).filter(f => /^pack-.*\.js$/.test(f)).sort()
+  : [];
+const chunkScript = CHUNKS.map(f => read('app/js/data/' + f)).join('\n\n');
+const script = [chunkScript, SCRIPTS.map(n => read('app/js/' + n)).join('\n\n')]
+  .filter(Boolean).join('\n\n');
 
 const DATAJS = read('app/js/data.js');
 const BOOT = read('app/js/boot.js');
@@ -48,6 +57,9 @@ function makeCtx(seed) {
     getElementById(id) { return els[id] || (els[id] = mk(id)); },
     querySelector() { return mk('q'); }, querySelectorAll() { return []; },
     createElement(t) { return mk(t); }, addEventListener() {},
+    /* 学段分包加载器在「数据包未就位」时会同步注入 script；测试里分包已先加载，
+     * 正常不会走到这里，留一个空实现兜底。 */
+    write() {},
     body: mk('body'), documentElement: mk('html'), visibilityState: 'visible', readyState: 'complete'
   };
   const ctx = {
@@ -80,6 +92,26 @@ ok(MANIFEST.stages.some(s => s.id === 'primary' && s.status === 'active'), '小�
 ok(DATAJS.indexOf('var STAGE_MANIFEST') >= 0, 'data.js 输出学段清单');
 ok(DATAJS.indexOf('var STAGE_PACKS') >= 0, 'data.js 输出各学段数据包');
 ok(DATAJS.indexOf('var STAGE_PROFILES') >= 0, 'data.js 输出学段配置');
+
+/* --- 按学段分包：首屏只下载当前学段那一份 --- */
+ok(CHUNKS.length === 3, '三个学段各有独立分包文件（' + CHUNKS.join(',') + '）');
+ok(fs.statSync(path.join(ROOT, 'app', 'js', 'data.js')).size < 64 * 1024,
+  'data.js 瘦身到 64KB 以内（只剩清单与配置，不含词条）');
+ok(DATAJS.indexOf('STAGE_PACK_PATHS') >= 0, 'data.js 输出分包路径表');
+ok(DATAJS.indexOf('document.write') >= 0, 'data.js 内含分包加载器（同步注入当前学段）');
+ok(!/var CTX_BOOK\s*=/.test(DATAJS), 'data.js 不再重复内联默认学段的 CTX_BOOK');
+ok(STAGE.indexOf('function exists') >= 0 && /function exists\(stage\)\s*\{\s*return !!profiles\(\)\[stage\]/.test(STAGE),
+  'Stage.exists 只看 profile（不依赖已加载的包，否则切换入口会被误禁用）');
+ok(CHUNKS.every(f => fs.readFileSync(path.join(CHUNK_DIR, f), 'utf8').indexOf('window.STAGE_PACKS[') >= 0),
+  '各分包脚本把词条挂到 window.STAGE_PACKS');
+
+/* --- 出题双源：高考走 traps 的题干，初中/小学走本学段的词义题 --- */
+ok(APP.indexOf('x.question && x.question.stem') >= 0,
+  'buildTrapQuiz 只取带题干的词条（初中/小学的 traps 无题干，不过滤会渲染空题干）');
+ok(APP.indexOf('CTX_QUIZ&&CTX_QUIZ.questions') >= 0,
+  'buildTrapQuiz 在 traps 无题干时回落到本学段的词义题库');
+ok(APP.indexOf('opts.indexOf(q.answer)') >= 0,
+  '本学段题库的答案文本换算成选项下标');
 ok(SCRIPTS.join(',') === 'config.js,cloud.js,fsrs.js,notices.js,lex.js,data.js,stage.js,app.js,article.js,boot.js', '被测脚本按 index.html 声明顺序加载（stage 在 data 之后、boot 在最后）');
 ok(STAGE.indexOf('function stateKey') >= 0, 'Stage 提供进度隔离 key');
 const shopBlock = HTML.slice(HTML.indexOf('id="s-shop"'), HTML.indexOf('id="s-me"'));

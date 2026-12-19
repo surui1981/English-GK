@@ -8,13 +8,13 @@ const path = require('path');
 
 const HTML = fs.readFileSync(path.join(__dirname, '..', 'prototype', 'index.html'), 'utf8');
 const APP = fs.readFileSync(path.join(__dirname, '..', 'app', 'js', 'app.js'), 'utf8');
-const start = HTML.indexOf('var CTX_BOOK = ');
-const end = HTML.indexOf('\nvar ', start + 15);
-const comment = HTML.indexOf('\n/*', start + 15);
-const cut = comment > 0 && comment < end ? comment : end;
-if (start < 0 || cut < 0) { console.log('  FAIL  无法从原型中提取 CTX_BOOK'); process.exit(2); }
-const raw = HTML.slice(start + 'var CTX_BOOK = '.length, cut).trim().replace(/;$/, '');
-const book = JSON.parse(raw);
+/* 词条数据已按学段拆包：CTX_BOOK 不再内联在 data.js / 单文件原型里，
+ * 而是落在 app/js/data/pack-gaokao.js 的 STAGE_PACKS.gaokao.words。 */
+const PACKJS = fs.readFileSync(path.join(__dirname, '..', 'app', 'js', 'data', 'pack-gaokao.js'), 'utf8');
+const pm = PACKJS.match(/window\.STAGE_PACKS\["gaokao"\] = ([\s\S]*?);\s*$/);
+if (!pm) { console.log('  FAIL  无法从 app/js/data/pack-gaokao.js 提取高考词条数据'); process.exit(2); }
+const gaokaoPack = JSON.parse(pm[1]);
+const book = gaokaoPack.words || {};
 const words = book.words || [];
 
 let PASS = 0, FAIL = 0;

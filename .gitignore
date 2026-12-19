@@ -20,6 +20,22 @@ research/
 # 外研版教材词表源文件（第三方 xlsx，不入库；仅提交归一化后的 data/corpus/fltrp_primary.json）
 data/corpus/_raw_fltrp/
 
+# ── 教材原件与含教材释义原文的素材库（禁止外传，仅供本机构建使用）──
+# 仓库为 Public，这些内容不得入库。迁出跟踪后，本机文件仍在，
+# 换主机/换机器时需自行保留（见 docs/上线部署与管理员准备.md 的同步说明）。
+# 用显式路径而不是 *.doc / *.docx 通配：docs/ 下的变更说明 Word 版是我们自己的交付件，必须入库。
+/高中人教版英语单词表（必修1至选修11）.doc
+/高中人教版必修1到5单词表（含重点黑体词汇）.doc
+/高中英语动词短语强化记忆 .docx
+/高中英语语法速记口诀大汇总 .docx
+/新人教高中单词表全七册精装版.xls
+/新人教单词默写卡片/
+/data/_legacy_raw.txt
+/data/_legacy_mark_raw.txt
+/data/word_material.json
+/data/textbook_lexicon.json
+/data/legacy_lexicon.json
+
 # WorkBuddy 本地工作记忆 / 临时截图 / 应用卡片标记（不入库）
 .workbuddy/
 *.genie

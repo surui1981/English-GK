@@ -36,13 +36,34 @@ function buildExpectedBundle() {
   const scripts = Array.from(html.matchAll(/<script src="js\/([^"]+\.js)"><\/script>/g)).map(m => m[1]);
   if (!scripts.length) throw new Error('app/index.html 中找不到应用脚本引用');
 
+  /* 学段分包必须内联在主脚本之前：分包把词条挂到 window.STAGE_PACKS，
+   * data.js 里的加载器看到「当前学段已就位」才不会去请求分包。 */
+  const chunkDir = path.join(ROOT, 'app', 'js', 'data');
+  const chunks = fs.existsSync(chunkDir)
+    ? fs.readdirSync(chunkDir).filter(f => /^pack-.*\.js$/.test(f)).sort()
+    : [];
+  const chunkParts = chunks.map(f =>
+    '/* ==== app/js/data/' + f + ' ==== */\n' + read('app/js/data/' + f).replace(/\s+$/, ''));
+
   const parts = scripts.map(n =>
     '/* ==== app/js/' + n + ' ==== */\n' + read('app/js/' + n).replace(/\s+$/, ''));
-  const inline = '<script>\n' + parts.join('\n\n') + '\n</script>';
+  let inline = '<script>\n' + parts.join('\n\n') + '\n</script>';
+  if (chunkParts.length) {
+    inline = '<script>\n' + chunkParts.join('\n\n') + '\n</script>\n' + inline;
+  }
 
   html = html.replace(/<script src="js\/[^"]+\.js"><\/script>\n?/g, '');
   html = html.replace('</body>', () => inline + '\n</body>');
-  return { html, scripts };
+  return { html, scripts, chunks };
+}
+
+/* 从分包脚本取某个学段的词条数据（词条已按学段拆包，不再内联在 data.js 里） */
+function grabPack(stage) {
+  const p = path.join(ROOT, 'app', 'js', 'data', 'pack-' + stage + '.js');
+  if (!fs.existsSync(p)) return null;
+  const m = read('app/js/data/pack-' + stage + '.js')
+    .match(new RegExp('window\\.STAGE_PACKS\\["' + stage + '"\\] = ([\\s\\S]*?);\\s*$'));
+  return m ? JSON.parse(m[1]) : null;
 }
 
 /* 从 data.js 取一个 `var X = {...};` 的值（构建脚本按单行 JSON 写出） */
@@ -68,30 +89,40 @@ if (actual !== expected.html) {
   console.log('        → 请运行：python tools/build_prototype.py');
 }
 
-console.log('\n=== 2. data.js 与各学段数据包一致 ===');
+console.log('\n=== 2. 分包与各学段数据包一致 ===');
 const manifest = json('data/packs/manifest.json');
-const packs = grabVar('STAGE_PACKS');
 const profiles = grabVar('STAGE_PROFILES');
-ok(!!packs && !!profiles, 'data.js 内含 STAGE_PACKS 与 STAGE_PROFILES');
+const paths = grabVar('STAGE_PACK_PATHS');
+ok(!!profiles, 'data.js 内含 STAGE_PROFILES');
+ok(!!paths, 'data.js 内含 STAGE_PACK_PATHS');
+ok(expected.chunks.length === manifest.stages.length,
+  '分包文件数与学段数一致（' + expected.chunks.length + '）');
 
 manifest.stages.forEach(s => {
   const dir = 'data/packs/' + (s.dir || s.id);
+  const pack = grabPack(s.id);
+  ok(!!pack, s.id + ' 分包脚本存在且可解析');
+  if (!pack) return;
+
   const wordsFile = dir + '/words.json';
-  if (!fs.existsSync(path.join(ROOT, wordsFile))) return;
-  const src = json(wordsFile);
-  const got = packs && packs[s.id] && packs[s.id].words && packs[s.id].words.words;
-  ok(!!got && got.length === src.words.length, s.id + ' 词数与 data/packs 一致（' + src.words.length + '）');
+  if (fs.existsSync(path.join(ROOT, wordsFile))) {
+    const src = json(wordsFile);
+    const got = pack.words && pack.words.words;
+    ok(!!got && got.length === src.words.length, s.id + ' 词数与 data/packs 一致（' + src.words.length + '）');
+  }
 
   const qFile = dir + '/quizzes.json';
   if (fs.existsSync(path.join(ROOT, qFile))) {
     const qs = json(qFile).questions;
-    const gotQ = packs && packs[s.id] && packs[s.id].quizzes && packs[s.id].quizzes.questions;
+    const gotQ = pack.quizzes && pack.quizzes.questions;
     ok(!!gotQ && gotQ.length === qs.length, s.id + ' 题数与 data/packs 一致（' + qs.length + '）');
   }
 
   const prof = json(dir + '/profile.json');
   ok(profiles && profiles[s.id] && profiles[s.id].totalWords === prof.totalWords,
     s.id + ' profile.totalWords 一致（' + prof.totalWords + '）');
+  ok(paths && paths[s.id] === 'js/data/pack-' + s.id + '.js',
+    s.id + ' 分包路径与文件名对应');
 });
 
 console.log('\n=== 3. 教材原件不入库 ===');

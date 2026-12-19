@@ -50,20 +50,15 @@ var Stage = (function () {
     var ids = manifest().stages.map(function (x) { return x.id; });
     return s && ids.indexOf(s) >= 0 ? s : defaultStage();
   }
+  /* 该学段是否有资料包：只看 profile。
+   * 各学段的 profile 都在 data.js 里常驻（很小），而词条数据按学段分包按需加载，
+   * 未加载的学段 packs() 里没有 —— 若依赖 packs() 会把「还没下载」误判成
+   * 「没这个学段」，学段切换入口会被误禁用。 */
   function exists(stage) {
-    return !!(packs()[stage] && profiles()[stage]);
-  }
-  /* 切换学段：持久化 + 重绑定 CTX_*，返回是否成功 */
-  function select(stage) {
-    if (!exists(stage)) return false;
-    try {
-      if (typeof localStorage !== 'undefined') localStorage.setItem(KEY, stage);
-    } catch (e) { /* 忽略 */ }
-    apply(stage);
-    return true;
+    return !!profiles()[stage];
   }
   /* 把某学段数据重绑定到全局 CTX_*，供旧代码读取 */
-  function apply(stage) {
+  function bindAliases(stage) {
     var pack = packs()[stage] || {};
     Object.keys(ALIAS).forEach(function (key) {
       var varname = ALIAS[key];
@@ -74,6 +69,18 @@ var Stage = (function () {
       try { window[varname] = value; }
       catch (e) { /* 非浏览器环境忽略 */ }
     });
+  }
+  /* 切换学段：持久化 + 重绑定 CTX_*，返回是否成功 */
+  function select(stage) {
+    if (!exists(stage)) return false;
+    try {
+      if (typeof localStorage !== 'undefined') localStorage.setItem(KEY, stage);
+    } catch (e) { /* 忽略 */ }
+    apply(stage);
+    return true;
+  }
+  function apply(stage) {
+    bindAliases(stage);
     /* 旧学段的今日任务缓存必须失效，否则首页词预览仍是上一学段的词 */
     try { dailyCache = null; } catch (e) { /* app.js 未加载时忽略 */ }
     /* 整站换肤：主题色随学段变化，用户一眼看出当前资料包 */
@@ -164,9 +171,19 @@ var Stage = (function () {
     }
   }
 
+  /* 立即绑定一次别名。
+   * 词条数据已按学段分包（js/data/pack-<stage>.js），data.js 里的加载器
+   * 在脚本执行期同步注入当前学段的包，所以此刻 packs() 里已经有数据。
+   *
+   * 必须早于 app.js 执行：app.js 顶层有 `const QUIZ = buildTrapQuiz()` 这类
+   * 在脚本执行期就读 CTX_* 的语句；若等到 boot.js 的 Stage.init() 才绑定，
+   * 它们会读到未绑定的别名并退回少量手写样例。 */
+  try { bindAliases(current()); } catch (e) { /* 非浏览器环境忽略 */ }
+
   return {
     KEY: KEY,
     current: current, select: select, init: init, apply: apply,
+    bindAliases: bindAliases,
     profile: profile, options: options, allStages: allStages, exists: exists,
     manifest: manifest, packs: packs, profiles: profiles,
     stateKey: stateKey, defaultStage: defaultStage, switchTo: switchTo,

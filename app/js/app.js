@@ -118,29 +118,68 @@ function trapVarHtml(hw,limit){
 }
 function buildTrapQuiz(){
   // 训练题库仍保持 100 道精修真题级仿真题；扩展的 343 核心词进入熟练度词库。
-  const src=(trapCtx().words||[]).filter(function(x){return x.featured!==false;});
-  if(src.length<10)return QUIZ_FALLBACK;
-  return src.map(function(x){
-    const q=x.question||{};
-    return {
-      no:q.no,
-      stem:q.stem,
-      tag:'熟词僻义 · '+x.headword,
-      opts:q.options||[],
-      right:q.answer_index||0,
-      zh:q.stem_cn||'',
-      rule:q.explanation||'',
-      headword:x.headword,
-      errCode:q.errCode||'E1',
-      type:q.type||q.carrier||'C1',
-      sense_text:x.sense_text,
-      variants:x.variants||[],
-      common_senses:x.common_senses||[],
-      carrier:q.carrier,
-      difficulty:q.difficulty,
-      source:q.source
-    };
+  //
+  // 两个来源，按「有没有真题干」决定走哪条：
+  //   高考包：traps 里 featured 词条自带完整题干、解析、变体与常见义干扰 → 走这条。
+  //   初中/小学包：traps 只有熟练度数据（没有题干），题在各自包的 quizzes 里，
+  //     结构也不同（answer 是答案文本而非下标）→ 走那条。
+  // 词条数据已按学段分包按需加载，非当前学段的题库根本不在浏览器里，
+  // 所以这里不能再假设 CTX_TRAP 一定是高考的 100 题。
+  const src=(trapCtx().words||[]).filter(function(x){
+    return x.featured!==false && x.question && x.question.stem;
   });
+  if(src.length>=10){
+    return src.map(function(x){
+      const q=x.question||{};
+      return {
+        no:q.no,
+        stem:q.stem,
+        tag:'熟词僻义 · '+x.headword,
+        opts:q.options||[],
+        right:q.answer_index||0,
+        zh:q.stem_cn||'',
+        rule:q.explanation||'',
+        headword:x.headword,
+        errCode:q.errCode||'E1',
+        type:q.type||q.carrier||'C1',
+        sense_text:x.sense_text,
+        variants:x.variants||[],
+        common_senses:x.common_senses||[],
+        carrier:q.carrier,
+        difficulty:q.difficulty,
+        source:q.source
+      };
+    });
+  }
+  /* 初中/小学：本学段的词义题。answer 是答案文本，要换算成选项下标。 */
+  const bank=(typeof CTX_QUIZ!=='undefined'&&CTX_QUIZ&&CTX_QUIZ.questions)||[];
+  if(bank.length>=10){
+    return bank.map(function(q,i){
+      const opts=q.options||[];
+      let right=opts.indexOf(q.answer);
+      if(right<0) right=opts.indexOf(q.answer_text);
+      if(right<0) right=0;
+      return {
+        no:q.no||i+1,
+        stem:q.stem,
+        tag:(q.module||'词义理解')+' · '+(q.headword||q.w||''),
+        opts:opts,
+        right:right,
+        zh:q.stem_cn||'',
+        rule:q.answer_text||q.sense_text||'',
+        headword:q.headword||q.w||'',
+        errCode:'E1',
+        type:q.carrier||'C1',
+        sense_text:q.sense_text||'',
+        variants:[],
+        common_senses:[],
+        carrier:q.carrier,
+        difficulty:q.difficulty,
+        source:q.source||'仿真语境 · 学段词义题'
+      };
+    });
+  }
+  return QUIZ_FALLBACK;
 }
 const QUIZ=buildTrapQuiz();
 
