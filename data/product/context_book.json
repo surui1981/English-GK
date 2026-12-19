@@ -18745,11 +18745,11 @@
    "core_tier": "recommended",
    "theme": "T-新能源与气候问题",
    "trap_focus": "",
-   "core_meaning": "查尔斯·基林（美）",
-   "note": "主题语境：T-新能源与气候问题。先记「查尔斯·基林（美）」，再对照义项卡片分辨用法。",
+   "core_meaning": "美国科学家查尔斯·基林",
+   "note": "主题语境：T-新能源与气候问题。先记「美国科学家查尔斯·基林」，再对照义项卡片分辨用法。",
    "senses": [
     {
-     "text": "查尔斯·基林（美）",
+     "text": "美国科学家查尔斯·基林",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -23329,11 +23329,11 @@
    "core_tier": "recommended",
    "theme": "T-英国地理与国家认同",
    "trap_focus": "",
-   "core_meaning": "英格兰中部地区（英）",
-   "note": "主题语境：T-英国地理与国家认同。先记「英格兰中部地区（英）」，再对照义项卡片分辨用法。",
+   "core_meaning": "英格兰中部地区",
+   "note": "主题语境：T-英国地理与国家认同。先记「英格兰中部地区」，再对照义项卡片分辨用法。",
    "senses": [
     {
-     "text": "英格兰中部地区（英）",
+     "text": "英格兰中部地区",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -33043,11 +33043,11 @@
    "core_tier": "recommended",
    "theme": "T-名人品格与人生智慧",
    "trap_focus": "",
-   "core_meaning": "[前缀] 反",
-   "note": "主题语境：T-名人品格与人生智慧。先记「[前缀] 反」，再对照义项卡片分辨用法。",
+   "core_meaning": "前缀：反",
+   "note": "主题语境：T-名人品格与人生智慧。先记「前缀：反」，再对照义项卡片分辨用法。",
    "senses": [
     {
-     "text": "[前缀] 反",
+     "text": "前缀：反",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -37831,11 +37831,11 @@
    "core_tier": "recommended",
    "theme": "T-音乐与艺术创作",
    "trap_focus": "",
-   "core_meaning": "[pl.]风笛",
-   "note": "主题语境：T-音乐与艺术创作。先记「[pl.]风笛」，再对照义项卡片分辨用法。",
+   "core_meaning": "风笛（常用复数形式）",
+   "note": "主题语境：T-音乐与艺术创作。先记「风笛（常用复数形式）」，再对照义项卡片分辨用法。",
    "senses": [
     {
-     "text": "[pl.]风笛",
+     "text": "风笛（常用复数形式）",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -40105,11 +40105,11 @@
    "core_tier": "recommended",
    "theme": "T-航海冒险与坚韧品格",
    "trap_focus": "",
-   "core_meaning": "[pl.]财物",
-   "note": "主题语境：T-航海冒险与坚韧品格。先记「[pl.]财物」，再对照义项卡片分辨用法。",
+   "core_meaning": "随身财物（常用复数形式）",
+   "note": "主题语境：T-航海冒险与坚韧品格。先记「随身财物（常用复数形式）」，再对照义项卡片分辨用法。",
    "senses": [
     {
-     "text": "[pl.]财物",
+     "text": "随身财物（常用复数形式）",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -53685,7 +53685,7 @@
      "layer": "L3-覆盖整理"
     },
     {
-     "text": "(尤指)村舍",
+     "text": "村舍；乡间小屋",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -55985,11 +55985,11 @@
    "core_tier": "recommended",
    "theme": "T-航天科技与探索精神",
    "trap_focus": "",
-   "core_meaning": "[pl.]资料",
-   "note": "主题语境：T-航天科技与探索精神。先记「[pl.]资料」，再对照义项卡片分辨用法。",
+   "core_meaning": "资料（正式语体常用复数）",
+   "note": "主题语境：T-航天科技与探索精神。先记「资料（正式语体常用复数）」，再对照义项卡片分辨用法。",
    "senses": [
     {
-     "text": "[pl.]资料",
+     "text": "资料（正式语体常用复数）",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -59015,11 +59015,11 @@
    "core_tier": "recommended",
    "theme": "T-急救医学与健康防护",
    "trap_focus": "",
-   "core_meaning": "(尤指餐馆的)就餐者",
-   "note": "主题语境：T-急救医学与健康防护。先记「(尤指餐馆的)就餐者」，再对照义项卡片分辨用法。",
+   "core_meaning": "餐馆用餐者",
+   "note": "主题语境：T-急救医学与健康防护。先记「餐馆用餐者」，再对照义项卡片分辨用法。",
    "senses": [
     {
-     "text": "(尤指餐馆的)就餐者",
+     "text": "餐馆用餐者",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -60759,11 +60759,11 @@
    "core_tier": "recommended",
    "theme": "T-文化遗产与保护",
    "trap_focus": "",
-   "core_meaning": "(尤指向慈善)捐赠",
-   "note": "主题语境：T-文化遗产与保护。先记「(尤指向慈善)捐赠」，再对照义项卡片分辨用法。",
+   "core_meaning": "捐赠；捐献",
+   "note": "主题语境：T-文化遗产与保护。先记「捐赠；捐献」，再对照义项卡片分辨用法。",
    "senses": [
     {
-     "text": "(尤指向慈善)捐赠",
+     "text": "捐赠；捐献",
      "pos": "v.",
      "is_trap": false,
      "example": "",
@@ -69987,7 +69987,7 @@
      "layer": "L3-覆盖整理"
     },
     {
-     "text": "[pl.]烟花表演",
+     "text": "烟花表演（常用复数形式）",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -75221,11 +75221,11 @@
    "core_tier": "recommended",
    "theme": "T-多元文化与美国社会",
    "trap_focus": "",
-   "core_meaning": "[pl.]涂鸦",
-   "note": "主题语境：T-多元文化与美国社会。先记「[pl.]涂鸦」，再对照义项卡片分辨用法。",
+   "core_meaning": "涂鸦；街头乱写乱画（常用复数形式）",
+   "note": "主题语境：T-多元文化与美国社会。先记「涂鸦；街头乱写乱画（常用复数形式）」，再对照义项卡片分辨用法。",
    "senses": [
     {
-     "text": "[pl.]涂鸦",
+     "text": "涂鸦；街头乱写乱画（常用复数形式）",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -77705,7 +77705,7 @@
      "layer": "L3-覆盖整理"
     },
     {
-     "text": "<美>高速公路",
+     "text": "高速公路（美式英语常用）",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -78851,11 +78851,11 @@
    "core_tier": "recommended",
    "theme": "T-自然灾害与生存自救",
    "trap_focus": "",
-   "core_meaning": "(尤指西大西洋的)飓风",
-   "note": "主题语境：T-自然灾害与生存自救。先记「(尤指西大西洋的)飓风」，再对照义项卡片分辨用法。",
+   "core_meaning": "飓风；大风暴",
+   "note": "主题语境：T-自然灾害与生存自救。先记「飓风；大风暴」，再对照义项卡片分辨用法。",
    "senses": [
     {
-     "text": "(尤指西大西洋的)飓风",
+     "text": "飓风；大风暴",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -82235,11 +82235,11 @@
    "core_tier": "recommended",
    "theme": "T-饮食文化与美食",
    "trap_focus": "",
-   "core_meaning": "(尤指烹饪)材料",
-   "note": "主题语境：T-饮食文化与美食。先记「(尤指烹饪)材料」，再对照义项卡片分辨用法。",
+   "core_meaning": "食材；配料",
+   "note": "主题语境：T-饮食文化与美食。先记「食材；配料」，再对照义项卡片分辨用法。",
    "senses": [
     {
-     "text": "(尤指烹饪)材料",
+     "text": "食材；配料",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -84361,11 +84361,11 @@
    "core_tier": "recommended",
    "theme": "T-急救处置与健康护理",
    "trap_focus": "",
-   "core_meaning": "<英>珠宝（=<美>jewelry)",
-   "note": "主题语境：T-急救处置与健康护理。先记「<英>珠宝（=<美>jewelry)」，再对照义项卡片分辨用法。",
+   "core_meaning": "珠宝首饰（英式 jewellery / 美式 jewelry）",
+   "note": "主题语境：T-急救处置与健康护理。先记「珠宝首饰（英式 jewellery / 美式 jewelry）」，再对照义项卡片分辨用法。",
    "senses": [
     {
-     "text": "<英>珠宝（=<美>jewelry)",
+     "text": "珠宝首饰（英式 jewellery / 美式 jewelry）",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -86851,7 +86851,7 @@
      "layer": "L3-覆盖整理"
     },
     {
-     "text": "[pl.]皮衣",
+     "text": "皮衣（常用复数形式）",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -88065,7 +88065,7 @@
      "layer": "L3-覆盖整理"
     },
     {
-     "text": "负荷物（尤指沉重的）",
+     "text": "负荷；负载",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -88581,11 +88581,11 @@
    "core_tier": "recommended",
    "theme": "T-出行方式与旅途见闻",
    "trap_focus": "",
-   "core_meaning": "<英>卡车(=<美>truck)",
-   "note": "主题语境：T-出行方式与旅途见闻。先记「<英>卡车(=<美>truck)」，再对照义项卡片分辨用法。",
+   "core_meaning": "卡车（英式 lorry / 美式 truck）",
+   "note": "主题语境：T-出行方式与旅途见闻。先记「卡车（英式 lorry / 美式 truck）」，再对照义项卡片分辨用法。",
    "senses": [
     {
-     "text": "<英>卡车(=<美>truck)",
+     "text": "卡车（英式 lorry / 美式 truck）",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -88789,11 +88789,11 @@
    "core_tier": "recommended",
    "theme": "T-地理大发现与文明扩张",
    "trap_focus": "",
-   "core_meaning": "<英>行李（=<美>baggage）",
-   "note": "主题语境：T-地理大发现与文明扩张。先记「<英>行李（=<美>baggage）」，再对照义项卡片分辨用法。",
+   "core_meaning": "行李（美式 baggage）",
+   "note": "主题语境：T-地理大发现与文明扩张。先记「行李（美式 baggage）」，再对照义项卡片分辨用法。",
    "senses": [
     {
-     "text": "<英>行李（=<美>baggage）",
+     "text": "行李（美式 baggage）",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -90185,7 +90185,7 @@
      "layer": "L3-覆盖整理"
     },
     {
-     "text": "[pl.]礼貌",
+     "text": "礼仪；礼节",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -94473,11 +94473,11 @@
    "core_tier": "recommended",
    "theme": "T-多元文化与美国社会",
    "trap_focus": "",
-   "core_meaning": "[pl.]墨西哥玉米片",
-   "note": "主题语境：T-多元文化与美国社会。先记「[pl.]墨西哥玉米片」，再对照义项卡片分辨用法。",
+   "core_meaning": "墨西哥玉米片（常用复数形式）",
+   "note": "主题语境：T-多元文化与美国社会。先记「墨西哥玉米片（常用复数形式）」，再对照义项卡片分辨用法。",
    "senses": [
     {
-     "text": "[pl.]墨西哥玉米片",
+     "text": "墨西哥玉米片（常用复数形式）",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -97257,11 +97257,11 @@
    "core_tier": "recommended",
    "theme": "T-自然灾害与生存自救",
    "trap_focus": "",
-   "core_meaning": "现有(尤指帮助)",
-   "note": "主题语境：T-自然灾害与生存自救。先记「现有(尤指帮助)」，再对照义项卡片分辨用法。",
+   "core_meaning": "手头有；可支配",
+   "note": "主题语境：T-自然灾害与生存自救。先记「手头有；可支配」，再对照义项卡片分辨用法。",
    "senses": [
     {
-     "text": "现有(尤指帮助)",
+     "text": "手头有；可支配",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -98733,7 +98733,7 @@
      "layer": "L3-覆盖整理"
     },
     {
-     "text": "发作（尤指疾病或战争）",
+     "text": "发作；爆发",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -99959,11 +99959,11 @@
    "core_tier": "recommended",
    "theme": "T-语言文字与历史文化",
    "trap_focus": "",
-   "core_meaning": "[pl.]内裤",
-   "note": "主题语境：T-语言文字与历史文化。先记「[pl.]内裤」，再对照义项卡片分辨用法。",
+   "core_meaning": "内裤（常用复数形式）",
+   "note": "主题语境：T-语言文字与历史文化。先记「内裤（常用复数形式）」，再对照义项卡片分辨用法。",
    "senses": [
     {
-     "text": "[pl.]内裤",
+     "text": "内裤（常用复数形式）",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -100931,11 +100931,11 @@
    "core_tier": "recommended",
    "theme": "T-人物传记与成长经历",
    "trap_focus": "",
-   "core_meaning": "人行道（=<美>sidewalk)",
-   "note": "主题语境：T-人物传记与成长经历。先记「人行道（=<美>sidewalk)」，再对照义项卡片分辨用法。",
+   "core_meaning": "人行道（美式 sidewalk）",
+   "note": "主题语境：T-人物传记与成长经历。先记「人行道（美式 sidewalk）」，再对照义项卡片分辨用法。",
    "senses": [
     {
-     "text": "人行道（=<美>sidewalk)",
+     "text": "人行道（美式 sidewalk）",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -102815,7 +102815,7 @@
      "layer": "L3-覆盖整理"
     },
     {
-     "text": "(尤指)内科医生",
+     "text": "内科医生",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -104429,11 +104429,11 @@
    "core_tier": "recommended",
    "theme": "T-海洋文明与航海史",
    "trap_focus": "",
-   "core_meaning": "[pl.]个人财产",
-   "note": "主题语境：T-海洋文明与航海史。先记「[pl.]个人财产」，再对照义项卡片分辨用法。",
+   "core_meaning": "个人财产（常用复数形式）",
+   "note": "主题语境：T-海洋文明与航海史。先记「个人财产（常用复数形式）」，再对照义项卡片分辨用法。",
    "senses": [
     {
-     "text": "[pl.]个人财产",
+     "text": "个人财产（常用复数形式）",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -106529,7 +106529,7 @@
      "layer": "L3-覆盖整理"
     },
     {
-     "text": "（尤指）农产品",
+     "text": "农产品",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -107831,7 +107831,7 @@
      "layer": "L3-覆盖整理"
     },
     {
-     "text": "皮夹子(尤指女用)",
+     "text": "钱包；手提包",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -114937,7 +114937,7 @@
      "layer": "L3-覆盖整理"
     },
     {
-     "text": "[pl.]储蓄金",
+     "text": "储蓄金（常用复数形式）",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -115025,7 +115025,7 @@
      "layer": "L3-覆盖整理"
     },
     {
-     "text": "（美）粗略地看",
+     "text": "粗略地浏览",
      "pos": "v.",
      "is_trap": false,
      "example": "",
@@ -122415,11 +122415,11 @@
    "core_tier": "recommended",
    "theme": "T-传染病防控与公共卫生",
    "trap_focus": "",
-   "core_meaning": "[pl.]统计数字",
-   "note": "主题语境：T-传染病防控与公共卫生。先记「[pl.]统计数字」，再对照义项卡片分辨用法。",
+   "core_meaning": "统计数据（常用复数形式）",
+   "note": "主题语境：T-传染病防控与公共卫生。先记「统计数据（常用复数形式）」，再对照义项卡片分辨用法。",
    "senses": [
     {
-     "text": "[pl.]统计数字",
+     "text": "统计数据（常用复数形式）",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -125525,11 +125525,11 @@
    "core_tier": "recommended",
    "theme": "T-留学适应与跨文化",
    "trap_focus": "",
-   "core_meaning": "[pl.]环境",
-   "note": "主题语境：T-留学适应与跨文化。先记「[pl.]环境」，再对照义项卡片分辨用法。",
+   "core_meaning": "环境（常用复数形式）",
+   "note": "主题语境：T-留学适应与跨文化。先记「环境（常用复数形式）」，再对照义项卡片分辨用法。",
    "senses": [
     {
-     "text": "[pl.]环境",
+     "text": "环境（常用复数形式）",
      "pos": "n.",
      "is_trap": false,
      "example": "",
@@ -127749,11 +127749,11 @@
    "core_tier": "recommended",
    "theme": "T-学习成长与课外活动",
    "trap_focus": "",
-   "core_meaning": "(13至19岁之间的)青少年",
-   "note": "主题语境：T-学习成长与课外活动。先记「(13至19岁之间的)青少年」，再对照义项卡片分辨用法。",
+   "core_meaning": "13～19 岁的青少年",
+   "note": "主题语境：T-学习成长与课外活动。先记「13～19 岁的青少年」，再对照义项卡片分辨用法。",
    "senses": [
     {
-     "text": "(13至19岁之间的)青少年",
+     "text": "13～19 岁的青少年",
      "pos": "n.",
      "is_trap": false,
      "example": "",

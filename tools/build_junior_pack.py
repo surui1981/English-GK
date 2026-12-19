@@ -19,6 +19,9 @@ import json
 import glob
 from collections import OrderedDict, defaultdict
 
+# 版权红线：教材释义改写（去掉教材编纂体例，措辞换成自己的）
+from definition_rewrite import rewrite_tree
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORPUS = os.path.join(ROOT, 'data', 'corpus', 'junior')
 OUT = os.path.join(ROOT, 'data', 'packs', 'junior')
@@ -411,7 +414,7 @@ def main():
 
     for name, data in packs.items():
         with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f:
-            json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
+            json.dump(rewrite_tree(data), f, ensure_ascii=False, separators=(',', ':'))
         n = len(data.get('words') or data.get('questions') or data.get('units') or [])
         print('  生成 %-18s %5d' % (name, n))
 

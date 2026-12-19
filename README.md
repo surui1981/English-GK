@@ -53,7 +53,7 @@
 | `data/product/` | 商品级数据源：`word_coverage.json`（4110 词）、`ai_paraphrase.json`（443 词自研释义）、`context_book.json`（4110 词全量补全版）、`context_examples_extra.txt`（224 词新增仿真例句源文件）、`context_ipa_autofill.json`（1000 词规则音标）、`colloc_book.json`（443 词 / 2302 搭配）、`quiz_book.json`（100 题）、`highfreq688.json`（688 高频词 / 考频排序）、`trap_variants.json`（1007 词 / 6991 条变体提示，三层：100 精修 + 564 高频688新词 + 343 必考）、`plan_book.json` |
 | `data/packs/` | 多学段资料包：`manifest.json` 声明学段与启用状态；每包含 `profile.json`（考试日期/词数/分层/文案/数据文件表）与统一 `w` 主键的 words / traps / collocations / quizzes / highfreq / coverage / paraphrases / plans；当前 `gaokao` 正式、`junior` 正式（自建 1410 词）、`primary` 外研版教材词包（含 lex，按教材册次分掌握 / 了解） |
 | `data/corpus/` | 教研语料源，按学段分目录：**小学** `fltrp_primary.json`（外研版 20 册归一化词料：拼写 / 音标 / 版本 / 册次）+ `senses/*.txt`（`单词\|词性\|义项\|例句\|例句中文\|主题`）；**初中** `junior/words_<册次>.txt`（自建词表 `word\|unit\|theme`，五册 1410 词）+ `junior/senses/*.txt`（`单词\|音标\|词性\|释义\|例句\|译文`）+ `junior/examples/*.txt`（例句补丁 `单词\|例句\|译文`，只补例句不改义项）；`_raw_fltrp/` 为源 xlsx，不入库 |
-| `tools/` | 构建与校验流水线：`build_*.py` 生成数据/产物；`extract_fltrp_corpus.py` 抽取外研版词料、`migrate_to_pack.py` 迁移旧数据、`validate_pack.js` 校验新包、`build_junior_corpus.py` 合并初中五册词表、`build_junior_pack.py` 生成初中词包、`build_primary_pack.py` 生成小学外研版词包；`build_prototype.py` 内联多文件为单文件；`test_progress.js` / `test_cloud.js` / `test_daily.js` / `test_alpha.js` / `test_answerflow.js` / `test_pricing.js` / `test_orders.js` / `test_sticky.js` / `test_context.js` / `test_nav.js` / `test_daily_rounds.js` / `test_books.js` / `test_review.js` / `test_trap_access.js` / `test_weekly_export.js` / `test_pricing_v2.js` / `test_notices.js` / `test_highfreq_book.js` / `test_downloads.js` / `test_article_study.js` / `test_article_slot.js` / `test_article_rotation.js` / `test_article_offline.js` / `test_admin_auth.js` / `test_greeting.js` / `test_stage_pack.js` / `test_stage_home.js` / `test_build_sync.js` / `test_shop_guide.js` / `test_home_drill.js` / `test_pay_redemption_speed.js` / `test_pay_trigger.js` / `test_copyright_contact.js` 为回归测试（共 33 组 1308 项） |
+| `tools/` | 构建与校验流水线：`build_*.py` 生成数据/产物；`extract_fltrp_corpus.py` 抽取外研版词料、`migrate_to_pack.py` 迁移旧数据、`validate_pack.js` 校验新包、`build_junior_corpus.py` 合并初中五册词表、`build_junior_pack.py` 生成初中词包、`build_primary_pack.py` 生成小学外研版词包；`build_prototype.py` 内联多文件为单文件；`definition_rewrite.py` 教材释义改写表（生成器写盘时自动生效）、`sanitize_definitions.py` 已入库数据原地清洗、`check_copyright_repo.py` / `check_textbook_overlap.py` 版权门禁、`check_pricing.py` / `scan_pdf_quality.py` 定价与 PDF 质量门禁；`test_progress.js` / `test_cloud.js` / `test_daily.js` / `test_alpha.js` / `test_answerflow.js` / `test_pricing.js` / `test_orders.js` / `test_sticky.js` / `test_context.js` / `test_nav.js` / `test_daily_rounds.js` / `test_books.js` / `test_review.js` / `test_trap_access.js` / `test_weekly_export.js` / `test_pricing_v2.js` / `test_notices.js` / `test_highfreq_book.js` / `test_downloads.js` / `test_article_study.js` / `test_article_slot.js` / `test_article_rotation.js` / `test_article_offline.js` / `test_admin_auth.js` / `test_greeting.js` / `test_stage_pack.js` / `test_stage_home.js` / `test_build_sync.js` / `test_shop_guide.js` / `test_home_drill.js` / `test_pay_redemption_speed.js` / `test_pay_trigger.js` / `test_copyright_contact.js` 为回归测试（共 33 组 1308 项） |
 | `docs/` | 教研、商品化与变更说明文档（含变更说明的 Markdown 源与 Word 交付版） |
 | `output/` | 成品 PDF：训练册与体验样张 |
 | `data/`（根目录） | 素材库与教材原件（内部使用，见「版权与合规红线」） |
@@ -83,6 +83,14 @@ python tools/build_primary_pack.py     # → data/packs/primary/*.json
 
 # 重建单文件原型（把 app/ 内联进 prototype/index.html）
 python tools/build_prototype.py
+
+# 版权清洗：把已入库数据文件里的教材编纂体例原地改写（幂等）
+# 生成器写盘时已经自动改写，这一步用于清理「历史入库的旧文件」
+python tools/sanitize_definitions.py
+
+# 版权门禁（三项都必须为 0）
+python tools/check_copyright_repo.py     # 教材原件不得被 git 跟踪
+python tools/check_textbook_overlap.py   # 发货数据不得残留教材编纂体例 / 不得外传单元词表
 
 # 训练册 PDF（reportlab 原生排版，输出正册 + 免费样张两份）
 # 三步顺序不可颠倒：改完题源必须重跑，漏第三步则答案不洗牌、解析仍在重复
@@ -293,8 +301,10 @@ node tools/validate_pack.js      # 资料包结构校验（主键统一、文件
 3. 词典释义不可搬运；教材正文与单元词表禁止抓取 / 外传。
 4. 单词拼写与音标属事实性信息，可以使用。
 5. `42% 熟词生义失分率`来自教培机构转述，不得作为事实引用。
-6. 合规门禁：`tools/scan_pdf_quality.py`、`tools/check_pricing.py`。
-7. 教材原件与素材库（`data/textbook_lexicon.json`、`data/corpus/_raw_fltrp/` 等）仅供内部构建使用，不随产品分发；当前部分原件仍在版本库跟踪中（仓库为 Public），已列为待处理项，后续迁出跟踪并清理历史。
+6. 合规门禁：`tools/scan_pdf_quality.py`、`tools/check_pricing.py`、`tools/check_copyright_repo.py`（教材原件不得被 git 跟踪）、`tools/check_textbook_overlap.py`（发货数据不得残留教材编纂体例、不得外传单元词表）。
+7. 教材原件与素材库（`data/textbook_lexicon.json`、`data/corpus/_raw_fltrp/` 等）仅供内部构建使用，不随产品分发。**已迁出 git 跟踪**（37 个文件，磁盘保留，见 `docs/上线部署与管理员准备.md` §5.1）；仓库仍为 Public，历史提交中的残留待处理。
+8. **释义改写已落到数据层**：教材释义里的编纂体例（`[pl.]`、`<英>`、`<美>`、`(=<美>xxx)`、`(尤指…)`、`(13至19岁之间的)`、`[前缀]`）是「未改写」的可识别指纹，已由 `tools/definition_rewrite.py` 统一改写——**信息保留，措辞换成自己的**（例：`<英>行李（=<美>baggage）` → `行李（美式 baggage）`）。改写表在所有生成器写盘时生效（`build_coverage` / `build_context_formal` / `build_trap_variants` / `build_highfreq688` / `build_colloc_book` / `build_junior_pack` / `build_primary_pack`），已入库的数据文件由 `tools/sanitize_definitions.py` 原地清洗（幂等）。
+9. **通用词库仍有一批与教材释义逐字相同的常用词**（高考 3753 / 初中 487 / 小学 46 条中至少一个释义逐字相同；其中 ≥5 字的长短语约 1134 条）。这类多为中文里唯一自然译法（如「野生动植物」「马拉松赛跑」），付费的 100 题训练册**已做到 0 处重合**。是否对通用词库做全量逐条改写，见 `docs/代码审查报告.md` 的 P0-3 残余项。
 
 ---
 

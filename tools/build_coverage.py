@@ -24,6 +24,9 @@ import json
 import os
 from collections import OrderedDict, Counter
 
+# 版权红线：教材释义改写（去掉教材编纂体例，措辞换成自己的）
+from definition_rewrite import rewrite_tree
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MATERIAL = os.path.join(ROOT, 'data', 'word_material.json')
 CORE = os.path.join(ROOT, 'data', 'core_freq_curated.json')
@@ -135,7 +138,7 @@ def main():
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8') as f:
-        json.dump(book, f, ensure_ascii=False, indent=1)
+        json.dump(rewrite_tree(book), f, ensure_ascii=False, indent=1)
 
     print('输出: %s' % OUT)
     print('  总覆盖 %d 词 | 必考 %d | 推荐 %d | 深度精修 %d | 有音标 %d' % (

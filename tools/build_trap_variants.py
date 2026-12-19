@@ -24,6 +24,9 @@ import re
 from collections import OrderedDict
 from difflib import SequenceMatcher
 
+# 版权红线：教材释义改写（去掉教材编纂体例，措辞换成自己的）
+from definition_rewrite import rewrite_tree
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PRODUCT = os.path.join(ROOT, 'data', 'product')
 SRC = os.path.join(ROOT, 'data', 'batch1', 'entries.json')
@@ -757,7 +760,7 @@ def main():
 
     os.makedirs(PRODUCT, exist_ok=True)
     with open(OUT, 'w', encoding='utf-8') as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+        json.dump(rewrite_tree(data), f, ensure_ascii=False, indent=2)
 
     print('输出: %s' % OUT)
     print('  %d 核心词（精修 %d + L2必考 %d + L3高频688新词 %d）/ %d 题 / %d 条变体提示' % (

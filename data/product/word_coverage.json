@@ -376,7 +376,7 @@
    "is_phrase": false,
    "tier": "required",
    "deep": true,
-   "_raw_definition": "n.内容;[pl.]目录"
+   "_raw_definition": "n.内容;目录（常用复数形式）"
   },
   {
    "w": "contest",
@@ -4111,7 +4111,7 @@
    "is_phrase": false,
    "tier": "required",
    "deep": false,
-   "_raw_definition": "vt.(尤指以法令)禁止;阻止"
+   "_raw_definition": "vt.以法令禁止;阻止"
   },
   {
    "w": "prominent",
@@ -6792,7 +6792,7 @@
    "is_phrase": true,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "查尔斯·基林（美）"
+   "_raw_definition": "美国科学家查尔斯·基林"
   },
   {
    "w": "Charlie Chaplin",
@@ -9095,7 +9095,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "英格兰中部地区（英）"
+   "_raw_definition": "英格兰中部地区"
   },
   {
    "w": "Milu deer",
@@ -13434,7 +13434,7 @@
    "is_phrase": true,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "[前缀] 反；抗；阻"
+   "_raw_definition": "前缀：反；抗；阻"
   },
   {
    "w": "anti - black",
@@ -15290,7 +15290,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.[pl.]风笛"
+   "_raw_definition": "n.风笛（常用复数形式）"
   },
   {
    "w": "bakery",
@@ -16245,7 +16245,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.[pl.]财物;动产"
+   "_raw_definition": "n.随身财物;动产（常用复数形式）"
   },
   {
    "w": "belt",
@@ -21714,7 +21714,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.小屋;(尤指)村舍;小别墅"
+   "_raw_definition": "n.村舍;乡间小屋;别墅"
   },
   {
    "w": "cotton",
@@ -22609,7 +22609,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.[pl.]资料;数据"
+   "_raw_definition": "n.资料;数据（正式语体常用复数）"
   },
   {
    "w": "database",
@@ -23780,7 +23780,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.(尤指餐馆的)就餐者"
+   "_raw_definition": "n.餐馆用餐者"
   },
   {
    "w": "dinosaur",
@@ -24495,7 +24495,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "vt.(尤指向慈善)捐赠;赠送"
+   "_raw_definition": "vt.捐赠;赠送"
   },
   {
    "w": "donate ... to ...",
@@ -28115,7 +28115,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.烟花;[pl.]烟花表演"
+   "_raw_definition": "n.烟花;烟花表演（常用复数形式）"
   },
   {
    "w": "firmly",
@@ -30186,7 +30186,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.[pl.]涂鸦;胡写乱画"
+   "_raw_definition": "n.涂鸦;胡写乱画（常用复数形式）"
   },
   {
    "w": "gramme",
@@ -31208,7 +31208,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.公路；大路；<美>高速公路"
+   "_raw_definition": "n.公路；大路；高速公路（美式英语常用）"
   },
   {
    "w": "hike",
@@ -31690,7 +31690,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.(尤指西大西洋的)飓风"
+   "_raw_definition": "n.飓风;大风暴"
   },
   {
    "w": "hush",
@@ -33069,7 +33069,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.(尤指烹饪)材料;成分"
+   "_raw_definition": "n.食材;配料"
   },
   {
    "w": "initial",
@@ -33882,7 +33882,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.<英>珠宝（=<美>jewelry)"
+   "_raw_definition": "n.珠宝首饰（英式 jewellery / 美式 jewelry）"
   },
   {
    "w": "jog",
@@ -34891,7 +34891,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.皮革;[pl.]皮衣;皮外套"
+   "_raw_definition": "n.皮革;皮衣;皮外套（常用复数形式）"
   },
   {
    "w": "leave ... alone",
@@ -35382,7 +35382,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.负担；负荷物（尤指沉重的）"
+   "_raw_definition": "n.负担；负荷"
   },
   {
    "w": "loan",
@@ -35585,7 +35585,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.<英>卡车(=<美>truck)"
+   "_raw_definition": "n.卡车（英式 lorry / 美式 truck）"
   },
   {
    "w": "lose face",
@@ -35673,7 +35673,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.<英>行李（=<美>baggage）"
+   "_raw_definition": "n.行李（美式 baggage）"
   },
   {
    "w": "lunar",
@@ -36234,7 +36234,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.举止;行为方式;[pl.]礼貌"
+   "_raw_definition": "n.举止;行为方式;礼仪;礼节"
   },
   {
    "w": "mansion",
@@ -37935,7 +37935,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.[pl.]墨西哥玉米片"
+   "_raw_definition": "n.墨西哥玉米片（常用复数形式）"
   },
   {
    "w": "nail",
@@ -39034,7 +39034,7 @@
    "is_phrase": true,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "现有(尤指帮助)"
+   "_raw_definition": "手头有；可支配"
   },
   {
    "w": "on purpose",
@@ -39608,7 +39608,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.爆发；发作（尤指疾病或战争）"
+   "_raw_definition": "n.爆发；发作"
   },
   {
    "w": "outdoors",
@@ -40092,7 +40092,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.[pl.]内裤;短裤;裤子"
+   "_raw_definition": "n.内裤;短裤;裤子（常用复数形式）"
   },
   {
    "w": "parade",
@@ -40476,7 +40476,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.人行道（=<美>sidewalk)"
+   "_raw_definition": "n.人行道（美式 sidewalk）"
   },
   {
    "w": "pay attention to",
@@ -41241,7 +41241,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.医师;(尤指)内科医生"
+   "_raw_definition": "n.医师;内科医生"
   },
   {
    "w": "physicist",
@@ -41896,7 +41896,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.[pl.]个人财产;拥有;控制"
+   "_raw_definition": "n.个人财产;拥有;控制（常用复数形式）"
   },
   {
    "w": "post-impressionist",
@@ -42699,7 +42699,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.产品；（尤指）农产品"
+   "_raw_definition": "n.产品；农产品"
   },
   {
    "w": "producer",
@@ -43228,7 +43228,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.钱包;皮夹子(尤指女用)"
+   "_raw_definition": "n.钱包;手提包"
   },
   {
    "w": "push-up",
@@ -46026,7 +46026,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.节省物;节省;[pl.]储蓄金"
+   "_raw_definition": "n.节省物;节省;储蓄金（常用复数形式）"
   },
   {
    "w": "saying",
@@ -46054,7 +46054,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "vt.细看；仔细检查；（美）粗略地看；浏览；扫描"
+   "_raw_definition": "vt.细看；仔细检查；粗略地浏览；扫描"
   },
   {
    "w": "scare",
@@ -49085,7 +49085,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.[pl.]统计数字;统计资料"
+   "_raw_definition": "n.统计数据;统计资料（常用复数形式）"
   },
   {
    "w": "statue",
@@ -50323,7 +50323,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.[pl.]环境;周围的事物"
+   "_raw_definition": "n.环境;周围的事物（常用复数形式）"
   },
   {
    "w": "survive",
@@ -51203,7 +51203,7 @@
    "is_phrase": false,
    "tier": "recommended",
    "deep": false,
-   "_raw_definition": "n.(13至19岁之间的)青少年"
+   "_raw_definition": "n.13～19 岁的青少年"
   },
   {
    "w": "teens",

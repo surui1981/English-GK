@@ -22,6 +22,9 @@ import os
 import re
 from collections import OrderedDict
 
+# 版权红线：教材释义改写（去掉教材编纂体例，措辞换成自己的）
+from definition_rewrite import rewrite_tree
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, 'data', '_688_raw.txt')
 OUT = os.path.join(ROOT, 'data', 'product', 'highfreq688.json')
@@ -115,7 +118,7 @@ def main():
     ])
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8') as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+        json.dump(rewrite_tree(data), f, ensure_ascii=False, indent=2)
     print('输出 %s：%d 词，考频 %d–%d' % (
         OUT, len(words), data['meta']['freq_range'][0], data['meta']['freq_range'][1]))
     print('样例：', json.dumps(words[0], ensure_ascii=False))

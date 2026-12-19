@@ -21,6 +21,9 @@ import os
 import re
 from collections import OrderedDict
 
+# 版权红线：教材释义改写（去掉教材编纂体例，措辞换成自己的）
+from definition_rewrite import rewrite_tree
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENTRIES = os.path.join(ROOT, 'data', 'batch1', 'entries.json')
 CORE = os.path.join(ROOT, 'data', 'core_freq_curated.json')
@@ -159,7 +162,7 @@ def main():
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8') as f:
-        json.dump(book, f, ensure_ascii=False, indent=1)
+        json.dump(rewrite_tree(book), f, ensure_ascii=False, indent=1)
 
     print('输出: %s' % OUT)
     print('  《%s》%d 词 / %d 条搭配' % (BOOK_NAME, len(words), total_col))
